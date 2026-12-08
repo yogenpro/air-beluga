@@ -5,11 +5,7 @@
   "max_files": 4,
   "max_file_bytes": 131072,
   "max_proposal_bytes": 262144,
-  "allowed_paths": [
-    "src/**",
-    "tests/*.test.ts",
-    "tests/*.test.tsx"
-  ],
+  "allowed_paths": ["src/**", "tests/*.test.ts", "tests/*.test.tsx"],
   "forbidden_paths": [
     "scripts/**",
     "tests/dev-deploy.test.ts",
@@ -21,10 +17,7 @@
     "eslint.config.js",
     ".github/**"
   ],
-  "require_new_test_patterns": [
-    "tests/*.test.ts",
-    "tests/*.test.tsx"
-  ],
+  "require_new_test_patterns": ["tests/*.test.ts", "tests/*.test.tsx"],
   "non_code_error_patterns": [
     {
       "name": "cloudflare_or_registry_outage",
@@ -33,19 +26,11 @@
     }
   ],
   "verify_workflow": "ci.yml",
-  "verify_required_jobs": [
-    "check"
-  ],
+  "verify_required_jobs": ["check"],
   "deploy_adapter": "cloudflare-hook",
   "cooldown_hours": 12,
   "max_attempts_per_fingerprint": 1,
   "prefer_distinct_reviewer_provider": true,
-  "repair_chain": [
-    "agy_remote",
-    "deepseek:deepseek-reasoner"
-  ],
-  "review_chain": [
-    "deepseek:deepseek-reasoner",
-    "agy_remote"
-  ]
+  "repair_chain": ["agy_remote", "deepseek:deepseek-reasoner"],
+  "review_chain": ["deepseek:deepseek-reasoner", "agy_remote"]
 }
