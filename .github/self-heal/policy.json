@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "service": "air-beluga",
+  "autonomy_mode": "pr-only",
+  "max_files": 4,
+  "max_file_bytes": 131072,
+  "max_proposal_bytes": 262144,
+  "allowed_paths": [
+    "src/**",
+    "tests/*.test.ts",
+    "tests/*.test.tsx"
+  ],
+  "forbidden_paths": [
+    "scripts/**",
+    "tests/dev-deploy.test.ts",
+    "wrangler.jsonc",
+    "package.json",
+    "package-lock.json",
+    "vite.config.ts",
+    "tsconfig.json",
+    "eslint.config.js",
+    ".github/**"
+  ],
+  "require_new_test_patterns": [
+    "tests/*.test.ts",
+    "tests/*.test.tsx"
+  ],
+  "non_code_error_patterns": [
+    {
+      "name": "cloudflare_or_registry_outage",
+      "pattern": "(?i)(HTTP 401|HTTP 403|HTTP 429|HTTP 50[0234]|ECONNRESET|ETIMEDOUT|ENOTFOUND|Cloudflare.*Builds.*unavailable|npm ERR!.*network)",
+      "reason": "Transient Cloudflare Builds, auth, or npm registry outage requires human inspection."
+    }
+  ],
+  "verify_workflow": "ci.yml",
+  "verify_required_jobs": [
+    "check"
+  ],
+  "deploy_adapter": "cloudflare-hook",
+  "cooldown_hours": 12,
+  "max_attempts_per_fingerprint": 1,
+  "prefer_distinct_reviewer_provider": true,
+  "repair_chain": [
+    "agy_remote",
+    "deepseek:deepseek-reasoner"
+  ],
+  "review_chain": [
+    "deepseek:deepseek-reasoner",
+    "agy_remote"
+  ]
+}
