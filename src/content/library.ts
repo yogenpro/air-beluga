@@ -85,6 +85,83 @@ export interface ContentLibrary {
   unavailableVersions: string[];
 }
 
+export function dailyVersionForDate(
+  index: ReleaseIndex,
+  date: string,
+): string | null {
+  if (!DateSchema.safeParse(date).success) return null;
+  return (
+    index.dailySchedule.filter((entry) => entry.from <= date).at(-1)
+      ?.contentVersion ?? null
+  );
+}
+
+/** Browser cold-boot loader: fetches only releases.json + the active frozen bundle. */
+export async function loadCurrentLibrary(
+  readJson: JsonReader,
+): Promise<ContentLibrary> {
+  const index = ReleaseIndexSchema.parse(await readJson('releases.json'));
+  const currentEntry = index.releases.find(
+    (entry) => entry.contentVersion === index.currentContentVersion,
+  );
+  if (!currentEntry) throw new Error('Current release is missing');
+  const current = validateContent(await readJson(currentEntry.path));
+  if (current.manifest.contentVersion !== index.currentContentVersion)
+    throw new Error('Current content differs from release index');
+  return {
+    index,
+    current,
+    versions: { [index.currentContentVersion]: current },
+    unavailableVersions: [],
+  };
+}
+
+/** Lazily fetch and validate additional archived release bundles on demand. */
+export async function loadReleaseVersions(
+  library: ContentLibrary,
+  contentVersions: Iterable<string>,
+  readJson: JsonReader,
+): Promise<ContentLibrary> {
+  const missing = [...new Set(contentVersions)].filter(
+    (version) =>
+      !library.versions[version] &&
+      !library.unavailableVersions.includes(version),
+  );
+  if (missing.length === 0) return library;
+
+  const versions = { ...library.versions };
+  const results = await Promise.all(
+    missing.map(async (version) => {
+      const entry = library.index.releases.find(
+        (item) => item.contentVersion === version,
+      );
+      if (!entry) return { version, bundle: null as ContentBundle | null };
+      try {
+        const bundle = validateContent(await readJson(entry.path));
+        if (bundle.manifest.contentVersion !== entry.contentVersion)
+          throw new Error('Archive version mismatch');
+        return { version, bundle };
+      } catch {
+        return { version, bundle: null as ContentBundle | null };
+      }
+    }),
+  );
+  const unavailable = new Set(library.unavailableVersions);
+  for (const { version, bundle } of results) {
+    if (bundle) {
+      versions[version] = bundle;
+      unavailable.delete(version);
+    } else {
+      unavailable.add(version);
+    }
+  }
+  return {
+    ...library,
+    versions,
+    unavailableVersions: [...unavailable],
+  };
+}
+
 export async function loadLibrary(
   readJson: JsonReader,
 ): Promise<ContentLibrary> {

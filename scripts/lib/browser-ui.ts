@@ -39,12 +39,14 @@ export async function runUiBrowserChecks(
     await page.clock.install({ time: new Date(`${date}T12:00:00Z`) });
     await page.goto(baseURL);
     const primary = page.getByRole('button', {
-      name: "Today's shift · Open shift briefing",
+      name: "Today's shift · Start daily shift",
       exact: true,
     });
     await primary.waitFor();
     await page.evaluate(() => document.fonts.ready);
     await fits(page);
+    // First-time player sees Start here nudge on Training without an interstitial.
+    await page.getByText('Start here', { exact: true }).waitFor();
     assert.equal(
       await page.evaluate(() => localStorage.length),
       0,
@@ -57,51 +59,69 @@ export async function runUiBrowserChecks(
     });
     await primary.focus();
     await page.keyboard.press('Enter');
-    await page
-      .getByRole('heading', { name: 'Make yourself comfortable.', exact: true })
-      .waitFor();
-    await page.evaluate(() => window.scrollTo(0, 0));
-    await page.screenshot({
-      path: `test-results/${name}-briefing.png`,
-      fullPage: true,
-    });
-    assert.equal(
-      await page.evaluate(() => localStorage.length),
-      0,
-      'Reading the briefing does not begin a shift',
-    );
-    await page
-      .getByRole('button', { name: 'Start daily shift', exact: true })
-      .click();
-    await page
-      .getByRole('button', { name: 'Inspect passport (passport)', exact: true })
-      .click();
-    await page
-      .getByRole('link', { name: 'Open travel reference', exact: true })
-      .click();
-    await page
-      .getByRole('heading', { name: 'Travel reference', exact: true })
-      .waitFor({ state: 'visible' });
-    if (name === 'mobile')
-      assert.equal(await page.locator('#passenger-pane').isVisible(), false);
-    await fits(page);
-    await page.evaluate(() => window.scrollTo(0, 0));
-    await page.screenshot({
-      path: `test-results/${name}-reference.png`,
-      fullPage: true,
-    });
-    await page
-      .getByRole('link', { name: 'Back to passenger', exact: true })
-      .click();
-    await page
-      .getByRole('button', { name: 'Close passport (passport)', exact: true })
-      .waitFor();
+    // Enters Counter 01 directly without a full-page briefing screen.
+    await page.getByRole('heading', { name: /Passenger 1 of 6:/ }).waitFor();
+    await page.locator('#document-passport').waitFor({ state: 'visible' });
+    // Verify desktop above-the-fold layout starts the counter near the top.
+    if (name === 'desktop') {
+      const headingTop = await page
+        .locator('#passenger-heading')
+        .evaluate((el) => el.getBoundingClientRect().top);
+      assert(
+        headingTop < 200,
+        `Desktop passenger heading should sit near top of viewport (top=${headingTop})`,
+      );
+    }
     await fits(page);
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.screenshot({
       path: `test-results/${name}-daily-desk.png`,
       fullPage: true,
     });
+    // Open Shift info drawer and verify details + screenshot.
+    await page.getByRole('button', { name: 'Shift info', exact: true }).click();
+    await page.locator('#shift-info-drawer').waitFor({ state: 'visible' });
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.screenshot({
+      path: `test-results/${name}-shift-info.png`,
+      fullPage: true,
+    });
+    await page
+      .getByRole('button', { name: 'Back to counter', exact: true })
+      .click();
+
+    if (name === 'mobile') {
+      await page
+        .getByRole('button', { name: 'Travel reference', exact: true })
+        .click();
+      await page
+        .getByRole('heading', { name: 'Travel reference', exact: true })
+        .waitFor({ state: 'visible' });
+      assert.equal(await page.locator('#passenger-pane').isVisible(), false);
+      // Mobile manual shows persistent 1-line passenger ribbon.
+      await page
+        .locator('.mobile-passenger-ribbon')
+        .waitFor({ state: 'visible' });
+      await fits(page);
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.screenshot({
+        path: `test-results/${name}-reference.png`,
+        fullPage: true,
+      });
+      await page
+        .getByRole('button', { name: 'Passenger', exact: true })
+        .click();
+    } else {
+      await page
+        .getByRole('heading', { name: 'Travel reference', exact: true })
+        .waitFor({ state: 'visible' });
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.screenshot({
+        path: `test-results/${name}-reference.png`,
+        fullPage: true,
+      });
+    }
+
     await page
       .getByRole('button', { name: 'Back to terminal', exact: true })
       .click();
@@ -115,12 +135,7 @@ export async function runUiBrowserChecks(
     await page
       .getByText('Your saved progress has been restored.', { exact: true })
       .waitFor();
-    assert.equal(
-      await page
-        .getByRole('button', { name: 'Close passport (passport)', exact: true })
-        .isVisible(),
-      true,
-    );
+    await page.locator('#document-passport').waitFor({ state: 'visible' });
     await page.goForward();
     await page
       .getByRole('button', {
@@ -134,9 +149,6 @@ export async function runUiBrowserChecks(
     );
     assert.deepEqual(restored.caseIds, daily.selection.caseIds);
     assert(restored.inspectedDocumentIds.includes('passport'));
-    await page
-      .getByRole('button', { name: 'Close passport (passport)', exact: true })
-      .click();
     await playQueue(page, daily.content, daily.selection.caseIds, {});
     await page
       .getByRole('heading', { name: 'Daily shift complete', exact: true })
@@ -144,6 +156,9 @@ export async function runUiBrowserChecks(
     await page
       .getByText('6 of 6 correct · 750 of 750 points.', { exact: true })
       .waitFor();
+    await page
+      .getByRole('button', { name: 'Copy daily result', exact: true })
+      .waitFor({ state: 'visible' });
     await fits(page);
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.screenshot({
@@ -187,9 +202,10 @@ export async function runUiBrowserChecks(
       'The practice catalog must contain only source-reviewed shifts',
     );
     await page.locator('.catalog-card').first().click();
+    await page.getByRole('heading', { name: /Passenger 1 of/ }).waitFor();
     await page
-      .getByRole('button', { name: 'Start shift', exact: true })
-      .waitFor();
+      .getByRole('button', { name: 'Back to terminal', exact: true })
+      .click();
     await page
       .getByRole('navigation', { name: 'Game modes', exact: true })
       .getByRole('button', { name: 'Training', exact: true })
@@ -201,9 +217,6 @@ export async function runUiBrowserChecks(
       )
       .waitFor();
     await page
-      .getByRole('button', { name: 'Start shift', exact: true })
-      .click();
-    await page
       .getByRole('heading', { name: 'Passenger 1 of 8: Ari Vale', exact: true })
       .waitFor();
     await fits(page);
@@ -214,7 +227,7 @@ export async function runUiBrowserChecks(
     assert.deepEqual(errors, []);
     await context.close();
     console.log(
-      `${name}: terminal, keyboard entry, mobile reference, browser history, resume, completion, history and training passed.`,
+      `${name}: terminal, direct counter entry, shift info, mobile reference ribbon, browser history, resume, completion, history and training passed.`,
     );
   }
   const context = await browser.newContext({

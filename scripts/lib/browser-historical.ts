@@ -33,13 +33,7 @@ export async function runHistoricalBrowserChecks(
     });
     assert((await card.innerText()).includes('HISTORICAL · 2021-10-15'));
     await card.click();
-    await page
-      .getByRole('heading', { name: 'Historical shift', exact: true })
-      .waitFor();
-    await page.getByText('HISTORICAL SHIFT', { exact: true }).waitFor();
-    await page
-      .getByRole('button', { name: 'Start shift', exact: true })
-      .click();
+    await page.getByText('Historical · 2021-10-15', { exact: true }).waitFor();
     if (name === 'mobile')
       await page
         .getByRole('button', { name: 'Travel reference', exact: true })
@@ -67,8 +61,8 @@ export async function runHistoricalBrowserChecks(
         if (id === 'hist-009')
           assert.equal(
             await page
-              .getByRole('button', {
-                name: 'Inspect COVID test report (replacement-test)',
+              .getByRole('tab', {
+                name: 'COVID test report (replacement-test)',
                 exact: true,
               })
               .count(),
@@ -81,8 +75,8 @@ export async function runHistoricalBrowserChecks(
           (document) => document.type === 'COVID_TEST',
         )) {
           await page
-            .getByRole('button', {
-              name: `Inspect COVID test report (${document.id})`,
+            .getByRole('tab', {
+              name: `COVID test report (${document.id})`,
               exact: true,
             })
             .click();
@@ -90,16 +84,16 @@ export async function runHistoricalBrowserChecks(
             .locator(`#document-${document.id}`)
             .innerText();
           assert(
-            report.includes('Sample collected') &&
-              report.includes('Report issued') &&
-              report.includes('Laboratory'),
+            report.toLowerCase().includes('sample collected') &&
+              report.toLowerCase().includes('report issued') &&
+              report.toLowerCase().includes('laboratory'),
           );
           assert(
-            !report.includes('Valid until'),
+            !report.toLowerCase().includes('valid until'),
             'A test report must not invent an expiry date',
           );
           if (id === 'hist-007')
-            assert(report.includes('time zone not printed'));
+            assert(report.toLowerCase().includes('time zone not printed'));
           if (id === 'hist-012')
             assert(report.includes('2021-10-14 21:00:00 UTC'));
         }

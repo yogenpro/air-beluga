@@ -71,7 +71,7 @@ export async function runDocumentArtBrowserChecks(
       () => Array.from(document.querySelectorAll('.art-pattern')).length > 0,
     );
     const image = await context.request.get(
-      `${baseURL}/art/documents/issuer-patterns-v1.png`,
+      `${baseURL}/art/documents/issuer-patterns-v1.webp`,
     );
     assert.equal(image.status(), 200);
     assert.equal(await page.locator('.document-art').count(), examples.length);
@@ -102,16 +102,13 @@ export async function runDocumentArtBrowserChecks(
       `${name}: ${examples.length} country/form artwork profiles, live evidence, asset loading and no overflow passed.`,
     );
   }
-  // Real app behavior, including native modal keyboard handling and offline card flips.
+  // Real app behavior, including native modal keyboard handling, focus return and offline card flips.
   const context = await browser.newContext({
     viewport: { width: 390, height: 844 },
   });
   const page = await context.newPage();
   await page.goto(`${baseURL}/?mode=stage&stage=001-sfo`);
-  await page.getByRole('button', { name: 'Start shift', exact: true }).click();
-  await page
-    .getByRole('button', { name: 'Inspect passport (passport)', exact: true })
-    .click();
+  await page.locator('#document-passport').waitFor({ state: 'visible' });
   await page
     .getByRole('button', { name: 'Enlarge passport', exact: true })
     .click();
@@ -126,9 +123,13 @@ export async function runDocumentArtBrowserChecks(
   await page.getByRole('dialog').waitFor();
   await page.getByRole('button', { name: 'Close ×', exact: true }).click();
   await page.getByRole('dialog').waitFor({ state: 'detached' });
-  await page
-    .getByRole('button', { name: 'Close passport (passport)', exact: true })
-    .click();
+  assert.equal(
+    await page.evaluate(() =>
+      document.activeElement?.getAttribute('aria-label'),
+    ),
+    'Enlarge passport',
+    'Closing enlarged document via Close button must restore focus to trigger',
+  );
   const stage = library.current.stages.find((item) => item.id === '001-sfo')!;
   let flipped = false;
   for (const caseId of stage.caseIds) {
@@ -160,8 +161,8 @@ export async function runDocumentArtBrowserChecks(
       continue;
     }
     await page
-      .getByRole('button', {
-        name: `Inspect residence permit (${card.id})`,
+      .getByRole('tab', {
+        name: `residence permit (${card.id})`,
         exact: true,
       })
       .click();
@@ -195,6 +196,6 @@ export async function runDocumentArtBrowserChecks(
   );
   await context.close();
   console.log(
-    'Mobile enlarged inspection, native Escape/close and offline residence-card reverse passed.',
+    'Mobile enlarged inspection, native Escape/Close focus return and offline residence-card reverse passed.',
   );
 }
