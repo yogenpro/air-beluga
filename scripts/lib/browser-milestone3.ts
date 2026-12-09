@@ -44,11 +44,14 @@ export async function playQueue(
         (document.type === 'PASSPORT' || document.type === 'TRAVEL_DOCUMENT'),
     )!;
     await page
-      .getByRole('button', {
-        name: `Inspect ${DOCUMENT_LABELS[document.type]} (${document.id})`,
+      .getByRole('tab', {
+        name: `${DOCUMENT_LABELS[document.type]} (${document.id})`,
         exact: true,
       })
       .click();
+    await page
+      .locator(`#document-${document.id}`)
+      .waitFor({ state: 'visible' });
     await options.afterInspect?.(id);
     for (const questionId of item.resolution.paths[0]!.requiredQuestionIds) {
       const question = item.questions.find((entry) => entry.id === questionId)!;
@@ -122,9 +125,6 @@ export async function runMilestone3BrowserChecks(
   const stageContext = await browser.newContext();
   const stagePage = await stageContext.newPage();
   await stagePage.goto(`${baseURL}/?mode=stage&stage=002-sfo-yvr`);
-  await stagePage
-    .getByRole('button', { name: 'Start shift', exact: true })
-    .click();
   await playQueue(stagePage, content, authored.caseIds, {});
   await expectText(stagePage, '8 of 8 correct · 1000 of 1000 points.');
   await stageContext.close();
@@ -144,10 +144,6 @@ export async function runMilestone3BrowserChecks(
     let requests = 0;
     page.on('request', () => requests++);
     await page.goto(`${baseURL}/?mode=daily&date=${date}`);
-    await page
-      .getByRole('button', { name: 'Start daily shift', exact: true })
-      .focus();
-    await page.keyboard.press('Enter');
     const initial = await savedDaily(page);
     assert.deepEqual(initial.caseIds, expected.selection.caseIds);
     if (firstClientIds)
@@ -317,12 +313,12 @@ export async function runMilestone3BrowserChecks(
   const midnightPage = await midnight.newPage();
   await midnightPage.clock.install({ time: new Date('2026-10-25T23:59:30Z') });
   await midnightPage.goto(`${baseURL}/?mode=daily`);
-  await midnightPage
-    .getByRole('button', { name: 'Start daily shift', exact: true })
-    .click();
   const before = await savedDaily(midnightPage);
   await midnightPage.clock.fastForward(60_000);
   await midnightPage.getByText(/Today is 2026-10-26 UTC/).waitFor();
+  await midnightPage
+    .getByRole('button', { name: 'Shift info', exact: true })
+    .click();
   assert.equal(
     await midnightPage
       .getByLabel('Daily UTC date', { exact: true })
@@ -334,9 +330,7 @@ export async function runMilestone3BrowserChecks(
   await midnightPage
     .getByRole('button', { name: "Play today's challenge", exact: true })
     .click();
-  await midnightPage
-    .getByRole('button', { name: 'Start daily shift', exact: true })
-    .waitFor();
+  await midnightPage.getByText(/Daily · 2026-10-26 UTC/).waitFor();
   await midnight.close();
   console.log(
     'Verified stage, release rollover, missing-archive retention and UTC midnight behavior passed.',

@@ -7,7 +7,7 @@ export const DECISION_LABELS: Record<Decision, string> = {
 };
 
 export const DECISION_GUIDES: Record<Decision, string> = {
-  CHECK_IN: 'All identity, transit & entry rules proven',
+  CHECK_IN: 'Identity, transit & entry rules proven',
   DENY: 'Confirmed rule failure; no valid alternative',
   ESCALATE: 'Unresolved conflict or gap after checks',
 };
@@ -22,6 +22,18 @@ export const DOCUMENT_LABELS: Record<TravelDocument['type'], string> = {
   ELECTRONIC_AUTHORIZATION: 'eTA status record',
   STUDY_PERMIT: 'study permit',
   PERMANENT_RESIDENT_TRAVEL_DOCUMENT: 'permanent resident travel document',
+};
+
+export const SHORT_DOCUMENT_LABELS: Record<TravelDocument['type'], string> = {
+  PASSPORT: 'Passport',
+  TRAVEL_DOCUMENT: 'Travel doc',
+  COVID_TEST: 'Test report',
+  VISA: 'Visa',
+  RESIDENCE_PERMIT: 'Residence permit',
+  ONWARD_TICKET: 'Onward ticket',
+  ELECTRONIC_AUTHORIZATION: 'Electronic record',
+  STUDY_PERMIT: 'Study permit',
+  PERMANENT_RESIDENT_TRAVEL_DOCUMENT: 'PRTD',
 };
 
 export const COUNTRY_NAMES: Record<string, string> = {
@@ -43,6 +55,25 @@ export const COUNTRY_NAMES: Record<string, string> = {
   XZ: 'State XZ',
 };
 
+export const COUNTRY_SEARCH_TERMS: Record<string, readonly string[]> = {
+  CA: ['canada', 'canadian'],
+  CN: ['china', 'chinese'],
+  FR: ['france', 'french'],
+  GB: ['united kingdom', 'british', 'uk'],
+  HK: ['hong kong'],
+  ID: ['indonesia', 'indonesian'],
+  IE: ['ireland', 'irish'],
+  IN: ['india', 'indian'],
+  JP: ['japan', 'japanese'],
+  RO: ['romania', 'romanian'],
+  SG: ['singapore', 'singaporean'],
+  SY: ['syria', 'syrian'],
+  TH: ['thailand', 'thai'],
+  US: ['united states', 'u.s.', 'us citizen', 'us permanent', 'us lawful'],
+  XY: ['xy'],
+  XZ: ['xz'],
+};
+
 export const AIRPORT_NAMES: Record<string, string> = {
   DEL: 'Delhi',
   DUB: 'Dublin',
@@ -60,27 +91,24 @@ export function countryName(code: string): string {
   return COUNTRY_NAMES[code] ?? code;
 }
 
+export function countrySearchTerms(code: string): readonly string[] {
+  return COUNTRY_SEARCH_TERMS[code] ?? [code.toLowerCase()];
+}
+
 export function airportCity(code: string): string {
   return AIRPORT_NAMES[code] ?? code;
 }
 
-const BOILERPLATE_PREFIXES = [
-  'Passenger names and document numbers are synthetic.',
-  'Names and document numbers are synthetic.',
-  'All identities, numbers and individual reports are fictional.',
-  'All passengers and documents are synthetic.',
-  'Only the declared citizenship and residence status apply.',
-  'Only documents initially shown or obtainable',
-  'Only the documents and facts shown or obtainable',
-  'Air Beluga training procedure',
-  'Air Beluga fictional training procedure',
-  'Adult passenger on the direct commercial SFO–YVR flight; ordinary genuine documents',
-  'Adult on a direct commercial SFO–YVR flight for a short visit. Identity, genuine documents',
-  'This shift takes place on 15 October 2021, not the present day.',
-  'Vaccination, eligibility to enter, ArriveCAN',
-  'The flight clock is fixed. Report timestamps use their printed offsets',
-];
-
-export function isBoilerplateAssumption(fact: string): boolean {
-  return BOILERPLATE_PREFIXES.some((prefix) => fact.startsWith(prefix));
+/**
+ * Older Canadian and illustrative cases write some clues as third-person desk
+ * briefs instead of direct passenger dialogue. Detect those without mutating
+ * frozen case text so quotes only wrap spoken lines.
+ */
+export function isNarratorClue(clue: string): boolean {
+  const trimmed = clue.trim();
+  return (
+    /^The\s+(?:passenger|traveller|traveler|student|returning|Canadian|Indian|visitor|British|French|Chinese|US|U\.S\.)\b/i.test(
+      trimmed,
+    ) || /\b(?:Ask to|Resolve whether|Clarify the)\b/.test(trimmed)
+  );
 }

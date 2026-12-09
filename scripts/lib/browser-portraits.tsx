@@ -93,13 +93,10 @@ export async function runPortraitBrowserChecks(
     fullPage: true,
   });
   await page.goto(`${baseURL}/?mode=stage&stage=007-lhr-singapore-network`);
-  await page.getByRole('button', { name: 'Start shift', exact: true }).click();
+  await page.locator('#document-passport').waitFor({ state: 'visible' });
   const main = await page
     .locator('.passenger-welcome .passenger-portrait')
     .getAttribute('data-portrait');
-  await page
-    .getByRole('button', { name: 'Inspect passport (passport)', exact: true })
-    .click();
   assert.equal(
     await page
       .locator('#document-passport .passenger-portrait')

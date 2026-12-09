@@ -9,7 +9,10 @@ import {
 } from '../scripts/lib/releases';
 import {
   dailyForDate,
+  dailyVersionForDate,
+  loadCurrentLibrary,
   loadLibrary,
+  loadReleaseVersions,
   ReleaseIndexSchema,
 } from '../src/content/library';
 import { validateContent } from '../src/content/validate';
@@ -396,5 +399,60 @@ describe('frozen release integrity', () => {
     const index = structuredClone(library.index);
     index.dailySchedule.push({ ...index.dailySchedule[0]! });
     expect(ReleaseIndexSchema.safeParse(index).success).toBe(false);
+  });
+
+  it('boots browser content from only releases.json and the active bundle, loading older archives lazily', async () => {
+    const requested: string[] = [];
+    const readJson = async (path: string) => {
+      requested.push(path);
+      return JSON.parse(
+        await readFile(join(DEFAULT_DATA_ROOT, path), 'utf8'),
+      ) as unknown;
+    };
+    const initial = await loadCurrentLibrary(readJson);
+    expect(requested).toEqual([
+      'releases.json',
+      `releases/${library.current.manifest.contentVersion}/bundle.json`,
+    ]);
+    expect(Object.keys(initial.versions)).toEqual([
+      library.current.manifest.contentVersion,
+    ]);
+    expect(dailyVersionForDate(initial.index, '2026-10-25')).toBe(
+      'canada-2026-10-25-v1',
+    );
+    expect(dailyVersionForDate(initial.index, 'not-a-date')).toBeNull();
+
+    const updated = await loadReleaseVersions(
+      initial,
+      ['canada-2026-10-25-v1', 'canada-2026-10-25-v1'],
+      readJson,
+    );
+    expect(requested).toHaveLength(3);
+    expect(requested[2]).toBe('releases/canada-2026-10-25-v1/bundle.json');
+    expect(dailyForDate(updated, '2026-10-25')).not.toBeNull();
+
+    // Already-loaded versions do not trigger duplicate fetches.
+    const repeat = await loadReleaseVersions(
+      updated,
+      ['canada-2026-10-25-v1'],
+      readJson,
+    );
+    expect(repeat).toBe(updated);
+    expect(requested).toHaveLength(3);
+
+    // Failed or unknown versions are marked unavailable without failing the library.
+    const withFailure = await loadReleaseVersions(
+      updated,
+      ['illustrative-v1', 'does-not-exist-v9'],
+      async (path) => {
+        if (path === 'releases/illustrative-v1/bundle.json')
+          throw new Error('Offline');
+        return readJson(path);
+      },
+    );
+    expect(withFailure.unavailableVersions).toEqual([
+      'illustrative-v1',
+      'does-not-exist-v9',
+    ]);
   });
 });

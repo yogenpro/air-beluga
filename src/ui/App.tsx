@@ -1,5 +1,8 @@
-import { useEffect, useState } from 'react';
-import { loadBrowserContent } from '../content/browser';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  loadBrowserContent,
+  loadBrowserReleaseVersions,
+} from '../content/browser';
 import type { ContentLibrary } from '../content/library';
 import { GameLibrary } from './GameLibrary';
 import { BelugaMark } from './Icons';
@@ -10,11 +13,21 @@ type LoadState =
 export function App() {
   const [loadState, setLoadState] = useState<LoadState>({ status: 'LOADING' });
   const [attempt, setAttempt] = useState(0);
+  const libraryRef = useRef<ContentLibrary | null>(null);
+  const inFlightRef = useRef<Set<string>>(new Set());
+  const attemptRef = useRef(0);
+
   useEffect(() => {
     let cancelled = false;
+    attemptRef.current = attempt;
+    libraryRef.current = null;
+    inFlightRef.current.clear();
     loadBrowserContent().then(
       (content) => {
-        if (!cancelled) setLoadState({ status: 'READY', library: content });
+        if (!cancelled) {
+          libraryRef.current = content;
+          setLoadState({ status: 'READY', library: content });
+        }
       },
       () => {
         if (!cancelled) setLoadState({ status: 'ERROR' });
@@ -24,6 +37,47 @@ export function App() {
       cancelled = true;
     };
   }, [attempt]);
+
+  const ensureVersions = useCallback((requested: string[]) => {
+    const currentLibrary = libraryRef.current;
+    if (!currentLibrary) return;
+    const missing = [...new Set(requested)].filter(
+      (version) =>
+        !currentLibrary.versions[version] &&
+        !currentLibrary.unavailableVersions.includes(version) &&
+        !inFlightRef.current.has(version),
+    );
+    if (missing.length === 0) return;
+    const activeAttempt = attemptRef.current;
+    for (const version of missing) inFlightRef.current.add(version);
+    void loadBrowserReleaseVersions(currentLibrary, missing)
+      .then((updated) => {
+        if (attemptRef.current !== activeAttempt) return;
+        setLoadState((prev) => {
+          if (prev.status !== 'READY') return prev;
+          const versions = { ...prev.library.versions };
+          const unavailable = new Set(prev.library.unavailableVersions);
+          for (const version of missing) {
+            if (updated.versions[version]) {
+              versions[version] = updated.versions[version];
+              unavailable.delete(version);
+            } else {
+              unavailable.add(version);
+            }
+          }
+          const merged: ContentLibrary = {
+            ...prev.library,
+            versions,
+            unavailableVersions: [...unavailable],
+          };
+          libraryRef.current = merged;
+          return { status: 'READY', library: merged };
+        });
+      })
+      .finally(() => {
+        for (const version of missing) inFlightRef.current.delete(version);
+      });
+  }, []);
   return (
     <>
       <div className="airport-scene" aria-hidden="true" />
@@ -31,7 +85,10 @@ export function App() {
         Skip to game
       </a>
       {loadState.status === 'READY' ? (
-        <GameLibrary library={loadState.library} />
+        <GameLibrary
+          library={loadState.library}
+          onEnsureVersions={ensureVersions}
+        />
       ) : (
         <main id="desk" className="loading-screen">
           <BelugaMark />

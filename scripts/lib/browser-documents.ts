@@ -25,13 +25,11 @@ export async function runDocumentBrowserChecks(
     page.on('pageerror', (error) => errors.push(error.message));
     page.on('request', () => requests++);
     await page.goto(`${baseURL}/?mode=stage&stage=${stage.id}`);
-    await page
-      .getByRole('button', { name: 'Start shift', exact: true })
-      .click();
+    await page.getByRole('heading', { name: /Passenger 1 of 12:/ }).waitFor();
     assert.equal(
       await page
-        .getByRole('button', {
-          name: 'Inspect residence permit (green-card)',
+        .getByRole('tab', {
+          name: 'residence permit (green-card)',
           exact: true,
         })
         .count(),
@@ -50,8 +48,8 @@ export async function runDocumentBrowserChecks(
       afterInspect: async (id) => {
         if (id === 'ca-014' || id === 'ca-016') {
           await page
-            .getByRole('button', {
-              name: 'Inspect residence permit (green-card)',
+            .getByRole('tab', {
+              name: 'residence permit (green-card)',
               exact: true,
             })
             .click();
@@ -74,8 +72,8 @@ export async function runDocumentBrowserChecks(
           assert(text.includes(id === 'ca-017' ? 'I-571' : 'I-327'));
           assert.equal(
             await page
-              .getByRole('button', {
-                name: 'Inspect passport (passport)',
+              .getByRole('tab', {
+                name: 'passport (passport)',
                 exact: true,
               })
               .count(),
@@ -85,7 +83,14 @@ export async function runDocumentBrowserChecks(
         if (id === 'ca-021') {
           const text = await page.locator('#document-passport').innerText();
           assert(
-            text.includes('temporary') && text.includes('No · non-electronic'),
+            text.toLowerCase().includes('temporary') &&
+              text.toLowerCase().includes('non-electronic'),
+          );
+          // Verify no spoiler KEY SITUATION FACTS box leaks the Romania twist.
+          assert.equal(
+            await page.locator('.case-specific-facts').count(),
+            0,
+            'Case assumptions must not be promoted into a spoiler banner',
           );
           await page.evaluate(() => window.scrollTo(0, 0));
           await page.screenshot({
@@ -95,15 +100,15 @@ export async function runDocumentBrowserChecks(
         }
         if (id === 'ca-023')
           assert(
-            (await page.locator('#document-passport').innerText()).includes(
-              'diplomatic',
-            ),
+            (await page.locator('#document-passport').innerText())
+              .toLowerCase()
+              .includes('diplomatic'),
           );
         if (id === 'ca-024')
           assert(
-            (await page.locator('#document-passport').innerText()).includes(
-              'official',
-            ),
+            (await page.locator('#document-passport').innerText())
+              .toLowerCase()
+              .includes('official'),
           );
         assert(
           await page.evaluate(
@@ -134,16 +139,14 @@ export async function runDocumentBrowserChecks(
     createDailySession(previous.content, previous.selection),
   );
   await page.goto(`${baseURL}/?mode=daily&date=2026-10-26`);
-  await page
-    .getByRole('button', { name: 'Start daily shift', exact: true })
-    .click();
   await page.getByText(/Progress saved on this device/).waitFor();
   const saved = await page.evaluate(
     (key) => localStorage.getItem(key),
     previousKey,
   );
   await page.clock.fastForward(60_000);
-  await page.getByText('Today is 2026-10-27 UTC', { exact: true }).waitFor();
+  await page.getByText(/Today is 2026-10-27 UTC/).waitFor();
+  await page.getByRole('button', { name: 'Shift info', exact: true }).click();
   assert.equal(
     await page.getByLabel('Daily UTC date', { exact: true }).inputValue(),
     '2026-10-26',
@@ -155,9 +158,7 @@ export async function runDocumentBrowserChecks(
   await page
     .getByRole('button', { name: "Play today's challenge", exact: true })
     .click();
-  await page
-    .getByRole('button', { name: 'Start daily shift', exact: true })
-    .click();
+  await page.getByText(/Daily · 2026-10-27 UTC/).waitFor();
   const current = dailyForDate(library, '2026-10-27')!;
   const key = sessionProgressKey(
     createDailySession(current.content, current.selection),

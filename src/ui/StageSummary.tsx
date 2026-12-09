@@ -1,8 +1,9 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { ContentBundle, GameSession } from '../core/types';
 import { DECISION_LABELS } from './labels';
 import { RuleSources } from './Rulebook';
 import { Icon } from './Icons';
+
 export function StageSummary({
   session,
   content,
@@ -10,6 +11,7 @@ export function StageSummary({
   onRestart,
   restartLabel = 'Play again',
   onExit,
+  shiftTitle,
 }: {
   session: GameSession;
   content: ContentBundle;
@@ -17,27 +19,49 @@ export function StageSummary({
   onRestart: () => void;
   restartLabel?: string;
   onExit?: () => void;
+  shiftTitle?: string;
 }) {
   const heading = useRef<HTMLHeadingElement>(null);
+  const [copied, setCopied] = useState(false);
+
   useEffect(() => {
     heading.current?.focus();
   }, []);
+
   const correct = session.results.filter((result) => result.correct).length;
   const scoring = content.manifest.scoring;
+  const isDaily = session.challenge.kind === 'DAILY';
+
+  async function copyDailyShare() {
+    if (session.challenge.kind !== 'DAILY') return;
+    const grid = session.results
+      .map((result) => (result.correct ? '🟩' : '🟥'))
+      .join('');
+    const lines = [
+      `Air Beluga · Daily Shift (${session.challenge.utcDate} UTC)`,
+      ...(shiftTitle ? [shiftTitle] : []),
+      `${grid} ${correct}/${session.results.length} · ${session.totalScore}/${maximumScore}`,
+    ];
+    try {
+      await navigator.clipboard.writeText(lines.join('\n'));
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      setCopied(false);
+    }
+  }
+
   return (
     <section className="panel shift-report" aria-labelledby="summary-heading">
       <div className="report-heading">
         <div>
-          <p className="eyebrow">AIR BELUGA · END OF SHIFT</p>
           <h2 id="summary-heading" tabIndex={-1} ref={heading}>
-            {session.challenge.kind === 'DAILY'
-              ? 'Daily shift complete'
-              : 'Shift complete'}
+            {isDaily ? 'Daily shift complete' : 'Shift complete'}
           </h2>
           <p>
             {correct === session.results.length
               ? 'Every passenger, thoughtfully handled. A good day at the desk.'
-              : 'Your counter is closed. Let’s take a look at what you learned.'}
+              : 'Your counter is closed. Review each decision below.'}
           </p>
         </div>
         <div className="completion-stamp" aria-hidden="true">
@@ -49,23 +73,24 @@ export function StageSummary({
           </span>
         </div>
       </div>
+
       <div className="report-stats">
         <div>
-          <span>CORRECT DECISIONS</span>
+          <span>Correct decisions</span>
           <strong>
             {correct}
             <small> / {session.results.length}</small>
           </strong>
         </div>
         <div>
-          <span>SHIFT SCORE</span>
+          <span>Shift score</span>
           <strong>
             {session.totalScore}
             <small> / {maximumScore}</small>
           </strong>
         </div>
         <div>
-          <span>INQUIRY POINTS</span>
+          <span>Inquiry points</span>
           <strong>
             {session.results.reduce(
               (total, result) => total + result.score.inquiry,
@@ -78,10 +103,12 @@ export function StageSummary({
           </strong>
         </div>
       </div>
+
       <p className="report-total">
         {correct} of {session.results.length} correct · {session.totalScore} of{' '}
         {maximumScore} points.
       </p>
+
       <div className="report-actions actions">
         {onExit && (
           <button type="button" className="button-primary" onClick={onExit}>
@@ -92,10 +119,17 @@ export function StageSummary({
         <button type="button" onClick={onRestart}>
           {restartLabel}
         </button>
+        {isDaily && (
+          <button type="button" onClick={copyDailyShare}>
+            <Icon name={copied ? 'check' : 'ticket'} />
+            {copied ? 'Result copied' : 'Copy daily result'}
+          </button>
+        )}
       </div>
+
       <div className="review-heading">
         <h3>Your passengers</h3>
-        <span>A little reflection goes a long way.</span>
+        <span>Expand any case to inspect its rules and sources.</span>
       </div>
       <ol className="stage-results">
         {session.results.map((result, index) => {
@@ -117,13 +151,13 @@ export function StageSummary({
                     {result.correct ? 'Correct' : 'Incorrect'}
                   </span>
                 </span>
-                <span>
-                  <span className="eyebrow">
-                    PASSENGER {String(index + 1).padStart(2, '0')} ·{' '}
+                <span className="result-row-body">
+                  <span className="result-meta">
+                    Passenger {String(index + 1).padStart(2, '0')} ·{' '}
                     {item.passenger.nationality} · {routeLabel}
                   </span>
                   <strong>{item.passenger.displayName}</strong>
-                  <span>
+                  <span className="result-decision-line">
                     {DECISION_LABELS[result.decision]}
                     {!result.correct &&
                       ` · Expected ${DECISION_LABELS[result.expectedDecision]}`}

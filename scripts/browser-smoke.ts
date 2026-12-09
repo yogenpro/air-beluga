@@ -71,34 +71,55 @@ try {
     );
     await page.goto(`${baseURL}/?mode=stage&stage=001-sfo`);
     await page
-      .getByRole('button', { name: 'Start shift', exact: true })
-      .focus();
-    await page.keyboard.press('Enter');
-    await page
       .getByRole('heading', { name: 'Passenger 1 of 8: Ari Vale', exact: true })
       .waitFor();
+    // Primary document is immediately face-up on the counter without extra click friction.
+    await page.locator('#document-passport').waitFor({ state: 'visible' });
+    // Verify zero interactive buttons sit inside aria-hidden containers.
+    assert.equal(
+      await page.locator('[aria-hidden="true"] button').count(),
+      0,
+      'No interactive buttons may be wrapped in aria-hidden',
+    );
+    // Switch to the second presented document via its tab.
+    await page.getByRole('tab', { name: 'visa (visa)', exact: true }).click();
+    await page.locator('#document-visa').waitFor({ state: 'visible' });
+    // Clickable fact lookup cross-references straight into the Travel reference.
     await page
-      .getByRole('button', { name: 'Inspect passport (passport)', exact: true })
-      .click();
-    await page
-      .getByRole('button', { name: 'Inspect visa (visa)', exact: true })
-      .click();
-    await page
-      .getByRole('link', { name: 'Open travel reference', exact: true })
-      .click();
-    await page
-      .getByLabel('Search rules', { exact: true })
-      .fill('visitor permission');
-    await page
-      .getByText('Training visitor permission', { exact: true })
+      .getByRole('button', {
+        name: 'Look up travel rules for XZ · State XZ',
+        exact: true,
+      })
       .click();
     await page
       .getByText(/Invented exercise rule: fictional XZ visitors/)
       .waitFor({ state: 'visible' });
-    await page.getByLabel('Jurisdiction', { exact: true }).selectOption('GB');
+    await page.getByRole('button', { name: /Show all/ }).click();
     await page
-      .getByRole('link', { name: 'Back to passenger', exact: true })
+      .getByLabel('Search rules', { exact: true })
+      .fill('visitor permission');
+    await page
+      .getByRole('button', { name: /Training visitor permission/ })
       .click();
+    await page
+      .getByText(/Invented exercise rule: fictional XZ visitors/)
+      .waitFor({ state: 'visible' });
+    if (name === 'mobile') {
+      await page
+        .getByRole('button', { name: 'Passenger', exact: true })
+        .click();
+    }
+    // Verify desktop Travel Reference stays sticky while scrolling down to decisions.
+    if (name === 'desktop') {
+      await page.locator('.decision-panel').scrollIntoViewIfNeeded();
+      const refBottom = await page
+        .locator('#reference-pane')
+        .evaluate((el) => el.getBoundingClientRect().bottom);
+      assert(
+        refBottom > 100,
+        `Desktop Travel reference must stay sticky in view (bottom=${refBottom})`,
+      );
+    }
     await noOverflow(page);
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.screenshot({
@@ -120,9 +141,7 @@ try {
       .getByRole('heading', { name: 'Passenger 2 of 8: Bo Reed', exact: true })
       .waitFor();
     assert.equal(
-      await page
-        .getByRole('button', { name: 'Inspect visa (visa)', exact: true })
-        .count(),
+      await page.getByRole('tab', { name: 'visa (visa)', exact: true }).count(),
       0,
       'Hidden visa must not appear',
     );
@@ -130,9 +149,11 @@ try {
       .getByRole('button', { name: 'Ask for destination visa', exact: true })
       .click();
     await visible(page, 'Here is my training visitor visa.');
+    // Newly revealed visa appears automatically in the counter tray & inline response jump.
     await page
-      .getByRole('button', { name: 'Inspect visa (visa)', exact: true })
-      .click();
+      .getByRole('tab', { name: 'visa (visa)', exact: true })
+      .waitFor({ state: 'visible' });
+    await page.locator('#document-visa').waitFor({ state: 'visible' });
     await page.reload();
     await visible(page, 'Here is my training visitor visa.');
     assert.equal(
@@ -145,8 +166,8 @@ try {
       true,
     );
     await page
-      .getByRole('button', { name: 'Close visa (visa)', exact: true })
-      .waitFor();
+      .getByRole('tab', { name: 'visa (visa)', exact: true })
+      .waitFor({ state: 'visible' });
     const requestCount = requests.length;
     await context.setOffline(true);
     await decision(page, 'Check in');
@@ -212,10 +233,21 @@ try {
     await page
       .getByRole('heading', { name: 'Passenger 1 of 8: Ari Vale', exact: true })
       .waitFor();
+    // Verify Restart -> Keep playing manages focus cleanly instead of dropping to body.
     await page.getByRole('button', { name: 'Restart', exact: true }).click();
+    assert.equal(
+      await page.evaluate(() => document.activeElement?.textContent?.trim()),
+      'Keep playing',
+      'Restart confirmation must move focus into the confirmation controls',
+    );
     await page
       .getByRole('button', { name: 'Keep playing', exact: true })
       .click();
+    assert.equal(
+      await page.evaluate(() => document.activeElement?.textContent?.trim()),
+      'Restart',
+      'Closing restart confirmation must return focus to Restart',
+    );
     await page.evaluate((storageKey) => {
       const record = JSON.parse(localStorage.getItem(storageKey)!);
       record.storageVersion = 999;
@@ -240,7 +272,7 @@ try {
     );
     await context.close();
     console.log(
-      `${name}: complete stage, keyboard/mouse, reference, document requests, offline play, resume, restart, incompatible/corrupt saves passed.`,
+      `${name}: complete stage, direct counter entry, sticky manual, fact lookup, focus return, offline play, resume, restart, incompatible/corrupt saves passed.`,
     );
   }
 
@@ -258,16 +290,12 @@ try {
     page,
     'Saving is unavailable in this browser. You can still play while this page stays open.',
   );
-  await page.getByRole('button', { name: 'Start shift', exact: true }).click();
   await decision(page, 'Check in');
   await blocked.close();
 
   const premature = await browser.newContext();
   const prematurePage = await premature.newPage();
   await prematurePage.goto(`${baseURL}/?mode=stage&stage=001-sfo`);
-  await prematurePage
-    .getByRole('button', { name: 'Start shift', exact: true })
-    .click();
   await decision(prematurePage, 'Check in');
   await prematurePage
     .getByRole('button', { name: 'Check in', exact: true })
@@ -294,7 +322,7 @@ try {
   await premature.close();
 
   const failure = await browser.newContext();
-  await failure.route('**/data/manifest.json', (route) =>
+  await failure.route('**/data/releases.json', (route) =>
     route.fulfill({ status: 503, body: 'Unavailable' }),
   );
   const failedPage = await failure.newPage();
@@ -305,12 +333,12 @@ try {
       exact: true,
     })
     .waitFor();
-  await failure.unroute('**/data/manifest.json');
+  await failure.unroute('**/data/releases.json');
   await failedPage
     .getByRole('button', { name: 'Retry loading', exact: true })
     .click();
   await failedPage
-    .getByRole('button', { name: 'Start shift', exact: true })
+    .getByRole('heading', { name: 'Passenger 1 of 8: Ari Vale', exact: true })
     .waitFor();
   await failure.close();
   await runMilestone3BrowserChecks(
