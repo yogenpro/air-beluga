@@ -1,0 +1,149 @@
+{
+  "id": "sa-001",
+  "version": 1,
+  "title": "Airside Airbridge refuel en route to Antarctica",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-09. Fictional passenger, itinerary clocks and synthetic identifiers.",
+  "review": {
+    "reviewer": "Antigravity (AI source review)",
+    "reviewedDate": "2026-12-09",
+    "method": "Cross-checked Ascension Island Government e-visa policy, UK FCDO Falkland Islands advice, Chile Servicio Nacional de Migraciones and Antarctic Treaty Madrid Protocol.",
+    "notes": "British citizen transiting Ascension airside on the Airbridge does not need an Ascension e-Visa; visa-exempt for short tourist stays in Falklands and Chile; confirmed Antarctic operator permit and onward booking satisfy all legs."
+  },
+  "difficulty": "MEDIUM",
+  "ruleSnapshotId": "weird-corridors-rules-2026-12-09-v1",
+  "travelDate": "2026-12-09",
+  "itinerary": [
+    {
+      "from": "HLE",
+      "scheduledDeparture": "2026-12-09T14:30:00Z",
+      "to": "ASI",
+      "destinationCountry": "SH",
+      "transit": "AIRSIDE",
+      "separateTicket": false
+    },
+    {
+      "from": "ASI",
+      "to": "MPN",
+      "destinationCountry": "FK",
+      "transit": "LANDSIDE",
+      "separateTicket": false
+    },
+    {
+      "from": "MPN",
+      "to": "PUQ",
+      "destinationCountry": "CL",
+      "transit": "LANDSIDE",
+      "separateTicket": false
+    },
+    {
+      "from": "PUQ",
+      "to": "TNM",
+      "destinationCountry": "AQ",
+      "transit": "NONE",
+      "separateTicket": false
+    }
+  ],
+  "passenger": {
+    "displayName": "Callum Fraser",
+    "nationality": "GB"
+  },
+  "assumptions": [
+    "Tourist expedition for 12 days total; accommodation in Stanley and Punta Arenas, sufficient funds and polar medical evacuation insurance are verified.",
+    "Remaining inside the Ascension Island airhead transit area qualifies for the published Airbridge transit exemption."
+  ],
+  "documents": [
+    {
+      "id": "passport",
+      "type": "PASSPORT",
+      "issuingCountry": "GB",
+      "holder": "Callum Fraser",
+      "validFrom": "2024-03-01",
+      "validUntil": "2034-03-01",
+      "attributes": {
+        "passportKind": "ORDINARY",
+        "biometric": true,
+        "number": "GB-SYNTHETIC-801"
+      }
+    },
+    {
+      "id": "onward-ticket",
+      "type": "ONWARD_TICKET",
+      "issuingCountry": "FK",
+      "holder": "Callum Fraser",
+      "validFrom": "2026-12-09",
+      "validUntil": "2026-12-22",
+      "attributes": {
+        "category": "Confirmed Airbridge & Antarctic fly-cruise itinerary (returning via PUQ)",
+        "bookingReference": "AB-ICE-801",
+        "destinationCountry": "AQ"
+      }
+    },
+    {
+      "id": "antarctic-permit",
+      "type": "ELECTRONIC_AUTHORIZATION",
+      "issuingCountry": "AQ",
+      "holder": "Callum Fraser",
+      "validFrom": "2026-11-15",
+      "validUntil": "2027-03-15",
+      "attributes": {
+        "documentCode": "AT-PERMIT",
+        "category": "Antarctic Treaty expedition operator environmental permit (King George Island)",
+        "destinationCountry": "AQ",
+        "status": "APPROVED",
+        "linkedPassportNumber": "GB-SYNTHETIC-801"
+      }
+    }
+  ],
+  "initiallyPresentedDocumentIds": ["passport"],
+  "clues": [
+    "I'm heading all the way down to King George Island for a wildlife fly-cruise, stopping briefly at Ascension to refuel on the way to the Falklands and Punta Arenas."
+  ],
+  "questions": [
+    {
+      "id": "confirm-airbridge",
+      "label": "Confirm Ascension airside transit handling and onward booking",
+      "response": "Carrier records confirm Callum stays inside the Ascension airhead transit lounge en route to Mount Pleasant, and he hands over his confirmed onward/return expedition itinerary.",
+      "revealsDocumentIds": ["onward-ticket"],
+      "justified": true,
+      "kind": "DOCUMENT_CHECK"
+    },
+    {
+      "id": "check-antarctic-permit",
+      "label": "Verify Antarctic Treaty expedition operator permit",
+      "response": "Simulated expedition manifest check returns an approved Antarctic Treaty environmental authorization linked to passport GB-SYNTHETIC-801.",
+      "revealsDocumentIds": ["antarctic-permit"],
+      "justified": true,
+      "kind": "DOCUMENT_CHECK"
+    },
+    {
+      "id": "ask-chile-visa",
+      "label": "Ask for a Chilean consular tourist visa",
+      "response": "British ordinary passport holders do not need a prior Chilean tourist visa for short visits through Punta Arenas.",
+      "revealsDocumentIds": [],
+      "justified": false,
+      "kind": "PASSENGER"
+    }
+  ],
+  "resolution": {
+    "expectedDecision": "CHECK_IN",
+    "paths": [
+      {
+        "id": "airbridge-antarctica-clear",
+        "requiredDocumentIds": [
+          "passport",
+          "onward-ticket",
+          "antarctic-permit"
+        ],
+        "requiredQuestionIds": ["confirm-airbridge", "check-antarctic-permit"]
+      }
+    ]
+  },
+  "rationale": "Although British citizens ordinarily need an Ascension Island e-Visa to enter Ascension, Callum stays airside inside the Airbridge transit lounge en route to the Falklands, where the transit exemption applies. He is visa-exempt as a short-stay tourist in both the Falklands (with confirmed onward ticket) and Chile, and his linked Antarctic Treaty operator permit covers King George Island.",
+  "ruleIds": [
+    "cor-sh-ascension",
+    "cor-fk-entry",
+    "cor-cl-gateway",
+    "cor-aq-antarctica"
+  ]
+}

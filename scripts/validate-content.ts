@@ -10,6 +10,12 @@ try {
   await access(
     new URL('../public/art/documents/issuer-patterns-v1.webp', import.meta.url),
   );
+  await access(
+    new URL(
+      '../public/art/documents/issuer-patterns-corridors-v1.webp',
+      import.meta.url,
+    ),
+  );
   console.log(
     `Document art: ${art.sourceDocuments} source documents and ${art.archiveDocuments} archived documents have explicit visual profiles.`,
   );

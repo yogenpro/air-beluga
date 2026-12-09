@@ -497,6 +497,7 @@ export function GameLibrary({
                     airport: stage.departureAirport,
                     historical: stage.historical,
                     network: stage.network,
+                    corridor: stage.corridor,
                   }}
                 />
               </>
@@ -509,29 +510,41 @@ export function GameLibrary({
                     a story to work out.
                   </p>
                 </div>
-                <div className="shift-catalog">
-                  {content.stages
-                    .filter((item) => item.verificationStatus === 'VERIFIED')
-                    .map((item) => (
-                      <button
-                        type="button"
-                        className="catalog-card"
-                        key={item.id}
-                        onClick={() =>
-                          navigate({ mode: 'STAGE', stageId: item.id })
-                        }
-                      >
-                        <span className="catalog-route">
-                          <span>{item.departureAirport}</span>
-                          <Icon name="plane" />
-                          <span
-                            className={
-                              item.network && item.network.hubs.length > 1
-                                ? 'network-hubs'
-                                : undefined
-                            }
-                          >
-                            {item.network
+                {(() => {
+                  const verifiedStages = content.stages.filter(
+                    (item) => item.verificationStatus === 'VERIFIED',
+                  );
+                  const corridorStages = verifiedStages.filter(
+                    (item) => item.corridor,
+                  );
+                  const standardStages = verifiedStages.filter(
+                    (item) => !item.corridor,
+                  );
+                  const renderCard = (
+                    item: (typeof verifiedStages)[number],
+                  ) => (
+                    <button
+                      type="button"
+                      className={`catalog-card ${item.corridor ? 'catalog-card-corridor' : ''}`}
+                      key={item.id}
+                      onClick={() =>
+                        navigate({ mode: 'STAGE', stageId: item.id })
+                      }
+                    >
+                      <span className="catalog-route">
+                        <span>{item.departureAirport}</span>
+                        <Icon name="plane" />
+                        <span
+                          className={
+                            (item.network && item.network.hubs.length > 1) ||
+                            item.corridor
+                              ? 'network-hubs'
+                              : undefined
+                          }
+                        >
+                          {item.corridor
+                            ? item.corridor.stops.join(' · ')
+                            : item.network
                               ? item.network.hubs.join(' / ')
                               : content.cases
                                   .find(
@@ -539,29 +552,75 @@ export function GameLibrary({
                                       passenger.id === item.caseIds[0],
                                   )!
                                   .itinerary.at(-1)!.to}
-                          </span>
                         </span>
-                        <span className="catalog-meta">
-                          {item.network
+                      </span>
+                      <span className="catalog-meta">
+                        {item.corridor
+                          ? `${item.corridor.series.toUpperCase()} · ${item.departureAirport} desk`
+                          : item.network
                             ? `Modeled on ${item.network.modeledOn} · via ${item.network.hubs.join(' / ')}`
                             : item.historical
                               ? `HISTORICAL · ${item.scheduledDeparture.slice(0, 10)}`
                               : 'Source-reviewed'}{' '}
-                          · {item.caseIds.length} passengers
-                        </span>
-                        <span className="card-title">{item.title}</span>
-                        <span className="card-description">
-                          {item.historical
+                        · {item.caseIds.length} passengers
+                      </span>
+                      <span className="card-title">{item.title}</span>
+                      <span className="card-description">
+                        {item.corridor
+                          ? item.corridor.tagline
+                          : item.historical
                             ? 'COVID-era reports, laboratory checks, and a clock that matters.'
                             : 'Passports, permits, and asking the right questions.'}
-                        </span>
-                        <span className="card-cta">
-                          Start shift
-                          <Icon name="arrow" />
-                        </span>
-                      </button>
-                    ))}
-                </div>
+                      </span>
+                      <span className="card-cta">
+                        Start shift
+                        <Icon name="arrow" />
+                      </span>
+                    </button>
+                  );
+                  return (
+                    <>
+                      {corridorStages.length > 0 && (
+                        <section
+                          className="catalog-section"
+                          aria-labelledby="corridors-heading"
+                        >
+                          <div className="catalog-section-heading">
+                            <h2 id="corridors-heading">
+                              Weird Corridors series
+                            </h2>
+                            <p>
+                              Remote island counters, overseas-territory border
+                              traps, split islands, and Antarctica.
+                            </p>
+                          </div>
+                          <div className="shift-catalog">
+                            {corridorStages.map(renderCard)}
+                          </div>
+                        </section>
+                      )}
+                      <section
+                        className="catalog-section"
+                        aria-labelledby="standard-shifts-heading"
+                      >
+                        {corridorStages.length > 0 && (
+                          <div className="catalog-section-heading">
+                            <h2 id="standard-shifts-heading">
+                              Hub networks &amp; classic desks
+                            </h2>
+                            <p>
+                              Major airline connections, document curveballs,
+                              and historical shifts.
+                            </p>
+                          </div>
+                        )}
+                        <div className="shift-catalog">
+                          {standardStages.map(renderCard)}
+                        </div>
+                      </section>
+                    </>
+                  );
+                })()}
                 <p className="catalog-note">
                   <Icon name="globe" /> More complex journeys will arrive as new
                   shifts are written and reviewed.

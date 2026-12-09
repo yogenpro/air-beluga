@@ -33,6 +33,7 @@ export interface DeskMetadata {
   airport: string;
   historical?: boolean;
   network?: Stage['network'];
+  corridor?: Stage['corridor'];
 }
 
 interface DeskState {
@@ -195,12 +196,17 @@ export function GameDesk({
   const passengerView =
     session && passengerCase ? getPassengerView(session, content) : null;
 
-  // Warm the compressed country-pattern atlas once when a shift opens so offline card flips work cleanly.
+  // Warm compressed country-pattern atlases once when a shift opens so offline card flips work cleanly.
   useEffect(() => {
     if (atlasWarmed || typeof Image === 'undefined') return;
     atlasWarmed = true;
-    const img = new Image();
-    img.src = `${import.meta.env.BASE_URL}art/documents/issuer-patterns-v1.webp`;
+    for (const file of [
+      'issuer-patterns-v1.webp',
+      'issuer-patterns-corridors-v1.webp',
+    ]) {
+      const img = new Image();
+      img.src = `${import.meta.env.BASE_URL}art/documents/${file}`;
+    }
   }, []);
 
   // Reset per-passenger lookup filter and default face-up document on passenger change.
@@ -435,6 +441,20 @@ export function GameDesk({
                       {index > 0 && ' · '}
                       <a href={source.url} target="_blank" rel="noreferrer">
                         {source.publisher} network {index + 1}
+                      </a>
+                    </span>
+                  ))}
+                </p>
+              )}
+              {metadata.corridor && (
+                <p className="shift-info-network">
+                  <strong>{metadata.corridor.series}</strong> ·{' '}
+                  {metadata.corridor.tagline} Route references:{' '}
+                  {metadata.corridor.sources.map((source, index) => (
+                    <span key={source.url}>
+                      {index > 0 && ' · '}
+                      <a href={source.url} target="_blank" rel="noreferrer">
+                        {source.publisher}
                       </a>
                     </span>
                   ))}

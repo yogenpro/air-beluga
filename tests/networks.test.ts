@@ -77,13 +77,21 @@ describe('real airline network shifts', () => {
         'utf8',
       ),
     );
-    expect(content.cases.filter((item) => !cases.includes(item))).toEqual(
+    const v4 = library.versions['airline-networks-2026-11-03-v4']!;
+    expect(v4.cases.filter((item) => !/^(ana|cx|sq)-/.test(item.id))).toEqual(
       previous.cases,
     );
-    expect(content.stages.filter((item) => !item.network)).toEqual(
+    expect(v4.stages.filter((item) => !item.network)).toEqual(previous.stages);
+    expect(v4.ruleSnapshots.slice(0, -1)).toEqual(previous.ruleSnapshots);
+    expect(content.cases.slice(0, previous.cases.length)).toEqual(
+      previous.cases,
+    );
+    expect(content.stages.slice(0, previous.stages.length)).toEqual(
       previous.stages,
     );
-    expect(content.ruleSnapshots.slice(0, -1)).toEqual(previous.ruleSnapshots);
+    expect(
+      content.ruleSnapshots.slice(0, previous.ruleSnapshots.length),
+    ).toEqual(previous.ruleSnapshots);
     for (const stage of stages) {
       expect(stage.caseIds).toHaveLength(8);
       expect(
@@ -208,7 +216,7 @@ describe('real airline network shifts', () => {
       if (change === 'wrong-stage') pool.stageId = '006-lax-hong-kong-network';
       if (change === 'wrong-jurisdiction')
         copy.ruleSnapshots
-          .at(-1)!
+          .find((snapshot) => snapshot.id === 'network-rules-2026-11-03-v1')!
           .rules.find(
             (rule) => rule.id === 'net-jp-entry',
           )!.jurisdictionCountry = 'CA';

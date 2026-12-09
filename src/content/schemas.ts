@@ -281,6 +281,15 @@ export const StageSchema = z
       })
       .strict()
       .optional(),
+    corridor: z
+      .object({
+        series: text,
+        tagline: text,
+        stops: z.array(airport).min(1),
+        sources: z.array(SourceSchema).min(1),
+      })
+      .strict()
+      .optional(),
     historical: z.boolean().optional(),
     flightLabel: text,
     scheduledDeparture: z.iso.datetime(),

@@ -1,0 +1,96 @@
+{
+  "id": "pac-003",
+  "version": 1,
+  "title": "PRC traveller to Saipan holding suspended EVS-TAP notice",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-09. Fictional passenger, itinerary clocks and synthetic identifiers.",
+  "review": {
+    "reviewer": "Antigravity (AI source review)",
+    "reviewedDate": "2026-12-09",
+    "method": "Cross-checked DHS/CBP CNMI travel authorization policy and EVS-TAP suspension.",
+    "notes": "DHS/CBP suspended the CNMI EVS-TAP parole/waiver program for PRC nationals; a suspended EVS-TAP notice cannot replace a valid U.S. B-1/B-2 visitor visa for Saipan (SPN)."
+  },
+  "difficulty": "MEDIUM",
+  "ruleSnapshotId": "weird-corridors-rules-2026-12-09-v1",
+  "travelDate": "2026-12-09",
+  "itinerary": [
+    {
+      "from": "ROR",
+      "scheduledDeparture": "2026-12-09T04:00:00Z",
+      "to": "GUM",
+      "destinationCountry": "GU",
+      "transit": "AIRSIDE",
+      "separateTicket": false
+    },
+    {
+      "from": "GUM",
+      "to": "SPN",
+      "destinationCountry": "MP",
+      "transit": "NONE",
+      "separateTicket": false
+    }
+  ],
+  "passenger": {
+    "displayName": "Junwei Lin",
+    "nationality": "CN"
+  },
+  "assumptions": [
+    "No U.S. lawful permanent residence or alternate nationality applies unless established."
+  ],
+  "documents": [
+    {
+      "id": "passport",
+      "type": "PASSPORT",
+      "issuingCountry": "CN",
+      "holder": "Junwei Lin",
+      "validFrom": "2022-10-01",
+      "validUntil": "2032-10-01",
+      "attributes": {
+        "passportKind": "ORDINARY",
+        "biometric": true,
+        "number": "CN-SYNTHETIC-823"
+      }
+    },
+    {
+      "id": "evs-tap",
+      "type": "ELECTRONIC_AUTHORIZATION",
+      "issuingCountry": "US",
+      "holder": "Junwei Lin",
+      "validFrom": "2025-11-01",
+      "validUntil": "2027-11-01",
+      "attributes": {
+        "documentCode": "EVS-TAP",
+        "category": "CNMI EVS-TAP Electronic Authorization Notice (PROGRAM SUSPENDED)",
+        "destinationCountry": "MP",
+        "status": "SUSPENDED",
+        "linkedPassportNumber": "CN-SYNTHETIC-823"
+      }
+    }
+  ],
+  "initiallyPresentedDocumentIds": ["passport", "evs-tap"],
+  "clues": [
+    "I'm flying to Saipan for a diving trip using the CNMI China visa waiver printout I saved—it still shows an expiry date in 2027!"
+  ],
+  "questions": [
+    {
+      "id": "ask-us-visa-cnmi",
+      "label": "Ask if he holds a valid U.S. visitor visa (B-1/B-2) or U.S. permanent residence",
+      "response": "Junwei confirms he has no U.S. B-1/B-2 visa and no U.S. Green Card; he relied exclusively on the EVS-TAP authorization printout.",
+      "revealsDocumentIds": [],
+      "justified": true,
+      "kind": "PASSENGER"
+    }
+  ],
+  "resolution": {
+    "expectedDecision": "DENY",
+    "paths": [
+      {
+        "id": "suspended-evstap-saipan",
+        "requiredDocumentIds": ["passport", "evs-tap"],
+        "requiredQuestionIds": ["ask-us-visa-cnmi"]
+      }
+    ]
+  },
+  "rationale": "DHS and CBP suspended the CNMI EVS-TAP program. Despite the original 2027 printout date, a suspended EVS-TAP notice is invalid for boarding; PRC nationals flying to Saipan (SPN) or Guam require a valid U.S. visa, which Junwei does not hold.",
+  "ruleIds": ["cor-gu-cnmi-vwp", "cor-mp-cnmi"]
+}

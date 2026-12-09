@@ -1,0 +1,103 @@
+{
+  "id": "sa-003",
+  "version": 1,
+  "title": "Paid Falkland Islands marine contract on visitor status",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-09. Fictional passenger, itinerary clocks and synthetic identifiers.",
+  "review": {
+    "reviewer": "Antigravity (AI source review)",
+    "reviewedDate": "2026-12-09",
+    "method": "Cross-checked UK FCDO Falkland Islands entry requirements and Ascension Airbridge transit rules.",
+    "notes": "Canadian citizens are visa-exempt for Falklands tourism up to one month, but paid contract employment strictly requires an issued Falkland Islands work permit before travel; a pending application is not permission."
+  },
+  "difficulty": "MEDIUM",
+  "ruleSnapshotId": "weird-corridors-rules-2026-12-09-v1",
+  "travelDate": "2026-12-09",
+  "itinerary": [
+    {
+      "from": "HLE",
+      "scheduledDeparture": "2026-12-09T14:30:00Z",
+      "to": "ASI",
+      "destinationCountry": "SH",
+      "transit": "AIRSIDE",
+      "separateTicket": false
+    },
+    {
+      "from": "ASI",
+      "to": "MPN",
+      "destinationCountry": "FK",
+      "transit": "NONE",
+      "separateTicket": false
+    }
+  ],
+  "passenger": {
+    "displayName": "Nolan Tremblay",
+    "nationality": "CA"
+  },
+  "assumptions": [
+    "Canadian citizens are visa-exempt for short tourist visits in the Falkland Islands, not for employment.",
+    "Medical evacuation insurance and Stanley accommodation are arranged by his prospective employer."
+  ],
+  "documents": [
+    {
+      "id": "passport",
+      "type": "PASSPORT",
+      "issuingCountry": "CA",
+      "holder": "Nolan Tremblay",
+      "validFrom": "2022-07-01",
+      "validUntil": "2032-07-01",
+      "attributes": {
+        "passportKind": "ORDINARY",
+        "biometric": true,
+        "number": "CA-SYNTHETIC-803"
+      }
+    },
+    {
+      "id": "onward-ticket",
+      "type": "ONWARD_TICKET",
+      "issuingCountry": "FK",
+      "holder": "Nolan Tremblay",
+      "validFrom": "2026-12-09",
+      "validUntil": "2027-06-05",
+      "attributes": {
+        "category": "Return booking MPN → ASI → HLE (six months later)",
+        "bookingReference": "AB-FK-803",
+        "destinationCountry": "FK"
+      }
+    }
+  ],
+  "initiallyPresentedDocumentIds": ["passport", "onward-ticket"],
+  "clues": [
+    "My hydrographic survey ship starts work out of Stanley next Monday. My boss told me Canadians don't need a tourist visa for the Falklands, so I can just start working while my paperwork catches up."
+  ],
+  "questions": [
+    {
+      "id": "ask-work-permit",
+      "label": "Ask for an issued Falkland Islands work permit",
+      "response": "Nolan confirms he is flying in for a paid six-month marine-survey contract and has only an email showing his employer submitted the work-permit application; no Falkland Islands work permit has been issued.",
+      "revealsDocumentIds": [],
+      "justified": true,
+      "kind": "PASSENGER"
+    },
+    {
+      "id": "confirm-ascension-airside",
+      "label": "Confirm Ascension airhead transit handling",
+      "response": "Carrier records confirm Nolan stays airside inside the Ascension transit area on the Airbridge refuel, so Ascension e-Visa is not the barrier.",
+      "revealsDocumentIds": [],
+      "justified": true,
+      "kind": "DOCUMENT_CHECK"
+    }
+  ],
+  "resolution": {
+    "expectedDecision": "DENY",
+    "paths": [
+      {
+        "id": "missing-falklands-work-permit",
+        "requiredDocumentIds": ["passport", "onward-ticket"],
+        "requiredQuestionIds": ["ask-work-permit", "confirm-ascension-airside"]
+      }
+    ]
+  },
+  "rationale": "Although Nolan remains airside during the Ascension refuel and Canadians are visa-exempt for one-month tourist visits to the Falkland Islands, employment is strictly prohibited on visitor status. Entering for a six-month paid contract without an issued Falkland Islands work permit fails Falklands entry requirements.",
+  "ruleIds": ["cor-sh-ascension", "cor-fk-entry"]
+}

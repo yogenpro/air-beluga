@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "currentContentVersion": "airline-networks-2026-11-03-v4",
+  "currentContentVersion": "weird-corridors-2026-12-09-v5",
   "releases": [
     {
       "contentVersion": "illustrative-v1",
@@ -26,6 +26,11 @@
       "contentVersion": "airline-networks-2026-11-03-v4",
       "path": "releases/airline-networks-2026-11-03-v4/bundle.json",
       "sha256": "87a82b1a990c24ac077de42f34b15901b6aed6ad8a2f7d178025fead364122fa"
+    },
+    {
+      "contentVersion": "weird-corridors-2026-12-09-v5",
+      "path": "releases/weird-corridors-2026-12-09-v5/bundle.json",
+      "sha256": "b607fea3efa9e7698ef98d295de9675308adc20b90861ab2b21dbf36e3cf4053"
     }
   ],
   "dailySchedule": [
