@@ -611,12 +611,22 @@ export function DocumentArtwork({
   const [back, setBack] = useState(false);
   const [enlarged, setEnlarged] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
+  const enlargeTrigger = useRef<HTMLButtonElement>(null);
+  const wasEnlarged = useRef(false);
   const id = useId();
   useEffect(() => {
-    if (!enlarged) return;
-    const node = dialog.current;
-    node?.showModal();
-    return () => node?.close();
+    if (enlarged) {
+      wasEnlarged.current = true;
+      const node = dialog.current;
+      if (node && !node.open) node.showModal();
+      return () => {
+        if (node?.open) node.close();
+      };
+    }
+    if (wasEnlarged.current) {
+      wasEnlarged.current = false;
+      enlargeTrigger.current?.focus();
+    }
   }, [enlarged]);
   if (!design)
     return (
@@ -626,6 +636,14 @@ export function DocumentArtwork({
       </p>
     );
   const flippable = design.layout.endsWith('residence-card');
+  const closeDialog = () => {
+    if (dialog.current?.open) {
+      dialog.current.close();
+    } else {
+      setEnlarged(false);
+      enlargeTrigger.current?.focus();
+    }
+  };
   return (
     <PortraitIdentity value={passengerName}>
       <div className="document-artwork">
@@ -642,6 +660,7 @@ export function DocumentArtwork({
               </button>
             )}
             <button
+              ref={enlargeTrigger}
               type="button"
               onClick={() => setEnlarged(true)}
               aria-label={`Enlarge ${document.id}`}
@@ -660,11 +679,7 @@ export function DocumentArtwork({
           >
             <div className="art-dialog-heading">
               <strong id={id}>{design.title} · enlarged inspection</strong>
-              <button
-                type="button"
-                onClick={() => setEnlarged(false)}
-                autoFocus
-              >
+              <button type="button" onClick={closeDialog} autoFocus>
                 Close ×
               </button>
             </div>

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { ContentLibrary } from '../content/library';
 import {
   readDailyResults,
@@ -8,16 +8,38 @@ import {
 import { browserStorage } from '../storage/progress';
 import { StageSummary } from './StageSummary';
 import { Icon } from './Icons';
-export function DailyHistory({ library }: { library: ContentLibrary }) {
+export function DailyHistory({
+  library,
+  onEnsureVersions,
+}: {
+  library: ContentLibrary;
+  onEnsureVersions?: (versions: string[]) => void;
+}) {
   const [history] = useState(() => readDailyResults(browserStorage()));
   const [selected, setSelected] = useState<DailyResult | null>(null);
+
+  useEffect(() => {
+    if (history.status !== 'READY') return;
+    const missing = [
+      ...new Set(history.entries.map((entry) => entry.session.contentVersion)),
+    ].filter(
+      (version) =>
+        !library.versions[version] &&
+        !library.unavailableVersions.includes(version),
+    );
+    if (missing.length > 0) onEnsureVersions?.(missing);
+  }, [
+    history,
+    library.versions,
+    library.unavailableVersions,
+    onEnsureVersions,
+  ]);
   const reviewed = selected ? reviewDailyResult(library, selected) : null;
   if (reviewed?.status === 'VALID') {
     const scoring = reviewed.content.manifest.scoring;
     return (
       <>
         <div className="page-heading">
-          <p className="eyebrow">FROM YOUR SHIFT HISTORY</p>
           <h1>Saved shift report</h1>
           <p>
             Completed{' '}
@@ -48,7 +70,6 @@ export function DailyHistory({ library }: { library: ContentLibrary }) {
   return (
     <>
       <div className="page-heading">
-        <p className="eyebrow">A FEW JOURNEYS TO LOOK BACK ON</p>
         <h1>Shift history</h1>
         <p>Your past daily shifts, saved on this device.</p>
       </div>
@@ -102,6 +123,11 @@ export function DailyHistory({ library }: { library: ContentLibrary }) {
                     View report
                     <Icon name="arrow" />
                   </button>
+                ) : checked.status === 'UNAVAILABLE' &&
+                  !library.unavailableVersions.includes(
+                    entry.session.contentVersion,
+                  ) ? (
+                  <p role="status">Loading archived shift…</p>
                 ) : (
                   <p>
                     {checked.status === 'UNAVAILABLE'

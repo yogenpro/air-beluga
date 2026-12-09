@@ -15,23 +15,23 @@
   margin-bottom: 8px;
 }
 .art-tools > span {
-  color: #60716b;
-  font-size: 10px;
+  color: #4a5a53;
+  font-size: 12px;
 }
 .art-tools > div {
   display: flex;
-  gap: 6px;
+  gap: 8px;
   flex-shrink: 0;
 }
 .art-tools button,
 .document-art-dialog button {
-  min-height: 36px;
-  padding: 6px 9px;
+  min-height: 40px;
+  padding: 6px 12px;
   background: #f6edda;
-  color: #315b54;
-  border: 1px solid #a4b3a1;
-  box-shadow: 0 2px 0 #314e4120;
-  font-size: 11px;
+  color: #1f443e;
+  border: 1px solid #9aa997;
+  box-shadow: 0 2px 0 #314e411a;
+  font-size: 12px;
 }
 .art-tools button:hover,
 .document-art-dialog button:hover {
@@ -41,13 +41,13 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  color: #253e45;
+  color: #1e353b;
   background: var(--art-paper);
   border: 2px solid var(--art-accent);
   border-radius: 4px;
-  box-shadow: 3px 4px 0 #233d3720;
+  box-shadow: 2px 3px 0 #233d371c;
   font-family: Silkscreen, monospace;
-  font-size: clamp(9px, 2.1cqw, 12px);
+  font-size: clamp(10px, 2.2cqw, 12px);
   line-height: 1.5;
 }
 .document-art > :not(.art-pattern) {
@@ -58,11 +58,11 @@
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background-image: url('/art/documents/issuer-patterns-v1.png');
+  background-image: url('/art/documents/issuer-patterns-v1.webp');
   background-size: 401% 301%;
   background-position: var(--art-pattern-x) var(--art-pattern-y);
   image-rendering: pixelated;
-  opacity: 0.72;
+  opacity: 0.36;
 }
 .art-no-pattern .art-pattern {
   background-image: repeating-linear-gradient(
@@ -97,7 +97,7 @@
 .art-heading small {
   display: block;
   font:
-    10px/1.4 'DM Sans',
+    11px/1.4 'DM Sans',
     sans-serif;
   margin-top: 3px;
 }
@@ -108,8 +108,8 @@
   color: var(--art-accent);
 }
 .art-specimen {
-  font-size: 0.64em;
-  line-height: 1.5;
+  font-size: max(8px, 0.72em);
+  line-height: 1.45;
   border: 2px solid currentColor;
   padding: 3px 5px;
   text-align: center;
@@ -160,10 +160,10 @@
 }
 .art-photo > span {
   display: block;
-  font-size: 0.5em;
+  font-size: max(8px, 0.72em);
   text-align: center;
   margin-top: 4px;
-  color: #4a625c;
+  color: #3d524c;
 }
 .art-ghost {
   opacity: 0.22;
@@ -175,13 +175,13 @@
 }
 .art-footer {
   padding: 8px 12px;
-  background: #fff6dfb8;
+  background: #fff8e6d8;
   border-top: 1px solid #49615a44;
 }
 .art-footer > span {
   display: block;
-  font-size: 0.62em;
-  line-height: 1.8;
+  font-size: max(9px, 0.75em);
+  line-height: 1.7;
   text-align: center;
   letter-spacing: 0.02em;
 }
@@ -195,7 +195,7 @@
 .art-document-category {
   padding: 0 14px 10px;
   font:
-    10px/1.5 'DM Sans',
+    12px/1.5 'DM Sans',
     sans-serif;
   overflow-wrap: anywhere;
 }
@@ -777,13 +777,13 @@
     align-items: start;
   }
   .art-tools > span {
-    max-width: 44%;
-    font-size: 9px;
+    max-width: 48%;
+    font-size: 11px;
   }
   .art-tools button {
-    min-height: 40px;
-    padding: 5px 7px;
-    font-size: 10px;
+    min-height: 44px;
+    padding: 6px 10px;
+    font-size: 12px;
   }
   .art-heading {
     padding: 10px;
@@ -794,14 +794,20 @@
     height: 24px;
   }
   .art-heading small {
-    font-size: 8px;
+    font-size: 10px;
   }
   .art-specimen {
-    font-size: 6px;
+    font-size: 8px;
   }
   .art-passport-bio {
     gap: 10px;
     padding: 12px 10px;
+  }
+  .art-passport-bio dl {
+    grid-template-columns: 1fr;
+  }
+  .art-enlarged-scroll .art-passport-bio dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .document-art dl {
     gap: 8px;

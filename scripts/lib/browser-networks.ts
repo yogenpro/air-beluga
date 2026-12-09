@@ -15,10 +15,22 @@ export async function runNetworkBrowserChecks(
     const context = await browser.newContext({ viewport });
     const page = await context.newPage();
     const errors: string[] = [];
+    const homeRequests: string[] = [];
     page.on('pageerror', (error) => errors.push(error.message));
+    page.on('request', (request) => homeRequests.push(request.url()));
     await page.clock.install({ time: new Date('2026-11-04T12:00:00Z') });
     await page.goto(baseURL);
     await page.getByText('SFO · Tokyo connections', { exact: true }).waitFor();
+    const jsonRequests = homeRequests.filter((url) => url.endsWith('.json'));
+    assert.equal(
+      jsonRequests.length,
+      2,
+      `${name}: cold terminal boot should fetch only releases.json and active bundle, got ${jsonRequests.join(', ')}`,
+    );
+    assert(
+      !homeRequests.some((url) => url.includes('issuer-patterns-v1')),
+      `${name}: cold terminal boot should not preload document atlas before entering a shift`,
+    );
     for (const date of ['2026-11-04', '2026-11-05', '2026-11-06']) {
       const daily = dailyForDate(library, date)!;
       const pool = daily.content.dailyPools.find(
@@ -36,21 +48,25 @@ export async function runNetworkBrowserChecks(
           stage.departureAirport,
         ),
       );
+      // Route network reference links remain accessible inside Shift info.
+      await page
+        .getByRole('button', { name: 'Shift info', exact: true })
+        .click();
       await page
         .getByRole('link', {
           name: `${stage.network!.modeledOn} network 1`,
           exact: true,
         })
         .waitFor();
+      await page
+        .getByRole('button', { name: 'Back to counter', exact: true })
+        .click();
       assert(
         await page.evaluate(
           () => document.documentElement.scrollWidth <= innerWidth,
         ),
       );
       if (date === '2026-11-04') {
-        await page
-          .getByRole('button', { name: 'Start daily shift', exact: true })
-          .click();
         await playQueue(page, daily.content, daily.selection.caseIds, {
           reload: true,
         });
@@ -85,25 +101,36 @@ export async function runNetworkBrowserChecks(
         ),
       );
       await page.getByRole('button', { name: new RegExp(stage.title) }).click();
-      await page
-        .getByRole('button', { name: 'Start shift', exact: true })
-        .click();
       await playQueue(page, library.current, stage.caseIds, {
         afterInspect: async (id) => {
-          if (id === 'ana-003')
+          if (id === 'ana-003') {
+            // Verify ground transfer badge is visible and clickable to jump straight to JP transfer rules.
+            const groundBtn = page.getByRole('button', {
+              name: /Ground transfer · Enters Japan/,
+            });
+            await groundBtn.waitFor({ state: 'visible' });
+            await groundBtn.click();
             await page
-              .getByText('JP · Ground transfer · Landside connection', {
-                exact: true,
-              })
-              .waitFor();
+              .getByText(
+                /Leaving the transit area, collecting baggage landside/,
+              )
+              .waitFor({ state: 'visible' });
+            await page.getByRole('button', { name: /Show all/ }).click();
+            if (name === 'mobile') {
+              await page
+                .getByRole('button', { name: 'Passenger', exact: true })
+                .click();
+            }
+          }
           if (id === 'ana-001') {
             if (name === 'mobile')
               await page
                 .getByRole('button', { name: 'Travel reference', exact: true })
                 .click();
             await page
-              .getByLabel('Jurisdiction', { exact: true })
-              .selectOption('HK');
+              .getByRole('group', { name: 'Jurisdiction', exact: true })
+              .getByRole('button', { name: 'HK · Hong Kong SAR', exact: true })
+              .click();
             await page.getByText('1 matching rule', { exact: true }).waitFor();
             if (name === 'mobile')
               await page
@@ -129,7 +156,7 @@ export async function runNetworkBrowserChecks(
     assert.deepEqual(errors, []);
     await context.close();
     console.log(
-      `${name}: three rotating network briefings, new daily/history, all 24 practice outcomes, ground transfer and jurisdiction filter passed.`,
+      `${name}: three rotating network shifts, new daily/history, all 24 practice outcomes, ground transfer lookup and jurisdiction filter passed.`,
     );
   }
 }

@@ -4,6 +4,12 @@ import { DECISION_LABELS, DOCUMENT_LABELS } from './labels';
 import { RuleSources } from './Rulebook';
 import { Icon } from './Icons';
 
+const STAMP_LABELS = {
+  CHECK_IN: 'CHECKED IN',
+  DENY: 'DENIED',
+  ESCALATE: 'ESCALATED',
+} as const;
+
 export function ResultView({
   result,
   passengerCase,
@@ -21,19 +27,29 @@ export function ResultView({
 }) {
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
-    heading.current?.focus();
+    heading.current?.focus({ preventScroll: false });
   }, []);
+
   return (
     <section
       aria-labelledby="result-heading"
       className={`panel feedback ${result.correct ? 'feedback-correct' : 'feedback-incorrect'}`}
     >
       <div className="feedback-header">
-        <div>
-          <p className="eyebrow">
-            <Icon name={result.correct ? 'check' : 'alert'} />{' '}
-            {result.correct ? 'NICELY HANDLED' : 'A MOMENT TO LEARN'}
-          </p>
+        <div className="feedback-title-group">
+          <div className="feedback-verdict-row">
+            <span
+              className={`verdict-stamp verdict-${result.decision.toLowerCase()}`}
+            >
+              {STAMP_LABELS[result.decision]}
+            </span>
+            <span
+              className={`verdict-outcome ${result.correct ? 'is-correct' : 'is-incorrect'}`}
+            >
+              <Icon name={result.correct ? 'check' : 'alert'} />
+              <strong>{result.correct ? 'Correct' : 'Incorrect'}</strong>
+            </span>
+          </div>
           <h2 id="result-heading" tabIndex={-1} ref={heading}>
             Decision feedback
           </h2>
@@ -49,17 +65,13 @@ export function ResultView({
 
       <div className="feedback-comparison">
         <div className="comparison-card">
-          <span className="comparison-label">Status</span>
-          <strong>{result.correct ? 'Correct' : 'Incorrect'}</strong>
-        </div>
-        <div className="comparison-card">
-          <span className="comparison-label">Your decision</span>
+          <span className="comparison-label">Your call</span>
           <span className="comparison-value">
             {DECISION_LABELS[result.decision]}
           </span>
         </div>
         <div className="comparison-card">
-          <span className="comparison-label">Expected disposition</span>
+          <span className="comparison-label">Right call</span>
           <span className="comparison-value">
             {DECISION_LABELS[result.expectedDecision]}
           </span>
@@ -101,8 +113,8 @@ export function ResultView({
       )}
 
       <div className="feedback-rationale-box">
-        <span className="eyebrow" aria-hidden="true">
-          WHY THIS CALL WORKS
+        <span className="feedback-rationale-label">
+          Why this is the right call
         </span>
         <p>{result.rationale}</p>
       </div>

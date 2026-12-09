@@ -8,7 +8,7 @@ try {
   const library = await validateLibraryFromDisk(process.argv[2]);
   const art = await validateDocumentArtFromDisk(process.argv[2]);
   await access(
-    new URL('../public/art/documents/issuer-patterns-v1.png', import.meta.url),
+    new URL('../public/art/documents/issuer-patterns-v1.webp', import.meta.url),
   );
   console.log(
     `Document art: ${art.sourceDocuments} source documents and ${art.archiveDocuments} archived documents have explicit visual profiles.`,

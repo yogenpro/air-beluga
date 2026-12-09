@@ -1,18 +1,25 @@
 import { useEffect, useMemo, useState } from 'react';
 import { DateSchema } from '../content/schemas';
-import { dailyForDate, type ContentLibrary } from '../content/library';
+import {
+  dailyForDate,
+  dailyVersionForDate,
+  type ContentLibrary,
+} from '../content/library';
 import { createDailySession, createStageSession } from '../core/engine';
 import { utcDate } from '../core/daily';
 import { browserStorage, restoreSessionProgress } from '../storage/progress';
+import { readDailyResults } from '../storage/daily-results';
 import { DailyHistory } from './DailyHistory';
 import { GameDesk } from './GameDesk';
 import { BelugaMark, Icon } from './Icons';
+
 type Mode = 'HOME' | 'STAGE' | 'TRAINING' | 'DAILY' | 'RESULTS';
 interface Route {
   mode: Mode;
   stageId: string;
   date: string;
 }
+
 function readRoute(): Route {
   const params = new URLSearchParams(location.search);
   const value = params.get('mode')?.toUpperCase();
@@ -27,6 +34,7 @@ function readRoute(): Route {
     date: DateSchema.safeParse(date).success ? date! : utcDate(new Date()),
   };
 }
+
 export function displayDate(value: string) {
   return new Intl.DateTimeFormat('en', {
     month: 'long',
@@ -35,6 +43,7 @@ export function displayDate(value: string) {
     timeZone: 'UTC',
   }).format(new Date(`${value}T12:00:00Z`));
 }
+
 function getDaily(library: ContentLibrary, date: string) {
   try {
     if (!DateSchema.safeParse(date).success)
@@ -53,20 +62,92 @@ function getDaily(library: ContentLibrary, date: string) {
     };
   }
 }
-export function GameLibrary({ library }: { library: ContentLibrary }) {
+
+function isFirstTimePlayer(): boolean {
+  const storage = browserStorage();
+  if (!storage) return true;
+  const history = readDailyResults(storage);
+  if (history.status === 'READY' && history.entries.length > 0) return false;
+  try {
+    for (let i = 0; i < window.localStorage.length; i++) {
+      const key = window.localStorage.key(i);
+      if (key?.startsWith('air-beluga:')) return false;
+    }
+  } catch {
+    return true;
+  }
+  return true;
+}
+
+export function GameLibrary({
+  library,
+  onEnsureVersions,
+}: {
+  library: ContentLibrary;
+  onEnsureVersions?: (versions: string[]) => void;
+}) {
   const content = library.current;
   const [today, setToday] = useState(() => utcDate(new Date()));
   const [route, setRoute] = useState(readRoute);
+  const [deskStatus, setDeskStatus] = useState<
+    'ACTIVE' | 'COMPLETED' | 'RECOVERY'
+  >('ACTIVE');
   const { mode, stageId, date } = route;
+
+  const dateVersion =
+    mode === 'DAILY' ? dailyVersionForDate(library.index, date) : null;
+  const todayVersion =
+    mode === 'HOME' ? dailyVersionForDate(library.index, today) : null;
+
+  useEffect(() => {
+    const needed: string[] = [];
+    if (
+      dateVersion &&
+      !library.versions[dateVersion] &&
+      !library.unavailableVersions.includes(dateVersion)
+    ) {
+      needed.push(dateVersion);
+    }
+    if (
+      todayVersion &&
+      !library.versions[todayVersion] &&
+      !library.unavailableVersions.includes(todayVersion)
+    ) {
+      needed.push(todayVersion);
+    }
+    if (needed.length > 0) onEnsureVersions?.(needed);
+  }, [
+    dateVersion,
+    todayVersion,
+    library.versions,
+    library.unavailableVersions,
+    onEnsureVersions,
+  ]);
+
+  const isLoadingDaily = Boolean(
+    dateVersion &&
+    !library.versions[dateVersion] &&
+    !library.unavailableVersions.includes(dateVersion),
+  );
+  const isLoadingToday = Boolean(
+    todayVersion &&
+    !library.versions[todayVersion] &&
+    !library.unavailableVersions.includes(todayVersion),
+  );
+
   useEffect(() => {
     const timer = setInterval(() => setToday(utcDate(new Date())), 60_000);
-    const onPop = () => setRoute(readRoute());
+    const onPop = () => {
+      setDeskStatus('ACTIVE');
+      setRoute(readRoute());
+    };
     window.addEventListener('popstate', onPop);
     return () => {
       clearInterval(timer);
       window.removeEventListener('popstate', onPop);
     };
   }, []);
+
   function navigate(next: Partial<Route> & { mode: Mode }) {
     const updated = { ...route, ...next };
     const url = new URL(location.href);
@@ -78,9 +159,11 @@ export function GameLibrary({ library }: { library: ContentLibrary }) {
       url.searchParams.set('stage', updated.stageId);
     if (updated.mode === 'DAILY') url.searchParams.set('date', updated.date);
     history.pushState(null, '', url);
+    setDeskStatus('ACTIVE');
     setRoute(updated);
     window.scrollTo({ top: 0 });
   }
+
   const daily = useMemo(() => getDaily(library, date), [library, date]);
   const todaysDaily = getDaily(library, today);
   const dailyStage =
@@ -120,7 +203,7 @@ export function GameLibrary({ library }: { library: ContentLibrary }) {
       ? 'View shift report'
       : savedToday
         ? 'Continue shift'
-        : 'Open shift briefing';
+        : 'Start daily shift';
   const training = content.stages.find(
     (item) => item.verificationStatus === 'ILLUSTRATIVE_ONLY',
   );
@@ -128,71 +211,84 @@ export function GameLibrary({ library }: { library: ContentLibrary }) {
     mode === 'TRAINING'
       ? training
       : content.stages.find((item) => item.id === stageId);
+  const firstTimer = mode === 'HOME' && isFirstTimePlayer();
+
+  const isPlayableShiftRoute =
+    (mode === 'DAILY' && !('error' in daily)) ||
+    ((mode === 'STAGE' || mode === 'TRAINING') && Boolean(stage));
+  const inFocusCounter = isPlayableShiftRoute && deskStatus === 'ACTIVE';
+
   const goHome = () => navigate({ mode: 'HOME' });
   const openToday = () => navigate({ mode: 'DAILY', date: today });
+
   return (
     <>
-      <header className="site-header">
-        <button
-          type="button"
-          className="brand"
-          onClick={goHome}
-          aria-label="Air Beluga · Back to terminal"
-        >
-          <BelugaMark />
-          <span>AIR BELUGA</span>
-        </button>
-        <nav aria-label="Game modes" className="main-nav">
+      {!inFocusCounter && (
+        <header className="site-header">
           <button
             type="button"
-            aria-current={mode === 'DAILY' ? 'page' : undefined}
-            onClick={() => navigate({ mode: 'DAILY' })}
+            className="brand"
+            onClick={goHome}
+            aria-label="Air Beluga · Back to terminal"
           >
-            Daily shift
+            <BelugaMark />
+            <span>AIR BELUGA</span>
           </button>
-          <button
-            type="button"
-            aria-current={mode === 'STAGE' ? 'page' : undefined}
-            onClick={() => navigate({ mode: 'STAGE', stageId: '' })}
-          >
-            Practice shifts
-          </button>
-          {training && (
+          <nav aria-label="Game modes" className="main-nav">
             <button
               type="button"
-              aria-current={mode === 'TRAINING' ? 'page' : undefined}
-              onClick={() => navigate({ mode: 'TRAINING' })}
+              aria-current={mode === 'DAILY' ? 'page' : undefined}
+              onClick={() => navigate({ mode: 'DAILY' })}
             >
-              Training
+              Daily shift
             </button>
-          )}
-        </nav>
-        <button
-          type="button"
-          className="history-link"
-          onClick={() => navigate({ mode: 'RESULTS' })}
-        >
-          <Icon name="history" />
-          <span>Shift history</span>
-        </button>
-      </header>
+            <button
+              type="button"
+              aria-current={mode === 'STAGE' ? 'page' : undefined}
+              onClick={() => navigate({ mode: 'STAGE', stageId: '' })}
+            >
+              Practice shifts
+            </button>
+            {training && (
+              <button
+                type="button"
+                aria-current={mode === 'TRAINING' ? 'page' : undefined}
+                onClick={() => navigate({ mode: 'TRAINING' })}
+              >
+                Training
+              </button>
+            )}
+          </nav>
+          <button
+            type="button"
+            className="history-link"
+            onClick={() => navigate({ mode: 'RESULTS' })}
+          >
+            <Icon name="history" />
+            <span>Shift history</span>
+          </button>
+        </header>
+      )}
       <main
         id="desk"
-        className={mode === 'HOME' ? 'terminal-home' : 'workspace-page'}
+        className={
+          mode === 'HOME'
+            ? 'terminal-home'
+            : inFocusCounter
+              ? 'workspace-page workspace-focus'
+              : 'workspace-page'
+        }
       >
         {mode === 'HOME' ? (
           <>
             <div className="home-heading">
-              <p className="eyebrow">
-                <span className="status-light" /> Your counter is waiting
-              </p>
               <h1>
                 AIR <span>BELUGA</span>
               </h1>
               <p className="home-tagline">Every journey starts at your desk.</p>
               <p className="home-description">
-                A daily check-in puzzle. A few passengers.
-                <br />A world of things to figure out.
+                A daily check-in puzzle. Inspect documents, consult real travel
+                rules, and make the call.
               </p>
             </div>
             <div className="terminal-menu">
@@ -203,8 +299,8 @@ export function GameLibrary({ library }: { library: ContentLibrary }) {
                 aria-label={`Today's shift · ${todayAction}`}
               >
                 <span className="card-topline">
-                  <span className="eyebrow">
-                    <Icon name="ticket" /> DAILY DEPARTURE
+                  <span className="card-kicker">
+                    <Icon name="ticket" /> Daily departure
                   </span>
                   <span>{displayDate(today)}</span>
                 </span>
@@ -235,20 +331,25 @@ export function GameLibrary({ library }: { library: ContentLibrary }) {
                 <Icon name="bag" />
                 <span className="card-title">Practice shifts</span>
                 <span className="card-description">
-                  Get a little more worldly.
+                  Explore routes, document curveballs, and historical desks.
                 </span>
                 <Icon name="arrow" className="card-arrow" />
               </button>
               {training && (
                 <button
                   type="button"
-                  className="mode-card training-card"
+                  className={`mode-card training-card ${firstTimer ? 'is-recommended' : ''}`}
                   onClick={() => navigate({ mode: 'TRAINING' })}
                 >
-                  <Icon name="book" />
+                  <div className="mode-card-top">
+                    <Icon name="book" />
+                    {firstTimer && (
+                      <span className="start-here-badge">Start here</span>
+                    )}
+                  </div>
                   <span className="card-title">Training</span>
                   <span className="card-description">
-                    First day? We’ll show you around.
+                    First day? 8 quick cases with simple invented rules.
                   </span>
                   <Icon name="arrow" className="card-arrow" />
                 </button>
@@ -258,61 +359,59 @@ export function GameLibrary({ library }: { library: ContentLibrary }) {
                 <span>New shift at 00:00 UTC</span>
               </p>
             </div>
-            {'error' in todaysDaily && (
+            {'error' in todaysDaily && !isLoadingToday && (
               <p className="notice home-notice" role="status">
                 {todaysDaily.error}
               </p>
             )}
-            <p className="terminal-caption">
-              <span className="status-light" /> AIR BELUGA TERMINAL
-              <span>GOOD JOURNEYS START WITH GOOD QUESTIONS</span>
-            </p>
           </>
         ) : (
           <>
-            <button className="back-link" type="button" onClick={goHome}>
-              <Icon name="back" /> Back to terminal
-            </button>
+            {!inFocusCounter && (
+              <button className="back-link" type="button" onClick={goHome}>
+                <Icon name="back" /> Back to terminal
+              </button>
+            )}
             {mode === 'RESULTS' ? (
-              <DailyHistory library={library} />
+              <DailyHistory
+                library={library}
+                onEnsureVersions={onEnsureVersions}
+              />
             ) : mode === 'DAILY' ? (
               <>
-                <div className="page-heading daily-page-heading">
-                  <div>
-                    <p className="eyebrow">THE DAILY DESK</p>
-                    <h1>{date === today ? 'Today’s shift' : 'Daily shift'}</h1>
-                    <p>
-                      One queue, shared by everyone. A fresh start each day.
-                    </p>
+                {!inFocusCounter && (
+                  <div className="page-heading daily-page-heading">
+                    <div>
+                      <h1>
+                        {date === today ? 'Today’s shift' : 'Daily shift'}
+                      </h1>
+                      <p>
+                        One queue, shared by everyone. A fresh start each day.
+                      </p>
+                    </div>
+                    <div className="date-choice">
+                      <label htmlFor="daily-date-header">
+                        Shift date · UTC
+                      </label>
+                      <input
+                        id="daily-date-header"
+                        aria-label="Daily UTC date"
+                        type="date"
+                        value={date}
+                        onChange={(event) =>
+                          navigate({ mode: 'DAILY', date: event.target.value })
+                        }
+                      />
+                      <p>Today is {today} UTC</p>
+                    </div>
                   </div>
-                  <div className="date-choice">
-                    <label htmlFor="daily-date">Shift date · UTC</label>
-                    <input
-                      id="daily-date"
-                      aria-label="Daily UTC date"
-                      type="date"
-                      value={date}
-                      onChange={(event) =>
-                        navigate({ mode: 'DAILY', date: event.target.value })
-                      }
-                    />
-                    <p>Today is {today} UTC</p>
-                  </div>
-                </div>
-                {date !== today && (
-                  <p className="archive-notice">
-                    You’re visiting a previous or upcoming shift.{' '}
-                    <button
-                      type="button"
-                      className="text-button"
-                      onClick={openToday}
-                    >
-                      Play today's challenge
-                    </button>
-                  </p>
                 )}
-                {'error' in daily ? (
-                  <p className="panel" role="status">
+                {isLoadingDaily ? (
+                  <p className="panel recovery-panel" role="status">
+                    Loading archived shift…
+                  </p>
+                ) : 'error' in daily ? (
+                  <p className="panel recovery-panel" role="status">
                     {daily.error}
                   </p>
                 ) : (
@@ -324,6 +423,13 @@ export function GameLibrary({ library }: { library: ContentLibrary }) {
                       daily.selection,
                     )}
                     onExit={goHome}
+                    onStatusChange={setDeskStatus}
+                    dailyDate={date}
+                    today={today}
+                    onChangeDailyDate={(nextDate) =>
+                      navigate({ mode: 'DAILY', date: nextDate })
+                    }
+                    onPlayToday={openToday}
                     metadata={{
                       title: dailyStage?.title ?? 'Daily documents desk',
                       flightLabel:
@@ -347,41 +453,37 @@ export function GameLibrary({ library }: { library: ContentLibrary }) {
                       network: dailyStage?.network,
                       tutorial:
                         dailyStage?.tutorial ??
-                        'Welcome to your shift. Read each passenger’s itinerary, inspect their documents, and ask a good question when something is missing. Everyone gets the same queue. Your first completed result is kept on this device.',
+                        'Read each passenger’s itinerary, inspect their documents, and ask a question when something is missing. Everyone gets the same queue. Your first completed result is kept on this device.',
                     }}
                   />
                 )}
               </>
             ) : stage ? (
               <>
-                <div className="page-heading">
-                  <p className="eyebrow">
-                    {stage.historical
-                      ? 'A DAY IN THE PAST'
-                      : stage.verificationStatus === 'ILLUSTRATIVE_ONLY'
-                        ? 'WELCOME ABOARD'
-                        : 'A LITTLE PRACTICE GOES A LONG WAY'}
-                  </p>
-                  <h1>
-                    {stage.historical
-                      ? 'Historical shift'
-                      : stage.verificationStatus === 'ILLUSTRATIVE_ONLY'
-                        ? 'First day at the desk'
-                        : 'Practice shift'}
-                  </h1>
-                  <p>
-                    {stage.historical
-                      ? 'Turn back the clock. The rules at this desk belong to its travel date.'
-                      : stage.verificationStatus === 'ILLUSTRATIVE_ONLY'
-                        ? 'Learn the ropes, one passenger at a time.'
-                        : 'Settle in and work through a handpicked queue.'}
-                  </p>
-                </div>
+                {!inFocusCounter && (
+                  <div className="page-heading">
+                    <h1>
+                      {stage.historical
+                        ? 'Historical shift'
+                        : stage.verificationStatus === 'ILLUSTRATIVE_ONLY'
+                          ? 'First day at the desk'
+                          : 'Practice shift'}
+                    </h1>
+                    <p>
+                      {stage.historical
+                        ? 'Turn back the clock. The rules at this desk belong to its travel date.'
+                        : stage.verificationStatus === 'ILLUSTRATIVE_ONLY'
+                          ? 'Learn the ropes, one passenger at a time.'
+                          : 'Settle in and work through a handpicked queue.'}
+                    </p>
+                  </div>
+                )}
                 <GameDesk
                   key={`${content.manifest.contentVersion}:${stage.id}`}
                   content={content}
                   initialSession={createStageSession(content, stage.id)}
                   onExit={goHome}
+                  onStatusChange={setDeskStatus}
                   metadata={{
                     title: stage.title,
                     flightLabel: stage.flightLabel,
@@ -401,7 +503,6 @@ export function GameLibrary({ library }: { library: ContentLibrary }) {
             ) : (
               <>
                 <div className="page-heading">
-                  <p className="eyebrow">MAKE YOURSELF AT HOME</p>
                   <h1>Practice shifts</h1>
                   <p>
                     Familiarize yourself with a destination. Every passenger has
@@ -440,13 +541,13 @@ export function GameLibrary({ library }: { library: ContentLibrary }) {
                                   .itinerary.at(-1)!.to}
                           </span>
                         </span>
-                        <span className="eyebrow">
+                        <span className="catalog-meta">
                           {item.network
                             ? `Modeled on ${item.network.modeledOn} · via ${item.network.hubs.join(' / ')}`
                             : item.historical
                               ? `HISTORICAL · ${item.scheduledDeparture.slice(0, 10)}`
-                              : 'SOURCE-REVIEWED'}{' '}
-                          · {item.caseIds.length} PASSENGERS
+                              : 'Source-reviewed'}{' '}
+                          · {item.caseIds.length} passengers
                         </span>
                         <span className="card-title">{item.title}</span>
                         <span className="card-description">
@@ -455,7 +556,7 @@ export function GameLibrary({ library }: { library: ContentLibrary }) {
                             : 'Passports, permits, and asking the right questions.'}
                         </span>
                         <span className="card-cta">
-                          Open shift briefing
+                          Start shift
                           <Icon name="arrow" />
                         </span>
                       </button>
