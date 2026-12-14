@@ -312,6 +312,10 @@ export const DailyPoolSchema = z
   .object({
     id,
     stageId: id.optional(),
+    stageIds: ids.min(2).optional(),
+    title: text.optional(),
+    flightLabel: text.optional(),
+    tutorial: text.optional(),
     verificationStatus: VerificationSchema,
     notice: text,
     dailyAlgorithmVersion: z.literal('fnv1a32-mulberry32-v1'),

@@ -34,6 +34,11 @@ export interface DeskMetadata {
   historical?: boolean;
   network?: Stage['network'];
   corridor?: Stage['corridor'];
+  corridors?: Array<{
+    stageTitle: string;
+    airport: string;
+    corridor: NonNullable<Stage['corridor']>;
+  }>;
 }
 
 interface DeskState {
@@ -323,7 +328,7 @@ export function GameDesk({
             <div className="counter-sign">
               <Icon name="plane" />
               <span>
-                {metadata.airport}
+                {passengerCase?.itinerary[0]?.from ?? metadata.airport}
                 <small>COUNTER 01</small>
               </span>
             </div>
@@ -460,6 +465,23 @@ export function GameDesk({
                   ))}
                 </p>
               )}
+              {!metadata.corridor &&
+                metadata.corridors?.map((entry) => (
+                  <p key={entry.airport} className="shift-info-network">
+                    <strong>
+                      {entry.airport} · {entry.stageTitle}
+                    </strong>{' '}
+                    — {entry.corridor.tagline} Route references:{' '}
+                    {entry.corridor.sources.map((source, index) => (
+                      <span key={source.url}>
+                        {index > 0 && ' · '}
+                        <a href={source.url} target="_blank" rel="noreferrer">
+                          {source.publisher}
+                        </a>
+                      </span>
+                    ))}
+                  </p>
+                ))}
               <p className="shift-info-scoring">
                 <strong>Scoring:</strong> No timer. A correct evidence-backed
                 decision earns up to{' '}

@@ -1,0 +1,35 @@
+{
+  "id": "island-corridors-pool-v1",
+  "stageIds": ["010-pacific-island-hopper", "011-split-island-caribbean"],
+  "title": "Remote island corridors",
+  "flightLabel": "Air Beluga · Weird Corridors (ROR & SAB remote desks)",
+  "tutorial": "Work a mixed island-hopper queue across Micronesia / Guam / CNMI and split-island Sint Maarten / Saint-Martin. Watch G-CNMI geographic limits, suspended CNMI programs, and Dutch versus French Caribbean visas.",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-09 against official territorial, treaty and national immigration guidance. Air Beluga, passengers, documents and operational checks are fictional; no affiliation or independent human review is claimed.",
+  "dailyAlgorithmVersion": "fnv1a32-mulberry32-v1",
+  "caseIds": [
+    "pac-001",
+    "pac-002",
+    "pac-003",
+    "pac-004",
+    "car-001",
+    "car-002",
+    "car-003",
+    "car-004"
+  ],
+  "count": 6,
+  "difficulty": {
+    "EASY": {
+      "min": 1,
+      "max": 2
+    },
+    "MEDIUM": {
+      "min": 3,
+      "max": 3
+    },
+    "HARD": {
+      "min": 1,
+      "max": 2
+    }
+  }
+}

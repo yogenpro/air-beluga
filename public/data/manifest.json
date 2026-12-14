@@ -441,6 +441,14 @@
     {
       "id": "sq-network-pool-v1",
       "path": "daily/sq-network-pool-v1.json"
+    },
+    {
+      "id": "polar-corridors-pool-v1",
+      "path": "daily/polar-corridors-pool-v1.json"
+    },
+    {
+      "id": "island-corridors-pool-v1",
+      "path": "daily/island-corridors-pool-v1.json"
     }
   ]
 }

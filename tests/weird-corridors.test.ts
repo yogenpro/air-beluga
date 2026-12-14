@@ -1,7 +1,11 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { loadContentFromDisk } from '../scripts/lib/content';
 import { validateLibraryFromDisk } from '../scripts/lib/releases';
+import { dailyForDate } from '../src/content/library';
+import { validateContent } from '../src/content/validate';
+import { utcDate } from '../src/core/daily';
 import {
+  createDailySession,
   createStageSession,
   getPassengerView,
   reduceSession,
@@ -133,4 +137,133 @@ describe('Weird Corridors multi-shift series', () => {
       expect(view.documents.length).toBeGreaterThan(0);
     },
   );
+
+  it('validates multi-stage corridor pool links strictly', () => {
+    for (const mutation of [
+      'both-stage-fields',
+      'unknown-stage',
+      'outside-stage',
+    ] as const) {
+      const copy = structuredClone(content);
+      const pool = copy.dailyPools.find(
+        (item) => item.id === 'polar-corridors-pool-v1',
+      )!;
+      if (mutation === 'both-stage-fields') {
+        pool.stageId = '008-south-atlantic-antarctica';
+      }
+      if (mutation === 'unknown-stage') {
+        pool.stageIds = ['008-south-atlantic-antarctica', 'unknown-corridor'];
+      }
+      if (mutation === 'outside-stage') {
+        pool.stageIds = [
+          '010-pacific-island-hopper',
+          '011-split-island-caribbean',
+        ];
+      }
+      expect(() => validateContent(copy)).toThrow();
+    }
+  });
+});
+
+describe('future UTC daily rotation with Weird Corridors', () => {
+  it('keeps all dailies through 2026-12-14 pinned to v4 and mixes Weird Corridors from 2026-12-15 onward', () => {
+    expect(
+      dailyForDate(library, '2026-12-14')!.content.manifest.contentVersion,
+    ).toBe('airline-networks-2026-11-03-v4');
+    expect(
+      [
+        '2026-12-15',
+        '2026-12-16',
+        '2026-12-17',
+        '2026-12-18',
+        '2026-12-19',
+        '2026-12-20',
+      ].map((date) => dailyForDate(library, date)!.selection.poolId),
+    ).toEqual([
+      'polar-corridors-pool-v1',
+      'ana-network-pool-v1',
+      'island-corridors-pool-v1',
+      'cx-network-pool-v1',
+      'sq-network-pool-v1',
+      'polar-corridors-pool-v1',
+    ]);
+  });
+
+  it('rotates all five desks evenly over 365 UTC days with balanced challenge queues', () => {
+    const counts = new Map<string, number>();
+    const subsets = new Map<string, Set<string>>();
+    const seenCases = new Set<string>();
+    let lastPool = '';
+    const random = vi.spyOn(Math, 'random').mockImplementation(() => {
+      throw new Error('Unseeded random');
+    });
+    try {
+      for (let day = 0; day < 365; day++) {
+        const date = utcDate(new Date(Date.UTC(2026, 11, 15 + day)));
+        const daily = dailyForDate(library, date)!;
+        expect(daily.content.manifest.contentVersion).toBe(
+          'weird-corridors-2026-12-09-v5',
+        );
+        expect(daily.selection.poolId).not.toBe(lastPool);
+        lastPool = daily.selection.poolId;
+
+        const selected = daily.selection.caseIds.map(
+          (id) => daily.content.cases.find((item) => item.id === id)!,
+        );
+        expect(selected).toHaveLength(6);
+        expect(new Set(selected.map((item) => item.id)).size).toBe(6);
+
+        const checkIns = selected.filter(
+          (item) => item.resolution.expectedDecision === 'CHECK_IN',
+        ).length;
+        const denies = selected.filter(
+          (item) => item.resolution.expectedDecision === 'DENY',
+        ).length;
+        const escalates = selected.filter(
+          (item) => item.resolution.expectedDecision === 'ESCALATE',
+        ).length;
+        expect(checkIns).toBeGreaterThanOrEqual(1);
+        expect(checkIns).toBeLessThanOrEqual(2);
+        expect(denies + escalates).toBeGreaterThanOrEqual(4);
+
+        if (daily.selection.poolId === 'polar-corridors-pool-v1') {
+          expect(
+            selected.filter((item) => item.id.startsWith('sa-')).length,
+          ).toBeGreaterThanOrEqual(2);
+          expect(
+            selected.filter((item) => item.id.startsWith('arc-')).length,
+          ).toBeGreaterThanOrEqual(2);
+        }
+        if (daily.selection.poolId === 'island-corridors-pool-v1') {
+          expect(
+            selected.filter((item) => item.id.startsWith('pac-')).length,
+          ).toBeGreaterThanOrEqual(2);
+          expect(
+            selected.filter((item) => item.id.startsWith('car-')).length,
+          ).toBeGreaterThanOrEqual(2);
+        }
+
+        expect(
+          createDailySession(daily.content, daily.selection).caseIds,
+        ).toEqual(daily.selection.caseIds);
+        counts.set(
+          daily.selection.poolId,
+          (counts.get(daily.selection.poolId) ?? 0) + 1,
+        );
+        const variants =
+          subsets.get(daily.selection.poolId) ?? new Set<string>();
+        variants.add([...daily.selection.caseIds].sort().join(','));
+        subsets.set(daily.selection.poolId, variants);
+        selected.forEach((item) => seenCases.add(item.id));
+      }
+    } finally {
+      random.mockRestore();
+    }
+
+    expect([...counts.values()]).toEqual([73, 73, 73, 73, 73]);
+    expect(seenCases.size).toBe(40);
+    expect([...subsets.values()].every((values) => values.size >= 10)).toBe(
+      true,
+    );
+  });
 });

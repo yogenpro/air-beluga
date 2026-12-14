@@ -7,6 +7,7 @@ import {
 } from '../content/library';
 import { createDailySession, createStageSession } from '../core/engine';
 import { utcDate } from '../core/daily';
+import type { ContentBundle, Stage } from '../core/types';
 import { browserStorage, restoreSessionProgress } from '../storage/progress';
 import { readDailyResults } from '../storage/daily-results';
 import { DailyHistory } from './DailyHistory';
@@ -61,6 +62,59 @@ function getDaily(library: ContentLibrary, date: string) {
           : 'This daily shift is unavailable.',
     };
   }
+}
+
+function dailyDeskDetails(
+  content: ContentBundle,
+  poolId: string,
+  caseIds: string[],
+) {
+  const pool = content.dailyPools.find((entry) => entry.id === poolId);
+  const singleStage = pool?.stageId
+    ? content.stages.find((stage) => stage.id === pool.stageId)
+    : undefined;
+  const linkedStages = singleStage
+    ? [singleStage]
+    : (pool?.stageIds ?? [])
+        .map((id) => content.stages.find((stage) => stage.id === id))
+        .filter((stage): stage is Stage => Boolean(stage));
+  const airport = [
+    ...new Set(
+      caseIds.map(
+        (id) =>
+          content.cases.find((item) => item.id === id)!.itinerary[0]!.from,
+      ),
+    ),
+  ].join(' / ');
+  const corridors = linkedStages
+    .filter((stage) => stage.corridor)
+    .map((stage) => ({
+      stageTitle: stage.title,
+      airport: stage.departureAirport,
+      corridor: stage.corridor!,
+    }));
+  const summary = singleStage
+    ? `${singleStage.departureAirport} · ${singleStage.title}`
+    : pool?.title
+      ? `${linkedStages.map((stage) => stage.departureAirport).join(' / ') || airport} · ${pool.title}`
+      : undefined;
+  return {
+    title: pool?.title ?? singleStage?.title ?? 'Daily documents desk',
+    flightLabel:
+      pool?.flightLabel ??
+      singleStage?.flightLabel ??
+      'Air Beluga · curated passenger queue',
+    tutorial:
+      pool?.tutorial ??
+      singleStage?.tutorial ??
+      'Read each passenger’s itinerary, inspect their documents, and ask a question when something is missing. Everyone gets the same queue. Your first completed result is kept on this device.',
+    notice: pool!.notice,
+    airport,
+    summary,
+    network: singleStage?.network,
+    corridor: singleStage?.corridor,
+    corridors: !singleStage && corridors.length > 0 ? corridors : undefined,
+  };
 }
 
 function isFirstTimePlayer(): boolean {
@@ -166,25 +220,21 @@ export function GameLibrary({
 
   const daily = useMemo(() => getDaily(library, date), [library, date]);
   const todaysDaily = getDaily(library, today);
-  const dailyStage =
+  const dailyDetails =
     'error' in daily
       ? undefined
-      : daily.content.stages.find(
-          (stage) =>
-            stage.id ===
-            daily.content.dailyPools.find(
-              (pool) => pool.id === daily.selection.poolId,
-            )?.stageId,
+      : dailyDeskDetails(
+          daily.content,
+          daily.selection.poolId,
+          daily.selection.caseIds,
         );
-  const todaysStage =
+  const todaysDetails =
     'error' in todaysDaily
       ? undefined
-      : todaysDaily.content.stages.find(
-          (stage) =>
-            stage.id ===
-            todaysDaily.content.dailyPools.find(
-              (pool) => pool.id === todaysDaily.selection.poolId,
-            )?.stageId,
+      : dailyDeskDetails(
+          todaysDaily.content,
+          todaysDaily.selection.poolId,
+          todaysDaily.selection.caseIds,
         );
   const todaysSession =
     'error' in todaysDaily
@@ -308,9 +358,8 @@ export function GameLibrary({
                   <span>
                     <span className="card-title">Today’s shift</span>
                     <span className="card-description">
-                      {todaysStage
-                        ? `${todaysStage.departureAirport} · ${todaysStage.title}`
-                        : 'Different passengers. One desk. Your call.'}
+                      {todaysDetails?.summary ??
+                        'Different passengers. One desk. Your call.'}
                     </span>
                   </span>
                   <span className="daily-count">
@@ -431,29 +480,16 @@ export function GameLibrary({
                     }
                     onPlayToday={openToday}
                     metadata={{
-                      title: dailyStage?.title ?? 'Daily documents desk',
-                      flightLabel:
-                        dailyStage?.flightLabel ??
-                        'Air Beluga · curated passenger queue',
+                      title: dailyDetails!.title,
+                      flightLabel: dailyDetails!.flightLabel,
                       departureLabel: `Travel date: ${[...new Set(daily.selection.caseIds.map((id) => daily.content.cases.find((item) => item.id === id)!.travelDate))].join(', ')}`,
-                      notice: daily.content.dailyPools.find(
-                        (pool) => pool.id === daily.selection.poolId,
-                      )!.notice,
+                      notice: dailyDetails!.notice,
                       kind: 'DAILY',
-                      airport: [
-                        ...new Set(
-                          daily.selection.caseIds.map(
-                            (id) =>
-                              daily.content.cases.find(
-                                (item) => item.id === id,
-                              )!.itinerary[0]!.from,
-                          ),
-                        ),
-                      ].join(' / '),
-                      network: dailyStage?.network,
-                      tutorial:
-                        dailyStage?.tutorial ??
-                        'Read each passenger’s itinerary, inspect their documents, and ask a question when something is missing. Everyone gets the same queue. Your first completed result is kept on this device.',
+                      airport: dailyDetails!.airport,
+                      network: dailyDetails!.network,
+                      corridor: dailyDetails!.corridor,
+                      corridors: dailyDetails!.corridors,
+                      tutorial: dailyDetails!.tutorial,
                     }}
                   />
                 )}

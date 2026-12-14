@@ -30,7 +30,7 @@
     {
       "contentVersion": "weird-corridors-2026-12-09-v5",
       "path": "releases/weird-corridors-2026-12-09-v5/bundle.json",
-      "sha256": "b607fea3efa9e7698ef98d295de9675308adc20b90861ab2b21dbf36e3cf4053"
+      "sha256": "aee86efb8d0f36dca93983282d8208c9f475327adbc4483702c459d3aec6f383"
     }
   ],
   "dailySchedule": [
@@ -49,6 +49,17 @@
       "contentVersion": "airline-networks-2026-11-03-v4",
       "poolIds": [
         "ana-network-pool-v1",
+        "cx-network-pool-v1",
+        "sq-network-pool-v1"
+      ]
+    },
+    {
+      "from": "2026-12-15",
+      "contentVersion": "weird-corridors-2026-12-09-v5",
+      "poolIds": [
+        "polar-corridors-pool-v1",
+        "ana-network-pool-v1",
+        "island-corridors-pool-v1",
         "cx-network-pool-v1",
         "sq-network-pool-v1"
       ]

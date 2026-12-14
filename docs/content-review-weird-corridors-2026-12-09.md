@@ -44,4 +44,15 @@ Four themed Practice shifts depart from remote small-island counters (`HLE`, `KE
 - Guam, CNMI, COFA & U.S. ESTA: [CBP G-CNMI eTA Portal](https://g-cnmi-eta.cbp.dhs.gov/), [DHS Travel Document Requirements](https://www.dhs.gov/travel-document-requirements), [USCIS Freely Associated States Fact Sheet](https://www.uscis.gov/sites/default/files/document/fact-sheets/FactSheetVerifyFASCitizens.pdf), and [CBP ESTA](https://www.cbp.gov/travel/international-visitors/esta) (HTTP 200).
 - Dutch Caribbean & Overseas France: [NetherlandsWorldwide Caribbean Visa](https://www.netherlandsworldwide.nl/caribbean-visa), [NetherlandsWorldwide Exemptions](https://www.netherlandsworldwide.nl/caribbean-visa/visa-needed-caribbean), [Winair Destinations](https://www.winair.sx/destinations), and [French Ministry for Europe and Foreign Affairs — Visiting France](https://www.diplomatie.gouv.fr/en/services-to-foreigners/visiting-france) (HTTP 200; direct automated fetch of `france-visas.gouv.fr` returned HTTP 403 bot-protection, so `diplomatie.gouv.fr` is linked as the canonical live French government entry source).
 
-Scope limits: existing published releases (`illustrative-v1` through `airline-networks-2026-11-03-v4`) and all scheduled UTC daily boundaries remain untouched. The four Weird Corridors shifts are published in Practice Shifts under immutable release `weird-corridors-2026-12-09-v5`.
+## Daily shift rotation (starting 2026-12-15 UTC)
+
+To mix Weird Corridors into future Daily Shifts without altering any prior UTC daily answer or shrinking the 6-passenger daily queue, the four 4-case corridors are paired into two 8-case verified daily pools (`count: 6`, `EASY: 1–2`, `MEDIUM: 3`, `HARD: 1–2`):
+
+- `polar-corridors-pool-v1` (**Polar & sub-Antarctic corridors**, `HLE / KEF`): pairs `008-south-atlantic-antarctica` (`sa-001`..`sa-004`) and `009-arctic-treaty-corridor` (`arc-001`..`arc-004`).
+- `island-corridors-pool-v1` (**Remote island corridors**, `ROR / SAB`): pairs `010-pacific-island-hopper` (`pac-001`..`pac-004`) and `011-split-island-caribbean` (`car-001`..`car-004`).
+
+Because each 8-case pool contains `2 EASY` (`DENY`), `4 MEDIUM` (`2 CHECK_IN` + `2 DENY`), and `2 HARD` (`ESCALATE`), drawing `3 MEDIUM` plus `3 EASY/HARD` guarantees **1–2 `CHECK_IN`, 2–4 `DENY`, 1–2 `ESCALATE`** (always 4–5 `DENY`/`ESCALATE` out of 6) and at least 2 passengers from each paired corridor across 16 distinct 6-passenger subsets per pool.
+
+A new future editorial boundary at **2026-12-15 UTC** interleaves the two Weird Corridors pools with the three airline hub pools in a 5-day rotation (`polar-corridors-pool-v1`, `ana-network-pool-v1`, `island-corridors-pool-v1`, `cx-network-pool-v1`, `sq-network-pool-v1`), giving Weird Corridors 40% of future dailies with zero back-to-back corridor repeats and exact `[73, 73, 73, 73, 73]` parity over 365 days.
+
+Scope limits: existing published releases (`illustrative-v1` through `airline-networks-2026-11-03-v4`) and all scheduled UTC daily boundaries through `2026-12-14` remain completely untouched. The four Weird Corridors practice shifts and two daily pools are frozen under immutable release `weird-corridors-2026-12-09-v5`.
