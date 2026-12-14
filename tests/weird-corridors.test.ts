@@ -221,8 +221,8 @@ describe('future UTC daily rotation with Weird Corridors', () => {
         expect(daily.selection.poolId).not.toBe(lastPool);
         lastPool = daily.selection.poolId;
 
-        const selected = daily.selection.caseIds.map(
-          (id) => daily.content.cases.find((item) => item.id === id)!,
+        const selected = daily.selection.caseIds.map((id) =>
+          daily.content.cases.find((item) => item.id === id)!,
         );
         expect(selected).toHaveLength(6);
         expect(new Set(selected.map((item) => item.id)).size).toBe(6);

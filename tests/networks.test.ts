@@ -279,8 +279,8 @@ describe('frozen UTC network rotation', () => {
           (pool) => pool.id === daily.selection.poolId,
         )!;
         const stage = stages.find((stage) => stage.id === pool.stageId)!;
-        const selected = daily.selection.caseIds.map(
-          (id) => cases.find((item) => item.id === id)!,
+        const selected = daily.selection.caseIds.map((id) =>
+          cases.find((item) => item.id === id)!,
         );
         expect(selected).toHaveLength(6);
         expect(new Set(selected.map((item) => item.id)).size).toBe(6);

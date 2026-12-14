@@ -231,8 +231,8 @@ describe('document and status curveballs', () => {
       expect(daily.selection.caseIds.every((id) => ids.includes(id))).toBe(
         true,
       );
-      const cases = daily.selection.caseIds.map(
-        (id) => daily.content.cases.find((item) => item.id === id)!,
+      const cases = daily.selection.caseIds.map((id) =>
+        daily.content.cases.find((item) => item.id === id)!,
       );
       expect(
         cases.filter((item) => item.difficulty === 'HARD').length,
@@ -314,8 +314,8 @@ describe('document and status curveballs', () => {
         .toISOString()
         .slice(0, 10);
       const daily = dailyForDate(originalSchedule, date)!;
-      const cases = daily.selection.caseIds.map(
-        (id) => daily.content.cases.find((item) => item.id === id)!,
+      const cases = daily.selection.caseIds.map((id) =>
+        daily.content.cases.find((item) => item.id === id)!,
       );
       expect(
         cases.filter((item) => item.resolution.expectedDecision === 'CHECK_IN')
