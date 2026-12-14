@@ -1,0 +1,367 @@
+{
+  "id": "weird-cases-2026-12-14-v1",
+  "asOfDate": "2026-12-14",
+  "reviewedDate": "2026-12-14",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-14 against primary government publications for asymmetric transit zones, passport/dual-citizenship traps, and European split borders. Air Beluga, passengers, document numbers and carrier escalation holds are fictional; no independent human or legal review is claimed.",
+  "rules": [
+    {
+      "id": "wc-us-no-airside",
+      "title": "United States: no sterile airside transit (CBP entry required)",
+      "jurisdictionCountry": "US",
+      "body": "The United States has no sterile international airside transit. Every passenger changing flights at a U.S. airport (such as LAX or SFO) must clear CBP entry with a valid U.S. visa (C-1 or B1/B2), an approved ESTA linked to a valid Visa Waiver Program e-Passport (e.g. FR, GB, JP, CL), or Canadian citizenship on a valid Canadian passport. A Canadian visa or eTA never substitutes for U.S. transit permission.",
+      "scope": {
+        "departureAirports": ["SIN"],
+        "destinationCountries": ["CA", "US"],
+        "transitCountries": ["US", "GB"]
+      },
+      "sources": [
+        {
+          "url": "https://www.cbp.gov/travel/international-visitors/esta",
+          "publisher": "U.S. Customs and Border Protection",
+          "verifiedDate": "2026-12-14"
+        },
+        {
+          "url": "https://www.dhs.gov/travel-document-requirements",
+          "publisher": "U.S. Department of Homeland Security",
+          "verifiedDate": "2026-12-14"
+        },
+        {
+          "url": "https://www.usa.gov/non-immigrant-visas",
+          "publisher": "USA.gov",
+          "verifiedDate": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "wc-uk-datv",
+      "title": "United Kingdom: Direct Airside Transit Visa (DATV) and exemptions",
+      "jurisdictionCountry": "GB",
+      "body": "Indian (IN) and Chinese (CN) citizens normally require a UK Direct Airside Transit Visa (DATV) even when remaining airside at LHR. They are exempt from a DATV when holding a valid visa for Canada, the U.S., Australia, or New Zealand (or an expired visa last used to enter that country less than 6 months ago), a valid U.S. I-551 or Canadian PR card, or a valid EEA/EU common-format residence permit (EU-RP). A Schengen Category C visitor visa or an exhausted single-entry visa does NOT exempt a DATV.",
+      "scope": {
+        "departureAirports": ["SIN"],
+        "destinationCountries": ["CA", "FR", "US"],
+        "transitCountries": ["GB"]
+      },
+      "sources": [
+        {
+          "url": "https://www.gov.uk/transit-visa/direct-airside-transit-visa",
+          "publisher": "UK Home Office (GOV.UK)",
+          "verifiedDate": "2026-12-14"
+        },
+        {
+          "url": "https://www.gov.uk/transit-visa/visitor-in-transit-visa",
+          "publisher": "UK Home Office (GOV.UK)",
+          "verifiedDate": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "wc-uk-twov-landside",
+      "title": "United Kingdom: landside transit without visa (separate ticket / next-day limit)",
+      "jurisdictionCountry": "GB",
+      "body": "Passing UK border control landside on a separate ticket at LHR requires a Visitor in Transit visa unless every Transit Without Visa (TWOV) condition is met—including departing by air before 23:59 on the day after arrival with confirmed onward travel and a qualifying exemption document. A multi-day landside stopover departing past 23:59 the next day fails TWOV.",
+      "scope": {
+        "departureAirports": ["SIN"],
+        "destinationCountries": ["CA", "FR", "US"],
+        "transitCountries": ["GB"]
+      },
+      "sources": [
+        {
+          "url": "https://www.gov.uk/transit-visa/visitor-in-transit-visa",
+          "publisher": "UK Home Office (GOV.UK)",
+          "verifiedDate": "2026-12-14"
+        },
+        {
+          "url": "https://www.gov.uk/transit-visa/direct-airside-transit-visa",
+          "publisher": "UK Home Office (GOV.UK)",
+          "verifiedDate": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "wc-cn-twov-240",
+      "title": "China: 240-hour visa-free transit (third country/region & eligible list)",
+      "jurisdictionCountry": "CN",
+      "body": "Ordinary passport holders from China’s 57 eligible 240-hour visa-free transit countries—including U.S. (US) and Indonesian (ID) citizens, who are NOT covered by China’s 30-day unilateral visa-free scheme—may transit mainland China (such as PVG) for up to 240 hours with a pre-booked confirmed onward ticket to a THIRD country or region (Hong Kong SAR counts as a third region). Returning to the origin country (SIN → PVG → SIN) fails the third-country rule, and excluded nationalities such as India (IN) cannot use 240-hour landside transit.",
+      "scope": {
+        "departureAirports": ["SIN"],
+        "destinationCountries": ["HK", "JP", "SG"],
+        "transitCountries": ["CN"]
+      },
+      "sources": [
+        {
+          "url": "https://en.nia.gov.cn/",
+          "publisher": "National Immigration Administration of China (NIA)",
+          "verifiedDate": "2026-12-14"
+        },
+        {
+          "url": "https://www.gov.uk/foreign-travel-advice/china/entry-requirements",
+          "publisher": "UK FCDO (GOV.UK)",
+          "verifiedDate": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "wc-ca-entry-transit",
+      "title": "Canada: entry visa, eTA or Canadian passport for onward arrival",
+      "jurisdictionCountry": "CA",
+      "body": "Passengers bound for Canada (YYZ or YVR) must also hold valid Canadian entry permission: a Canadian passport, a valid approved eTA linked to their visa-exempt passport (GB, FR, JP), or a valid Canadian visitor visa with unused entries (IN, CN, ID). An exhausted single-entry visa (0 entries remaining) cannot board.",
+      "scope": {
+        "departureAirports": ["SIN"],
+        "destinationCountries": ["CA"],
+        "transitCountries": ["US", "GB"]
+      },
+      "sources": [
+        {
+          "url": "https://www.dhs.gov/travel-document-requirements",
+          "publisher": "U.S. Department of Homeland Security",
+          "verifiedDate": "2026-12-14"
+        },
+        {
+          "url": "https://www.gov.uk/transit-visa/direct-airside-transit-visa",
+          "publisher": "UK Home Office (GOV.UK)",
+          "verifiedDate": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "wc-us-dual-citizen",
+      "title": "United States: dual U.S. citizens must enter on a U.S. passport",
+      "jurisdictionCountry": "US",
+      "body": "Under INA §215(b), all U.S. citizens—including dual nationals such as US+CA or US+GB—must enter the United States bearing a valid U.S. passport. Dual U.S. citizens are ineligible for ESTA and may not board a U.S.-bound flight using only a Canadian or other foreign passport.",
+      "scope": {
+        "departureAirports": ["YYZ"],
+        "destinationCountries": ["US"],
+        "transitCountries": []
+      },
+      "sources": [
+        {
+          "url": "https://www.cbp.gov/travel/us-citizens",
+          "publisher": "U.S. Customs and Border Protection",
+          "verifiedDate": "2026-12-14"
+        },
+        {
+          "url": "https://www.dhs.gov/travel-document-requirements",
+          "publisher": "U.S. Department of Homeland Security",
+          "verifiedDate": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "wc-uk-eta-dual",
+      "title": "United Kingdom: UK ETA passport link and dual British citizen rule",
+      "jurisdictionCountry": "GB",
+      "body": "Visa-exempt visitors to the UK (such as CA, US, JP) require an approved UK Electronic Travel Authorisation (UK ETA) linked electronically to the exact passport presented at check-in—an ETA linked to a replaced passport does not transfer. Dual British citizens (e.g. GB+CA) cannot obtain or travel on a UK ETA and must present a valid British passport (or Irish passport / Certificate of Entitlement).",
+      "scope": {
+        "departureAirports": ["YYZ"],
+        "destinationCountries": ["GB"],
+        "transitCountries": []
+      },
+      "sources": [
+        {
+          "url": "https://www.gov.uk/eta",
+          "publisher": "UK Home Office (GOV.UK)",
+          "verifiedDate": "2026-12-14"
+        },
+        {
+          "url": "https://www.gov.uk/dual-citizenship",
+          "publisher": "UK Government (GOV.UK)",
+          "verifiedDate": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "wc-us-vwp-epassport",
+      "title": "United States: VWP/ESTA requires a linked biometric e-Passport (emergency passports excluded)",
+      "jurisdictionCountry": "US",
+      "body": "Traveling to the United States under the Visa Waiver Program (ESTA) strictly requires a biometric e-Passport with an embedded chip and an approved ESTA tied to that exact passport number. A non-biometric emergency or temporary passport cannot use ESTA—even if an older ESTA exists—though an emergency passport carrying a valid U.S. consular visa is acceptable.",
+      "scope": {
+        "departureAirports": ["YYZ"],
+        "destinationCountries": ["US"],
+        "transitCountries": []
+      },
+      "sources": [
+        {
+          "url": "https://www.cbp.gov/travel/international-visitors/visa-waiver-program",
+          "publisher": "U.S. Customs and Border Protection",
+          "verifiedDate": "2026-12-14"
+        },
+        {
+          "url": "https://www.cbp.gov/travel/international-visitors/esta",
+          "publisher": "U.S. Customs and Border Protection",
+          "verifiedDate": "2026-12-14"
+        },
+        {
+          "url": "https://www.gov.uk/foreign-travel-advice/usa/entry-requirements",
+          "publisher": "UK FCDO (GOV.UK)",
+          "verifiedDate": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "wc-us-viopp",
+      "title": "United States: valid visa in an expired passport (VIOPP conditions)",
+      "jurisdictionCountry": "US",
+      "body": "A valid, unexpired, undamaged U.S. visa inside an expired passport remains valid when presented alongside a new valid passport of the same nationality and passport type (VIOPP). Removing, peeling, or detaching the visa sticker from the expired passport invalidates it immediately. Any legal name discrepancy between the expired passport and new passport requires verified name-change documentation.",
+      "scope": {
+        "departureAirports": ["YYZ"],
+        "destinationCountries": ["US"],
+        "transitCountries": []
+      },
+      "sources": [
+        {
+          "url": "https://www.usa.gov/non-immigrant-visas",
+          "publisher": "USA.gov",
+          "verifiedDate": "2026-12-14"
+        },
+        {
+          "url": "https://www.dhs.gov/travel-document-requirements",
+          "publisher": "U.S. Department of Homeland Security",
+          "verifiedDate": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "wc-schengen-ten-year",
+      "title": "Schengen Area: 10-year issue-date clock and 3-month post-departure validity",
+      "body": "Non-EU/EEA visitor passports entering the Schengen Area (FR, NL, DK) must satisfy TWO independent clocks: (1) issued less than 10 years before the entry date (pre-2018 carryover validity beyond 10 years does not extend the issue clock), AND (2) valid for at least 3 months after the planned departure date from Schengen.",
+      "scope": {
+        "departureAirports": ["YYZ"],
+        "destinationCountries": ["FR", "NL", "DK"],
+        "transitCountries": []
+      },
+      "sources": [
+        {
+          "url": "https://europa.eu/youreurope/citizens/travel/entry-exit/non-eu-nationals/index_en.htm",
+          "publisher": "European Union (Your Europe)",
+          "verifiedDate": "2026-12-14"
+        },
+        {
+          "url": "https://www.diplomatie.gouv.fr/en/services-to-foreigners/visiting-france",
+          "publisher": "French Ministry for Europe and Foreign Affairs",
+          "verifiedDate": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "wc-ie-cta-bivs",
+      "title": "Ireland: Common Travel Area limits & British-Irish Visa Scheme (BIVS)",
+      "jurisdictionCountry": "IE",
+      "body": "Ireland is outside the Schengen Area and separate from UK visa control. A standard UK visitor visa or Schengen visa does NOT authorize travel to Dublin (DUB). Under the British-Irish Visa Scheme (BIVS), only Indian (IN) and Chinese (CN) nationals holding a UK short-stay visa explicitly endorsed \"BIVS\" may travel onward to Ireland—and only after making their first entry into the UK.",
+      "scope": {
+        "departureAirports": ["LGW"],
+        "destinationCountries": ["IE"],
+        "transitCountries": []
+      },
+      "sources": [
+        {
+          "url": "https://www.gov.uk/government/publications/british-irish-visa-scheme/british-irish-visa-scheme",
+          "publisher": "UK Home Office (GOV.UK)",
+          "verifiedDate": "2026-12-14"
+        },
+        {
+          "url": "https://www.gov.uk/foreign-travel-advice/ireland/entry-requirements",
+          "publisher": "UK FCDO (GOV.UK)",
+          "verifiedDate": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "wc-gi-schengen-2026",
+      "title": "Gibraltar: July 2026 Schengen alignment (UK visas no longer exempt)",
+      "jurisdictionCountry": "GI",
+      "body": "Effective 15 July 2026 under the UK–EU Gibraltar Agreement, Gibraltar aligned its short-stay visa rules with the Schengen Area and ended its former UK-visa and UK-BRP/eVisa exemptions. Visa-required nationals (such as IN, CN, TH) need a valid Schengen short-stay visa or Schengen residence permit (EU-RP) to enter Gibraltar (GIB) and cross the land border to Spain (AGP); a UK visitor visa or UK eVisa status record is no longer accepted.",
+      "scope": {
+        "departureAirports": ["LGW"],
+        "destinationCountries": ["GI", "ES"],
+        "transitCountries": ["GI"]
+      },
+      "sources": [
+        {
+          "url": "https://www.gov.uk/foreign-travel-advice/gibraltar/entry-requirements",
+          "publisher": "UK FCDO (GOV.UK)",
+          "verifiedDate": "2026-12-14"
+        },
+        {
+          "url": "https://www.gibraltar.gov.gi/",
+          "publisher": "HM Government of Gibraltar",
+          "verifiedDate": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "wc-ad-andorra-return",
+      "title": "Andorra: exiting Schengen requires a double- or multiple-entry Schengen visa",
+      "jurisdictionCountry": "AD",
+      "body": "Andorra has no commercial airport and sits outside the Schengen Area. Crossing by road from Barcelona (BCN) into Andorra (ALV) exits Schengen, and returning to Spain (BCN) or France (TLS) requires re-entering Schengen. Visa-required nationals (IN, CN, ID, TH) must therefore hold a double- or multiple-entry Schengen visa (or Schengen residence permit); a single-entry Schengen visa is consumed on initial arrival and strands the traveller outside Schengen.",
+      "scope": {
+        "departureAirports": ["LGW"],
+        "destinationCountries": ["ES", "FR", "AD"],
+        "transitCountries": ["ES", "AD"]
+      },
+      "sources": [
+        {
+          "url": "https://www.gov.uk/foreign-travel-advice/andorra/entry-requirements",
+          "publisher": "UK FCDO (GOV.UK)",
+          "verifiedDate": "2026-12-14"
+        },
+        {
+          "url": "https://europa.eu/youreurope/citizens/travel/entry-exit/non-eu-nationals/index_en.htm",
+          "publisher": "European Union (Your Europe)",
+          "verifiedDate": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "wc-cy-schengen-equiv",
+      "title": "Cyprus: non-Schengen EU equivalency (double/multi-entry Schengen only)",
+      "jurisdictionCountry": "CY",
+      "body": "The Republic of Cyprus is an EU member outside the Schengen Area. It unilaterally accepts valid double- or multiple-entry Schengen Category C visas (or Schengen residence permits) for short stays up to 90 days—provided validity covers the booked stay. Single-entry Schengen visas and UK visitor visas are NOT accepted for entry to Larnaca (LCA).",
+      "scope": {
+        "departureAirports": ["LGW"],
+        "destinationCountries": ["CY"],
+        "transitCountries": []
+      },
+      "sources": [
+        {
+          "url": "https://www.gov.uk/foreign-travel-advice/cyprus/entry-requirements",
+          "publisher": "UK FCDO (GOV.UK)",
+          "verifiedDate": "2026-12-14"
+        },
+        {
+          "url": "https://europa.eu/youreurope/citizens/travel/entry-exit/non-eu-nationals/index_en.htm",
+          "publisher": "European Union (Your Europe)",
+          "verifiedDate": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "wc-carrier-escalation",
+      "title": "Air Beluga operational policy: unresolved carrier checks and document conflicts",
+      "body": "Fictional Air Beluga counter procedure: when a passenger appears potentially eligible under published rules but a simulated carrier status check returns PENDING or WAITLISTED, a document stamp or entry-count remark is unreadable, or a name discrepancy cannot be verified before check-in cutoff, escalate to a supervisor rather than guessing an approval or denial.",
+      "scope": {
+        "departureAirports": ["SIN", "YYZ", "LGW"],
+        "destinationCountries": ["CA", "US", "HK", "GB", "IE", "ES", "CY"],
+        "transitCountries": ["US", "GB", "CN", "GI", "ES", "AD"]
+      },
+      "sources": [
+        {
+          "url": "https://www.cbp.gov/travel/international-visitors/esta",
+          "publisher": "U.S. Customs and Border Protection",
+          "verifiedDate": "2026-12-14"
+        },
+        {
+          "url": "https://www.gov.uk/eta",
+          "publisher": "UK Home Office (GOV.UK)",
+          "verifiedDate": "2026-12-14"
+        },
+        {
+          "url": "https://www.gov.uk/government/publications/british-irish-visa-scheme/british-irish-visa-scheme",
+          "publisher": "UK Home Office (GOV.UK)",
+          "verifiedDate": "2026-12-14"
+        }
+      ]
+    }
+  ]
+}

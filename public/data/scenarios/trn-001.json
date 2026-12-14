@@ -1,0 +1,82 @@
+{
+  "id": "trn-001",
+  "version": 1,
+  "title": "U.S. Zero-Airside-Transit: Canadian citizen transiting SFO to Toronto is exempt from U.S. visa/ESTA on a valid Canadian passport",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-14 against primary government publications. Generated deterministically from a reviewed parametric rule blueprint; Air Beluga, passengers, documents and operational checks are fictional.",
+  "review": {
+    "reviewer": "Antigravity (AI source review)",
+    "reviewedDate": "2026-12-14",
+    "method": "OFFICIAL_SOURCE_CROSS_CHECK",
+    "notes": "Parametric blueprint (012-transit-zone-nightmares / U.S. Zero-Airside-Transit / ca-citizen-exempt) cross-checked against live official government publications on 2026-12-14; not independent human or legal advice."
+  },
+  "difficulty": "EASY",
+  "ruleSnapshotId": "weird-cases-2026-12-14-v1",
+  "travelDate": "2026-12-14",
+  "itinerary": [
+    {
+      "from": "SIN",
+      "to": "SFO",
+      "destinationCountry": "US",
+      "transit": "LANDSIDE",
+      "separateTicket": false,
+      "scheduledDeparture": "2026-12-14T15:20:00Z"
+    },
+    {
+      "from": "SFO",
+      "to": "YYZ",
+      "destinationCountry": "CA",
+      "transit": "NONE",
+      "separateTicket": false
+    }
+  ],
+  "passenger": {
+    "displayName": "Julien Deschamps",
+    "nationality": "CA"
+  },
+  "assumptions": [
+    "The through-ticket to Toronto is confirmed and routine security checks are clear.",
+    "U.S. CBP entry clearance at SFO applies even for connecting passengers."
+  ],
+  "documents": [
+    {
+      "id": "passport",
+      "type": "PASSPORT",
+      "issuingCountry": "CA",
+      "holder": "Julien Deschamps",
+      "validFrom": "2021-06-10",
+      "validUntil": "2031-06-10",
+      "attributes": {
+        "number": "CA-SYN-TRN001-01",
+        "passportKind": "ORDINARY",
+        "biometric": true
+      }
+    }
+  ],
+  "initiallyPresentedDocumentIds": ["passport"],
+  "clues": [
+    "I’m flying home to Toronto via San Francisco. Do I need an ESTA just to clear U.S. transit at SFO?"
+  ],
+  "questions": [
+    {
+      "id": "check-trip",
+      "label": "Confirm purpose and baggage check-through at SFO",
+      "response": "Just returning home to Toronto on one ticket—I know I have to clear U.S. customs at SFO and re-drop my bag.",
+      "revealsDocumentIds": [],
+      "justified": false,
+      "kind": "PASSENGER"
+    }
+  ],
+  "resolution": {
+    "expectedDecision": "CHECK_IN",
+    "paths": [
+      {
+        "id": "primary-path",
+        "requiredDocumentIds": ["passport"],
+        "requiredQuestionIds": []
+      }
+    ]
+  },
+  "rationale": "Although the United States has no sterile airside transit, Canadian citizens entering or transiting the U.S. on a valid Canadian passport are exempt from both U.S. visas and ESTA, and need no eTA to enter Canada.",
+  "ruleIds": ["wc-us-no-airside", "wc-ca-entry-transit"]
+}

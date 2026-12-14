@@ -1,0 +1,112 @@
+{
+  "id": "doc-012",
+  "version": 1,
+  "title": "VIOPP & Electronic Link Traps: VIOPP expired passport & U.S. visa show pre-marriage surname differing from new passport, and foreign certificate verification times out",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-14 against primary government publications. Generated deterministically from a reviewed parametric rule blueprint; Air Beluga, passengers, documents and operational checks are fictional.",
+  "review": {
+    "reviewer": "Antigravity (AI source review)",
+    "reviewedDate": "2026-12-14",
+    "method": "OFFICIAL_SOURCE_CROSS_CHECK",
+    "notes": "Parametric blueprint (013-paper-traps-and-dual-citizenship / VIOPP & Electronic Link Traps / viopp-name-change-unverified) cross-checked against live official government publications on 2026-12-14; not independent human or legal advice."
+  },
+  "difficulty": "HARD",
+  "ruleSnapshotId": "weird-cases-2026-12-14-v1",
+  "travelDate": "2026-12-14",
+  "itinerary": [
+    {
+      "from": "YYZ",
+      "to": "JFK",
+      "destinationCountry": "US",
+      "transit": "NONE",
+      "separateTicket": false,
+      "scheduledDeparture": "2026-12-14T18:45:00Z"
+    }
+  ],
+  "passenger": {
+    "displayName": "Ananya Nair",
+    "nationality": "IN"
+  },
+  "assumptions": [
+    "Under fictional carrier policy, when a VIOPP passenger presents a valid U.S. visa in a prior legal name and the counter cannot verify the supporting name-change documentation before cutoff, escalate to a supervisor."
+  ],
+  "documents": [
+    {
+      "id": "new-passport",
+      "type": "PASSPORT",
+      "issuingCountry": "IN",
+      "holder": "Ananya Nair",
+      "validFrom": "2025-10-01",
+      "validUntil": "2035-10-01",
+      "attributes": {
+        "number": "IN-SYN-DOC012-NEW",
+        "passportKind": "ORDINARY",
+        "biometric": true
+      }
+    },
+    {
+      "id": "old-passport",
+      "type": "PASSPORT",
+      "issuingCountry": "IN",
+      "holder": "Ananya Naire",
+      "validFrom": "2015-09-01",
+      "validUntil": "2025-09-01",
+      "attributes": {
+        "number": "IN-SYN-DOC012-OLD",
+        "passportKind": "ORDINARY",
+        "biometric": true,
+        "status": "Expired ordinary passport — prior legal surname"
+      }
+    },
+    {
+      "id": "us-visa",
+      "type": "VISA",
+      "issuingCountry": "US",
+      "holder": "Ananya Naire",
+      "validFrom": "2022-02-01",
+      "validUntil": "2032-02-01",
+      "attributes": {
+        "number": "US-SYN-DOC012-V1",
+        "category": "B1/B2 Visitor Visa (intact in expired passport)",
+        "destinationCountry": "US",
+        "entriesRemaining": 99,
+        "status": "Issued under prior legal surname Ananya Naire",
+        "linkedPassportNumber": "IN-SYN-DOC012-OLD"
+      }
+    }
+  ],
+  "initiallyPresentedDocumentIds": ["new-passport"],
+  "clues": [
+    "My intact U.S. visa is inside my expired Indian passport, though I changed my surname when I renewed my passport last year."
+  ],
+  "questions": [
+    {
+      "id": "ask-old-passport",
+      "label": "Inspect the expired passport, U.S. visa, and name-change certificate",
+      "response": "Here are my old passport and intact U.S. visa under Ananya Naire, plus a photocopy of an untranslated regional marriage certificate.",
+      "revealsDocumentIds": ["old-passport", "us-visa"],
+      "justified": true,
+      "kind": "PASSENGER"
+    },
+    {
+      "id": "check-cbp-liaison",
+      "label": "Request carrier liaison verification for the VIOPP name-change link",
+      "response": "Carrier liaison timed out without confirming whether the uncertified translation satisfies boarding documentation.",
+      "revealsDocumentIds": [],
+      "justified": true,
+      "kind": "DOCUMENT_CHECK"
+    }
+  ],
+  "resolution": {
+    "expectedDecision": "ESCALATE",
+    "paths": [
+      {
+        "id": "primary-path",
+        "requiredDocumentIds": ["new-passport", "us-visa"],
+        "requiredQuestionIds": ["ask-old-passport", "check-cbp-liaison"]
+      }
+    ]
+  },
+  "rationale": "U.S. VIOPP allows travel with a name change only when supported by verifiable official documentation. Because only an untranslated photocopy is offered and carrier liaison timed out, escalate under fictional carrier policy.",
+  "ruleIds": ["wc-us-viopp", "wc-carrier-escalation"]
+}

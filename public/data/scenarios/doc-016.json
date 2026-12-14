@@ -1,0 +1,105 @@
+{
+  "id": "doc-016",
+  "version": 1,
+  "title": "VIOPP & Electronic Link Traps: U.S. visitor’s UK ETA carrier lookup returns PENDING manual review rather than approved or refused before cutoff",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-14 against primary government publications. Generated deterministically from a reviewed parametric rule blueprint; Air Beluga, passengers, documents and operational checks are fictional.",
+  "review": {
+    "reviewer": "Antigravity (AI source review)",
+    "reviewedDate": "2026-12-14",
+    "method": "OFFICIAL_SOURCE_CROSS_CHECK",
+    "notes": "Parametric blueprint (013-paper-traps-and-dual-citizenship / VIOPP & Electronic Link Traps / uk-eta-pending-carrier-review) cross-checked against live official government publications on 2026-12-14; not independent human or legal advice."
+  },
+  "difficulty": "HARD",
+  "ruleSnapshotId": "weird-cases-2026-12-14-v1",
+  "travelDate": "2026-12-14",
+  "itinerary": [
+    {
+      "from": "YYZ",
+      "to": "LHR",
+      "destinationCountry": "GB",
+      "transit": "NONE",
+      "separateTicket": false,
+      "scheduledDeparture": "2026-12-14T18:45:00Z"
+    }
+  ],
+  "passenger": {
+    "displayName": "Marcus Whitman",
+    "nationality": "US"
+  },
+  "assumptions": [
+    "Passenger is a U.S. citizen only. Under fictional carrier policy, a PENDING UK ETA response that does not finalize on retry must be escalated to a supervisor."
+  ],
+  "documents": [
+    {
+      "id": "passport",
+      "type": "PASSPORT",
+      "issuingCountry": "US",
+      "holder": "Marcus Whitman",
+      "validFrom": "2022-04-12",
+      "validUntil": "2032-04-12",
+      "attributes": {
+        "number": "US-SYN-DOC016-01",
+        "passportKind": "ORDINARY",
+        "biometric": true
+      }
+    },
+    {
+      "id": "uk-eta",
+      "type": "ELECTRONIC_AUTHORIZATION",
+      "issuingCountry": "GB",
+      "holder": "Marcus Whitman",
+      "validFrom": "2026-12-13",
+      "validUntil": "2028-12-13",
+      "attributes": {
+        "documentCode": "UK-ETA",
+        "category": "UK Electronic Travel Authorisation",
+        "destinationCountry": "GB",
+        "status": "PENDING — UKVI carrier support review",
+        "linkedPassportNumber": "US-SYN-DOC016-01"
+      }
+    }
+  ],
+  "initiallyPresentedDocumentIds": ["passport"],
+  "clues": [
+    "I applied for my UK ETA yesterday morning on the app—it gave me a reference number linked to this passport, though no final email arrived yet."
+  ],
+  "questions": [
+    {
+      "id": "check-uk-eta",
+      "label": "Run simulated UK ETA carrier status lookup",
+      "response": "Carrier system returns PENDING — UKVI carrier support review for passport US-SYN-DOC016-01.",
+      "revealsDocumentIds": ["uk-eta"],
+      "justified": true,
+      "kind": "DOCUMENT_CHECK"
+    },
+    {
+      "id": "call-ukvi",
+      "label": "Contact UK carrier support hub for boarding directive",
+      "response": "UK carrier support hub did not return a clear board/no-board instruction before counter close.",
+      "revealsDocumentIds": [],
+      "justified": true,
+      "kind": "DOCUMENT_CHECK"
+    },
+    {
+      "id": "ask-uk-visa",
+      "label": "Ask whether the passenger holds a UK visa or eVisa status",
+      "response": "No UK visa or residence status—only the pending ETA.",
+      "revealsDocumentIds": [],
+      "justified": true,
+      "kind": "PASSENGER"
+    }
+  ],
+  "resolution": {
+    "expectedDecision": "ESCALATE",
+    "paths": [
+      {
+        "id": "primary-path",
+        "requiredDocumentIds": ["passport", "uk-eta"],
+        "requiredQuestionIds": ["check-uk-eta", "call-ukvi", "ask-uk-visa"]
+      }
+    ]
+  },
+  "rationale": "A U.S. visitor needs an approved UK ETA linked to their passport, but the simulated status is PENDING rather than refused and UKVI carrier support did not respond before cutoff; escalate under fictional carrier policy.",
+  "ruleIds": ["wc-uk-eta-dual", "wc-carrier-escalation"]
+}

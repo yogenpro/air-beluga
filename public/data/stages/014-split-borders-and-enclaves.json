@@ -1,0 +1,48 @@
+{
+  "id": "014-split-borders-and-enclaves",
+  "title": "Split Borders, CTA & Enclaves",
+  "departureAirport": "LGW",
+  "airline": "Air Beluga",
+  "corridor": {
+    "series": "Weird Cases",
+    "tagline": "UK–Ireland BIVS endorsements, Gibraltar’s July 2026 Schengen alignment, Andorra’s single-entry exit trap, and Cyprus equivalency.",
+    "stops": ["DUB", "GIB", "ALV", "LCA"],
+    "sources": [
+      {
+        "url": "https://www.gov.uk/government/publications/british-irish-visa-scheme/british-irish-visa-scheme",
+        "publisher": "UK Home Office (GOV.UK)",
+        "verifiedDate": "2026-12-14"
+      },
+      {
+        "url": "https://www.gov.uk/foreign-travel-advice/gibraltar/entry-requirements",
+        "publisher": "UK FCDO (GOV.UK)",
+        "verifiedDate": "2026-12-14"
+      },
+      {
+        "url": "https://www.gov.uk/foreign-travel-advice/andorra/entry-requirements",
+        "publisher": "UK FCDO (GOV.UK)",
+        "verifiedDate": "2026-12-14"
+      },
+      {
+        "url": "https://www.gov.uk/foreign-travel-advice/cyprus/entry-requirements",
+        "publisher": "UK FCDO (GOV.UK)",
+        "verifiedDate": "2026-12-14"
+      }
+    ]
+  },
+  "flightLabel": "Air Beluga · LGW (London Gatwick) → DUB · GIB → AGP · BCN → ALV · LCA",
+  "scheduledDeparture": "2026-12-14T10:15:00Z",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-14. Part of the Weird Cases parametric series (8 showcase passengers; all 16 cases rotate in Daily Shifts). Air Beluga, passengers, documents and operational checks are fictional.",
+  "caseIds": [
+    "brd-002",
+    "brd-001",
+    "brd-006",
+    "brd-004",
+    "brd-010",
+    "brd-005",
+    "brd-014",
+    "brd-012"
+  ],
+  "tutorial": "You are checking in European short-haul departures at London Gatwick (LGW) where EU, Schengen, UK, and microstate borders refuse to line up: Ireland’s CTA/BIVS scheme, Gibraltar’s July 2026 Schengen alignment, non-Schengen Andorra road crossings, and Cyprus’s double/multi-entry Schengen rule. Travel date: 14 December 2026."
+}

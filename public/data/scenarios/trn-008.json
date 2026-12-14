@@ -1,0 +1,118 @@
+{
+  "id": "trn-008",
+  "version": 1,
+  "title": "UK DATV & Landside TWOV: Expired U.S. visa last used 14 months ago fails the <6-month UK DATV expired-visa exemption",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-14 against primary government publications. Generated deterministically from a reviewed parametric rule blueprint; Air Beluga, passengers, documents and operational checks are fictional.",
+  "review": {
+    "reviewer": "Antigravity (AI source review)",
+    "reviewedDate": "2026-12-14",
+    "method": "OFFICIAL_SOURCE_CROSS_CHECK",
+    "notes": "Parametric blueprint (012-transit-zone-nightmares / UK DATV & Landside TWOV / datv-expired-us-visa-stale) cross-checked against live official government publications on 2026-12-14; not independent human or legal advice."
+  },
+  "difficulty": "MEDIUM",
+  "ruleSnapshotId": "weird-cases-2026-12-14-v1",
+  "travelDate": "2026-12-14",
+  "itinerary": [
+    {
+      "from": "SIN",
+      "to": "LHR",
+      "destinationCountry": "GB",
+      "transit": "AIRSIDE",
+      "separateTicket": false,
+      "scheduledDeparture": "2026-12-14T15:20:00Z"
+    },
+    {
+      "from": "LHR",
+      "to": "CDG",
+      "destinationCountry": "FR",
+      "transit": "NONE",
+      "separateTicket": false
+    }
+  ],
+  "passenger": {
+    "displayName": "Chen Guo",
+    "nationality": "CN"
+  },
+  "assumptions": [
+    "Passenger has no UK transit visa, no EEA residence permit, and no valid US/CA/AU/NZ visa."
+  ],
+  "documents": [
+    {
+      "id": "passport",
+      "type": "PASSPORT",
+      "issuingCountry": "CN",
+      "holder": "Chen Guo",
+      "validFrom": "2020-05-01",
+      "validUntil": "2030-05-01",
+      "attributes": {
+        "number": "CN-SYN-TRN008-01",
+        "passportKind": "ORDINARY",
+        "biometric": true
+      }
+    },
+    {
+      "id": "fr-visa",
+      "type": "VISA",
+      "issuingCountry": "FR",
+      "holder": "Chen Guo",
+      "validFrom": "2026-10-01",
+      "validUntil": "2027-04-01",
+      "attributes": {
+        "number": "FR-SYN-TRN008-V1",
+        "category": "Schengen Short-Stay Visa (Type C)",
+        "destinationCountry": "FR",
+        "entriesRemaining": 99
+      }
+    },
+    {
+      "id": "us-visa",
+      "type": "VISA",
+      "issuingCountry": "US",
+      "holder": "Chen Guo",
+      "validFrom": "2016-09-01",
+      "validUntil": "2026-09-01",
+      "attributes": {
+        "number": "US-SYN-TRN008-V1",
+        "category": "B1/B2 Visitor Visa (EXPIRED)",
+        "destinationCountry": "US",
+        "entriesRemaining": 0,
+        "status": "Expired 2026-09-01 · last U.S. entry Oct 2025 (14 months ago)"
+      }
+    }
+  ],
+  "initiallyPresentedDocumentIds": ["passport", "fr-visa"],
+  "clues": [
+    "I read that even an expired U.S. visa lets Chinese citizens transit Heathrow airside to Paris—I have my old B1/B2 right here."
+  ],
+  "questions": [
+    {
+      "id": "ask-us-visa",
+      "label": "Inspect the U.S. visa and confirm date of last U.S. entry",
+      "response": "It expired in September 2026, and the last time I entered the United States on it was October 2025—about 14 months ago.",
+      "revealsDocumentIds": ["us-visa"],
+      "justified": true,
+      "kind": "PASSENGER"
+    },
+    {
+      "id": "ask-other-exempt",
+      "label": "Ask whether any UK visa or qualifying residence card is held",
+      "response": "No UK transit visa and no European residence card.",
+      "revealsDocumentIds": [],
+      "justified": true,
+      "kind": "PASSENGER"
+    }
+  ],
+  "resolution": {
+    "expectedDecision": "DENY",
+    "paths": [
+      {
+        "id": "primary-path",
+        "requiredDocumentIds": ["passport", "fr-visa", "us-visa"],
+        "requiredQuestionIds": ["ask-us-visa", "ask-other-exempt"]
+      }
+    ]
+  },
+  "rationale": "GOV.UK’s expired-visa DATV exemption applies only when it has been LESS than 6 months since the holder last entered the U.S., Canada, Australia, or New Zealand on that visa. With the last U.S. entry 14 months ago and no other exemption, a UK DATV is required.",
+  "ruleIds": ["wc-uk-datv"]
+}

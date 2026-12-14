@@ -1,0 +1,96 @@
+{
+  "id": "brd-005",
+  "version": 1,
+  "title": "Gibraltar 2026 Schengen Alignment: Under the July 15, 2026 Gibraltar–Schengen alignment, a valid multi-entry French Schengen visa clears BOTH Gibraltar and Spain",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-14 against primary government publications. Generated deterministically from a reviewed parametric rule blueprint; Air Beluga, passengers, documents and operational checks are fictional.",
+  "review": {
+    "reviewer": "Antigravity (AI source review)",
+    "reviewedDate": "2026-12-14",
+    "method": "OFFICIAL_SOURCE_CROSS_CHECK",
+    "notes": "Parametric blueprint (014-split-borders-and-enclaves / Gibraltar 2026 Schengen Alignment / in-schengen-clears-gib-and-spain) cross-checked against live official government publications on 2026-12-14; not independent human or legal advice."
+  },
+  "difficulty": "EASY",
+  "ruleSnapshotId": "weird-cases-2026-12-14-v1",
+  "travelDate": "2026-12-14",
+  "itinerary": [
+    {
+      "from": "LGW",
+      "to": "GIB",
+      "destinationCountry": "GI",
+      "transit": "LANDSIDE",
+      "separateTicket": false,
+      "scheduledDeparture": "2026-12-14T10:15:00Z"
+    },
+    {
+      "from": "GIB",
+      "transportMode": "GROUND",
+      "to": "AGP",
+      "destinationCountry": "ES",
+      "transit": "NONE",
+      "separateTicket": true
+    }
+  ],
+  "passenger": {
+    "displayName": "Nikhil Raghavan",
+    "nationality": "IN"
+  },
+  "assumptions": [
+    "Gibraltar aligned short-stay visa rules with the Schengen Area effective 15 July 2026."
+  ],
+  "documents": [
+    {
+      "id": "passport",
+      "type": "PASSPORT",
+      "issuingCountry": "IN",
+      "holder": "Nikhil Raghavan",
+      "validFrom": "2022-06-01",
+      "validUntil": "2032-06-01",
+      "attributes": {
+        "number": "IN-SYN-BRD005-01",
+        "passportKind": "ORDINARY",
+        "biometric": true
+      }
+    },
+    {
+      "id": "fr-visa",
+      "type": "VISA",
+      "issuingCountry": "FR",
+      "holder": "Nikhil Raghavan",
+      "validFrom": "2026-10-01",
+      "validUntil": "2027-04-01",
+      "attributes": {
+        "number": "FR-SYN-BRD005-V1",
+        "category": "Schengen Short-Stay Visa (Type C)",
+        "destinationCountry": "FR",
+        "entriesRemaining": 99
+      }
+    }
+  ],
+  "initiallyPresentedDocumentIds": ["passport"],
+  "clues": [
+    "I’m flying into Gibraltar and then walking across the runway border into Spain for Málaga—I got a valid Schengen visa for the trip."
+  ],
+  "questions": [
+    {
+      "id": "ask-schengen",
+      "label": "Ask to inspect the Schengen visa",
+      "response": "Here is my valid multiple-entry French Schengen short-stay visa.",
+      "revealsDocumentIds": ["fr-visa"],
+      "justified": true,
+      "kind": "PASSENGER"
+    }
+  ],
+  "resolution": {
+    "expectedDecision": "CHECK_IN",
+    "paths": [
+      {
+        "id": "primary-path",
+        "requiredDocumentIds": ["passport", "fr-visa"],
+        "requiredQuestionIds": ["ask-schengen"]
+      }
+    ]
+  },
+  "rationale": "Following the 15 July 2026 UK–EU Gibraltar Agreement, Gibraltar recognizes valid Schengen short-stay visas for entry—so the multiple-entry French Schengen visa covers both landing in Gibraltar (GIB) and crossing by road to Spain (AGP).",
+  "ruleIds": ["wc-gi-schengen-2026"]
+}

@@ -1,0 +1,88 @@
+{
+  "id": "doc-015",
+  "version": 1,
+  "title": "Schengen Dual-Clock Passport Rule: U.S. passport issued <10 years ago fails Schengen’s 3-month post-departure validity clock (expires 2027-02-20 vs 2026-12-24 exit)",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-14 against primary government publications. Generated deterministically from a reviewed parametric rule blueprint; Air Beluga, passengers, documents and operational checks are fictional.",
+  "review": {
+    "reviewer": "Antigravity (AI source review)",
+    "reviewedDate": "2026-12-14",
+    "method": "OFFICIAL_SOURCE_CROSS_CHECK",
+    "notes": "Parametric blueprint (013-paper-traps-and-dual-citizenship / Schengen Dual-Clock Passport Rule / us-under-3-months-post-exit) cross-checked against live official government publications on 2026-12-14; not independent human or legal advice."
+  },
+  "difficulty": "MEDIUM",
+  "ruleSnapshotId": "weird-cases-2026-12-14-v1",
+  "travelDate": "2026-12-14",
+  "itinerary": [
+    {
+      "from": "YYZ",
+      "to": "CPH",
+      "destinationCountry": "DK",
+      "transit": "NONE",
+      "separateTicket": false,
+      "scheduledDeparture": "2026-12-14T18:45:00Z"
+    }
+  ],
+  "passenger": {
+    "displayName": "Caleb Bennett",
+    "nationality": "US"
+  },
+  "assumptions": [
+    "Passenger is a short-stay visitor returning 2026-12-24 with no EU/Schengen passport or residence permit."
+  ],
+  "documents": [
+    {
+      "id": "passport",
+      "type": "PASSPORT",
+      "issuingCountry": "US",
+      "holder": "Caleb Bennett",
+      "validFrom": "2017-02-21",
+      "validUntil": "2027-02-20",
+      "attributes": {
+        "number": "US-SYN-DOC015-01",
+        "passportKind": "ORDINARY",
+        "biometric": true
+      }
+    },
+    {
+      "id": "us-ticket",
+      "type": "ONWARD_TICKET",
+      "issuingCountry": "US",
+      "holder": "Caleb Bennett",
+      "validFrom": "2026-12-14",
+      "validUntil": "2026-12-24",
+      "attributes": {
+        "bookingReference": "AB-CPH-RET15",
+        "destinationCountry": "US",
+        "category": "Confirmed return · CPH → YYZ on 2026-12-24",
+        "status": "CONFIRMED"
+      }
+    }
+  ],
+  "initiallyPresentedDocumentIds": ["passport", "us-ticket"],
+  "clues": [
+    "My U.S. passport isn’t ten years old yet and doesn’t expire until late February—I’m only staying in Copenhagen until Christmas Eve!"
+  ],
+  "questions": [
+    {
+      "id": "ask-other-pp",
+      "label": "Ask whether the passenger holds another valid passport or Schengen residence card",
+      "response": "No other passport or European residence permit—just this U.S. passport.",
+      "revealsDocumentIds": [],
+      "justified": true,
+      "kind": "PASSENGER"
+    }
+  ],
+  "resolution": {
+    "expectedDecision": "DENY",
+    "paths": [
+      {
+        "id": "primary-path",
+        "requiredDocumentIds": ["passport", "us-ticket"],
+        "requiredQuestionIds": ["ask-other-pp"]
+      }
+    ]
+  },
+  "rationale": "Even though the passport passes the 10-year issue-date rule, Schengen independently requires at least 3 months of validity AFTER planned departure (through at least 2027-03-24 for a 2026-12-24 exit). Expiring 2027-02-20 fails.",
+  "ruleIds": ["wc-schengen-ten-year"]
+}

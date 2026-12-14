@@ -1,0 +1,90 @@
+{
+  "id": "brd-001",
+  "version": 1,
+  "title": "UK–Ireland CTA & BIVS: Indian national holds UK visitor visa endorsed BIVS and already made first CTA entry in the UK (positive exception)",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-14 against primary government publications. Generated deterministically from a reviewed parametric rule blueprint; Air Beluga, passengers, documents and operational checks are fictional.",
+  "review": {
+    "reviewer": "Antigravity (AI source review)",
+    "reviewedDate": "2026-12-14",
+    "method": "OFFICIAL_SOURCE_CROSS_CHECK",
+    "notes": "Parametric blueprint (014-split-borders-and-enclaves / UK–Ireland CTA & BIVS / in-bivs-endorsed-first-uk-entry) cross-checked against live official government publications on 2026-12-14; not independent human or legal advice."
+  },
+  "difficulty": "EASY",
+  "ruleSnapshotId": "weird-cases-2026-12-14-v1",
+  "travelDate": "2026-12-14",
+  "itinerary": [
+    {
+      "from": "LGW",
+      "to": "DUB",
+      "destinationCountry": "IE",
+      "transit": "NONE",
+      "separateTicket": false,
+      "scheduledDeparture": "2026-12-14T10:15:00Z"
+    }
+  ],
+  "passenger": {
+    "displayName": "Rohan Menon",
+    "nationality": "IN"
+  },
+  "assumptions": [
+    "Passenger is visiting Ireland for 4 days within the remaining leave period of their UK visit."
+  ],
+  "documents": [
+    {
+      "id": "passport",
+      "type": "PASSPORT",
+      "issuingCountry": "IN",
+      "holder": "Rohan Menon",
+      "validFrom": "2022-02-01",
+      "validUntil": "2032-02-01",
+      "attributes": {
+        "number": "IN-SYN-BRD001-01",
+        "passportKind": "ORDINARY",
+        "biometric": true
+      }
+    },
+    {
+      "id": "uk-bivs",
+      "type": "VISA",
+      "issuingCountry": "GB",
+      "holder": "Rohan Menon",
+      "validFrom": "2026-10-01",
+      "validUntil": "2027-04-01",
+      "attributes": {
+        "number": "GB-SYN-BRD001-BIVS",
+        "documentCode": "UK-BIVS",
+        "category": "UK Standard Visitor Visa — Endorsed BIVS",
+        "destinationCountry": "GB",
+        "entriesRemaining": 99,
+        "status": "Endorsement: BIVS · UK entry stamp confirmed 2026-12-10"
+      }
+    }
+  ],
+  "initiallyPresentedDocumentIds": ["passport"],
+  "clues": [
+    "I flew into London from Mumbai four days ago and now I’m hopping over to Dublin for a conference—my UK visa carries the BIVS mark."
+  ],
+  "questions": [
+    {
+      "id": "ask-bivs",
+      "label": "Inspect the UK visa for the BIVS endorsement and prior UK entry stamp",
+      "response": "Right here—endorsed BIVS, and UK Border Force stamped my arrival into London on 10 December.",
+      "revealsDocumentIds": ["uk-bivs"],
+      "justified": true,
+      "kind": "PASSENGER"
+    }
+  ],
+  "resolution": {
+    "expectedDecision": "CHECK_IN",
+    "paths": [
+      {
+        "id": "primary-path",
+        "requiredDocumentIds": ["passport", "uk-bivs"],
+        "requiredQuestionIds": ["ask-bivs"]
+      }
+    ]
+  },
+  "rationale": "Under the British-Irish Visa Scheme (BIVS), Indian nationals holding a UK short-stay visa explicitly endorsed \"BIVS\" may travel onward to Ireland after making their first entry into the UK.",
+  "ruleIds": ["wc-ie-cta-bivs"]
+}

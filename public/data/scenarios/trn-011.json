@@ -1,0 +1,103 @@
+{
+  "id": "trn-011",
+  "version": 1,
+  "title": "UK DATV & Landside TWOV: Indian national’s U.S. visa would exempt UK DATV, but surname typo vs passport remains unresolved after liaison timeout",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-14 against primary government publications. Generated deterministically from a reviewed parametric rule blueprint; Air Beluga, passengers, documents and operational checks are fictional.",
+  "review": {
+    "reviewer": "Antigravity (AI source review)",
+    "reviewedDate": "2026-12-14",
+    "method": "OFFICIAL_SOURCE_CROSS_CHECK",
+    "notes": "Parametric blueprint (012-transit-zone-nightmares / UK DATV & Landside TWOV / datv-us-visa-name-mismatch) cross-checked against live official government publications on 2026-12-14; not independent human or legal advice."
+  },
+  "difficulty": "HARD",
+  "ruleSnapshotId": "weird-cases-2026-12-14-v1",
+  "travelDate": "2026-12-14",
+  "itinerary": [
+    {
+      "from": "SIN",
+      "to": "LHR",
+      "destinationCountry": "GB",
+      "transit": "AIRSIDE",
+      "separateTicket": false,
+      "scheduledDeparture": "2026-12-14T15:20:00Z"
+    },
+    {
+      "from": "LHR",
+      "to": "JFK",
+      "destinationCountry": "US",
+      "transit": "NONE",
+      "separateTicket": false
+    }
+  ],
+  "passenger": {
+    "displayName": "Rohan Malhotra",
+    "nationality": "IN"
+  },
+  "assumptions": [
+    "Under fictional carrier policy, a surname spelling discrepancy on the U.S. visa supporting both UK DATV exemption and JFK entry requires supervisor escalation when carrier liaison times out."
+  ],
+  "documents": [
+    {
+      "id": "passport",
+      "type": "PASSPORT",
+      "issuingCountry": "IN",
+      "holder": "Rohan Malhotra",
+      "validFrom": "2022-07-01",
+      "validUntil": "2032-07-01",
+      "attributes": {
+        "number": "IN-SYN-TRN011-01",
+        "passportKind": "ORDINARY",
+        "biometric": true
+      }
+    },
+    {
+      "id": "us-visa",
+      "type": "VISA",
+      "issuingCountry": "US",
+      "holder": "Rohan Malhotrae",
+      "validFrom": "2024-04-01",
+      "validUntil": "2034-04-01",
+      "attributes": {
+        "number": "US-SYN-TRN011-V1",
+        "category": "B1/B2 Visitor Visa",
+        "destinationCountry": "US",
+        "entriesRemaining": 99
+      }
+    }
+  ],
+  "initiallyPresentedDocumentIds": ["passport", "us-visa"],
+  "clues": [
+    "My U.S. B1/B2 visa covers Heathrow airside transit and New York—the consulate dropped one letter in my surname, but they said it was a minor clerical slip."
+  ],
+  "questions": [
+    {
+      "id": "check-liaison",
+      "label": "Contact UK/U.S. carrier liaison desk to clear the surname mismatch",
+      "response": "Liaison desk timed out without issuing a clearance directive for the mismatch between Rohan Malhotra and Rohan Malhotrae.",
+      "revealsDocumentIds": [],
+      "justified": true,
+      "kind": "DOCUMENT_CHECK"
+    },
+    {
+      "id": "ask-other-doc",
+      "label": "Ask if the passenger holds a corrected visa or official note",
+      "response": "No consular correction letter—only the visa foil as printed.",
+      "revealsDocumentIds": [],
+      "justified": true,
+      "kind": "PASSENGER"
+    }
+  ],
+  "resolution": {
+    "expectedDecision": "ESCALATE",
+    "paths": [
+      {
+        "id": "primary-path",
+        "requiredDocumentIds": ["passport", "us-visa"],
+        "requiredQuestionIds": ["check-liaison", "ask-other-doc"]
+      }
+    ]
+  },
+  "rationale": "A valid U.S. visa ordinarily exempts an Indian national from a UK DATV and clears JFK entry, but the surname spelling mismatch cannot be normalized at check-in after liaison verification times out; escalate under fictional carrier policy.",
+  "ruleIds": ["wc-uk-datv", "wc-us-no-airside", "wc-carrier-escalation"]
+}

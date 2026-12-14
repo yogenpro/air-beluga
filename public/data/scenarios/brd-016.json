@@ -1,0 +1,111 @@
+{
+  "id": "brd-016",
+  "version": 1,
+  "title": "Cyprus Non-Schengen EU Equivalency: Double-entry Danish Schengen visa expires 2026-12-19 while return ticket still reads 2026-12-20; airline rebooking confirmation times out",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-14 against primary government publications. Generated deterministically from a reviewed parametric rule blueprint; Air Beluga, passengers, documents and operational checks are fictional.",
+  "review": {
+    "reviewer": "Antigravity (AI source review)",
+    "reviewedDate": "2026-12-14",
+    "method": "OFFICIAL_SOURCE_CROSS_CHECK",
+    "notes": "Parametric blueprint (014-split-borders-and-enclaves / Cyprus Non-Schengen EU Equivalency / th-double-schengen-return-rebook-pending) cross-checked against live official government publications on 2026-12-14; not independent human or legal advice."
+  },
+  "difficulty": "HARD",
+  "ruleSnapshotId": "weird-cases-2026-12-14-v1",
+  "travelDate": "2026-12-14",
+  "itinerary": [
+    {
+      "from": "LGW",
+      "to": "LCA",
+      "destinationCountry": "CY",
+      "transit": "NONE",
+      "separateTicket": false,
+      "scheduledDeparture": "2026-12-14T10:15:00Z"
+    }
+  ],
+  "passenger": {
+    "displayName": "Wichai Boonmee",
+    "nationality": "TH"
+  },
+  "assumptions": [
+    "Cyprus Schengen equivalency requires visa validity covering the booked stay. Under fictional carrier policy, when a passenger claims a same-day return-flight move inside validity and GDS confirmation times out, escalate to a supervisor."
+  ],
+  "documents": [
+    {
+      "id": "passport",
+      "type": "PASSPORT",
+      "issuingCountry": "TH",
+      "holder": "Wichai Boonmee",
+      "validFrom": "2022-03-01",
+      "validUntil": "2032-03-01",
+      "attributes": {
+        "number": "TH-SYN-BRD016-01",
+        "passportKind": "ORDINARY",
+        "biometric": true
+      }
+    },
+    {
+      "id": "dk-visa",
+      "type": "VISA",
+      "issuingCountry": "DK",
+      "holder": "Wichai Boonmee",
+      "validFrom": "2026-11-20",
+      "validUntil": "2026-12-19",
+      "attributes": {
+        "number": "DK-SYN-BRD016-V1",
+        "category": "Schengen Short-Stay Visa (Type C — Double Entry)",
+        "destinationCountry": "DK",
+        "entriesRemaining": 2,
+        "status": "Double-entry Schengen C visa — expires 2026-12-19"
+      }
+    },
+    {
+      "id": "cy-ticket",
+      "type": "ONWARD_TICKET",
+      "issuingCountry": "CY",
+      "holder": "Wichai Boonmee",
+      "validFrom": "2026-12-14",
+      "validUntil": "2026-12-20",
+      "attributes": {
+        "bookingReference": "AB-LCA-RB16",
+        "destinationCountry": "GB",
+        "category": "Return ticket · LCA → LGW currently listed 2026-12-20",
+        "status": "CHANGE PENDING — requested move to 2026-12-19"
+      }
+    }
+  ],
+  "initiallyPresentedDocumentIds": ["passport", "dk-visa", "cy-ticket"],
+  "clues": [
+    "My double-entry Danish Schengen visa expires on 19 December—I just called reservations to pull my return flight forward from the 20th to the 19th so it fits!"
+  ],
+  "questions": [
+    {
+      "id": "check-rebook",
+      "label": "Check reservations system for the confirmed 19 December return ticket",
+      "response": "Reservations feed still shows CHANGE PENDING and the ticketing desk verification timed out before cutoff.",
+      "revealsDocumentIds": [],
+      "justified": true,
+      "kind": "DOCUMENT_CHECK"
+    },
+    {
+      "id": "ask-other-visa",
+      "label": "Ask whether the passenger holds a separate Cyprus visa",
+      "response": "No separate Cyprus visa—relying on the double-entry Schengen visa plus the earlier return flight.",
+      "revealsDocumentIds": [],
+      "justified": true,
+      "kind": "PASSENGER"
+    }
+  ],
+  "resolution": {
+    "expectedDecision": "ESCALATE",
+    "paths": [
+      {
+        "id": "primary-path",
+        "requiredDocumentIds": ["passport", "dk-visa", "cy-ticket"],
+        "requiredQuestionIds": ["check-rebook", "ask-other-visa"]
+      }
+    ]
+  },
+  "rationale": "A double-entry Schengen C visa qualifies for Cyprus, but the stay must end within the visa’s validity (by 19 December). With the return-ticket change still pending confirmation after ticketing desk timeout, escalate under fictional carrier policy.",
+  "ruleIds": ["wc-cy-schengen-equiv", "wc-carrier-escalation"]
+}

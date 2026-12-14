@@ -1,0 +1,75 @@
+{
+  "id": "doc-002",
+  "version": 1,
+  "title": "Dual-Citizen Home-Passport Rules: Dual U.S.–Canadian citizen attempting YYZ → JFK on Canadian passport alone violates INA §215(b)",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-14 against primary government publications. Generated deterministically from a reviewed parametric rule blueprint; Air Beluga, passengers, documents and operational checks are fictional.",
+  "review": {
+    "reviewer": "Antigravity (AI source review)",
+    "reviewedDate": "2026-12-14",
+    "method": "OFFICIAL_SOURCE_CROSS_CHECK",
+    "notes": "Parametric blueprint (013-paper-traps-and-dual-citizenship / Dual-Citizen Home-Passport Rules / dual-us-ca-only-canadian-passport) cross-checked against live official government publications on 2026-12-14; not independent human or legal advice."
+  },
+  "difficulty": "MEDIUM",
+  "ruleSnapshotId": "weird-cases-2026-12-14-v1",
+  "travelDate": "2026-12-14",
+  "itinerary": [
+    {
+      "from": "YYZ",
+      "to": "JFK",
+      "destinationCountry": "US",
+      "transit": "NONE",
+      "separateTicket": false,
+      "scheduledDeparture": "2026-12-14T18:45:00Z"
+    }
+  ],
+  "passenger": {
+    "displayName": "Benoit Deschamps",
+    "nationality": "CA",
+    "additionalNationalities": ["US"]
+  },
+  "assumptions": [
+    "Passenger is a dual U.S.–Canadian citizen who left their U.S. passport at home."
+  ],
+  "documents": [
+    {
+      "id": "passport",
+      "type": "PASSPORT",
+      "issuingCountry": "CA",
+      "holder": "Benoit Deschamps",
+      "validFrom": "2023-05-01",
+      "validUntil": "2033-05-01",
+      "attributes": {
+        "number": "CA-SYN-DOC002-01",
+        "passportKind": "ORDINARY",
+        "biometric": true
+      }
+    }
+  ],
+  "initiallyPresentedDocumentIds": ["passport"],
+  "clues": [
+    "My U.S. passport is at home in Ottawa, so I brought my Canadian passport instead—Canadians don’t even need an ESTA to fly to JFK!"
+  ],
+  "questions": [
+    {
+      "id": "ask-us-passport",
+      "label": "Ask whether the passenger carries a valid U.S. passport or emergency U.S. passport",
+      "response": "No, I don’t have my U.S. passport with me today—only my Canadian passport.",
+      "revealsDocumentIds": [],
+      "justified": true,
+      "kind": "PASSENGER"
+    }
+  ],
+  "resolution": {
+    "expectedDecision": "DENY",
+    "paths": [
+      {
+        "id": "primary-path",
+        "requiredDocumentIds": ["passport"],
+        "requiredQuestionIds": ["ask-us-passport"]
+      }
+    ]
+  },
+  "rationale": "While non-U.S. Canadian citizens are ESTA-exempt, U.S. law (INA §215(b)) requires ALL U.S. citizens—including dual U.S.–Canadian nationals—to enter the United States using a valid U.S. passport.",
+  "ruleIds": ["wc-us-dual-citizen"]
+}
