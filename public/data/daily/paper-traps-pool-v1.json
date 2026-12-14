@@ -1,0 +1,42 @@
+{
+  "id": "paper-traps-pool-v1",
+  "title": "Paper Traps & Dual Citizenship",
+  "flightLabel": "Air Beluga · Weird Cases (YYZ document collision desk — 16-case pool)",
+  "tutorial": "You are working Toronto Pearson (YYZ) international departures where the traps live inside the documents themselves: dual U.S. and British citizenship rules, valid U.S. visas inside expired passports, non-electronic emergency passports, and Schengen’s dual 10-year issue / 3-month expiry clocks. Travel date: 14 December 2026.",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-14 against primary government publications. Generated deterministically from a reviewed parametric rule blueprint; Air Beluga, passengers, documents and operational checks are fictional.",
+  "dailyAlgorithmVersion": "fnv1a32-mulberry32-v1",
+  "caseIds": [
+    "doc-001",
+    "doc-002",
+    "doc-003",
+    "doc-004",
+    "doc-005",
+    "doc-006",
+    "doc-007",
+    "doc-008",
+    "doc-009",
+    "doc-010",
+    "doc-011",
+    "doc-012",
+    "doc-013",
+    "doc-014",
+    "doc-015",
+    "doc-016"
+  ],
+  "count": 6,
+  "difficulty": {
+    "EASY": {
+      "min": 1,
+      "max": 2
+    },
+    "MEDIUM": {
+      "min": 2,
+      "max": 3
+    },
+    "HARD": {
+      "min": 1,
+      "max": 2
+    }
+  }
+}

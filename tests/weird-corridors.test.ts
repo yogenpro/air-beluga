@@ -14,7 +14,9 @@ import type { Decision } from '../src/core/types';
 
 const content = await loadContentFromDisk();
 const library = await validateLibraryFromDisk();
-const corridorStages = content.stages.filter((stage) => stage.corridor);
+const corridorStages = content.stages.filter(
+  (stage) => stage.corridor?.series === 'Weird Corridors',
+);
 const corridorCases = content.cases.filter((item) =>
   /^(sa|arc|pac|car)-/.test(item.id),
 );
@@ -166,7 +168,7 @@ describe('Weird Corridors multi-shift series', () => {
 });
 
 describe('future UTC daily rotation with Weird Corridors', () => {
-  it('keeps all dailies through 2026-12-14 pinned to v4 and mixes Weird Corridors from 2026-12-15 onward', () => {
+  it('keeps all dailies through 2026-12-14 pinned to v4 and mixes Weird Corridors from 2026-12-15 through 2026-12-19', () => {
     expect(
       dailyForDate(library, '2026-12-14')!.content.manifest.contentVersion,
     ).toBe('airline-networks-2026-11-03-v4');
@@ -177,7 +179,6 @@ describe('future UTC daily rotation with Weird Corridors', () => {
         '2026-12-17',
         '2026-12-18',
         '2026-12-19',
-        '2026-12-20',
       ].map((date) => dailyForDate(library, date)!.selection.poolId),
     ).toEqual([
       'polar-corridors-pool-v1',
@@ -185,11 +186,19 @@ describe('future UTC daily rotation with Weird Corridors', () => {
       'island-corridors-pool-v1',
       'cx-network-pool-v1',
       'sq-network-pool-v1',
-      'polar-corridors-pool-v1',
     ]);
   });
 
   it('rotates all five desks evenly over 365 UTC days with balanced challenge queues', () => {
+    const v5OnlyLibrary = {
+      ...library,
+      index: {
+        ...library.index,
+        dailySchedule: library.index.dailySchedule.filter(
+          (entry) => entry.from <= '2026-12-15',
+        ),
+      },
+    };
     const counts = new Map<string, number>();
     const subsets = new Map<string, Set<string>>();
     const seenCases = new Set<string>();
@@ -200,7 +209,12 @@ describe('future UTC daily rotation with Weird Corridors', () => {
     try {
       for (let day = 0; day < 365; day++) {
         const date = utcDate(new Date(Date.UTC(2026, 11, 15 + day)));
-        const daily = dailyForDate(library, date)!;
+        const daily = dailyForDate(v5OnlyLibrary, date)!;
+        if (date <= '2026-12-19') {
+          expect(dailyForDate(library, date)!.selection).toEqual(
+            daily.selection,
+          );
+        }
         expect(daily.content.manifest.contentVersion).toBe(
           'weird-corridors-2026-12-09-v5',
         );

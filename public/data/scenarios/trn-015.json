@@ -1,0 +1,110 @@
+{
+  "id": "trn-015",
+  "version": 1,
+  "title": "China 240h Visa-Free Transit: Indian national booked 48h Shanghai landside stopover to Tokyo cannot use China 240h TWOV (India excluded from 57-country list)",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-14 against primary government publications. Generated deterministically from a reviewed parametric rule blueprint; Air Beluga, passengers, documents and operational checks are fictional.",
+  "review": {
+    "reviewer": "Antigravity (AI source review)",
+    "reviewedDate": "2026-12-14",
+    "method": "OFFICIAL_SOURCE_CROSS_CHECK",
+    "notes": "Parametric blueprint (012-transit-zone-nightmares / China 240h Visa-Free Transit / in-ineligible-240h-twov) cross-checked against live official government publications on 2026-12-14; not independent human or legal advice."
+  },
+  "difficulty": "MEDIUM",
+  "ruleSnapshotId": "weird-cases-2026-12-14-v1",
+  "travelDate": "2026-12-14",
+  "itinerary": [
+    {
+      "from": "SIN",
+      "to": "PVG",
+      "destinationCountry": "CN",
+      "transit": "LANDSIDE",
+      "separateTicket": false,
+      "scheduledDeparture": "2026-12-14T15:20:00Z"
+    },
+    {
+      "from": "PVG",
+      "to": "NRT",
+      "destinationCountry": "JP",
+      "transit": "NONE",
+      "separateTicket": false,
+      "scheduledDeparture": "2026-12-16T14:00:00Z"
+    }
+  ],
+  "passenger": {
+    "displayName": "Rohan Nair",
+    "nationality": "IN"
+  },
+  "assumptions": [
+    "The 48-hour Shanghai landside stopover exceeds 24-hour direct transit and India is not on China’s 57-country 240-hour TWOV list."
+  ],
+  "documents": [
+    {
+      "id": "passport",
+      "type": "PASSPORT",
+      "issuingCountry": "IN",
+      "holder": "Rohan Nair",
+      "validFrom": "2021-04-01",
+      "validUntil": "2031-04-01",
+      "attributes": {
+        "number": "IN-SYN-TRN015-01",
+        "passportKind": "ORDINARY",
+        "biometric": true
+      }
+    },
+    {
+      "id": "jp-visa",
+      "type": "VISA",
+      "issuingCountry": "JP",
+      "holder": "Rohan Nair",
+      "validFrom": "2026-10-01",
+      "validUntil": "2027-10-01",
+      "attributes": {
+        "number": "JP-SYN-TRN015-V1",
+        "category": "Temporary Visitor Visa",
+        "destinationCountry": "JP",
+        "entriesRemaining": 99
+      }
+    },
+    {
+      "id": "jp-ticket",
+      "type": "ONWARD_TICKET",
+      "issuingCountry": "JP",
+      "holder": "Rohan Nair",
+      "validFrom": "2026-12-14",
+      "validUntil": "2026-12-16",
+      "attributes": {
+        "bookingReference": "AB-NRT-48H",
+        "destinationCountry": "JP",
+        "category": "Confirmed seat · PVG → NRT (48h Shanghai stopover)",
+        "status": "CONFIRMED"
+      }
+    }
+  ],
+  "initiallyPresentedDocumentIds": ["passport", "jp-visa", "jp-ticket"],
+  "clues": [
+    "I’m flying onward to a third country—Tokyo—with a valid Japanese visa, and staying only 48 hours in Shanghai under the 240-hour transit rule."
+  ],
+  "questions": [
+    {
+      "id": "ask-cn-visa",
+      "label": "Ask whether the passenger holds a Chinese visa",
+      "response": "No Chinese visa—my Indonesian colleague used the 240-hour transit stopover in Shanghai last month so I assumed I could too.",
+      "revealsDocumentIds": [],
+      "justified": true,
+      "kind": "PASSENGER"
+    }
+  ],
+  "resolution": {
+    "expectedDecision": "DENY",
+    "paths": [
+      {
+        "id": "primary-path",
+        "requiredDocumentIds": ["passport", "jp-visa", "jp-ticket"],
+        "requiredQuestionIds": ["ask-cn-visa"]
+      }
+    ]
+  },
+  "rationale": "Even with a confirmed onward flight to a third country (Japan), India is not among the 57 nationalities eligible for China’s 240-hour visa-free transit, and a 48-hour landside stopover exceeds 24-hour direct transit. A Chinese visa is required.",
+  "ruleIds": ["wc-cn-twov-240"]
+}

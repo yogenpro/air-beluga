@@ -1,0 +1,88 @@
+{
+  "id": "doc-013",
+  "version": 1,
+  "title": "Schengen Dual-Clock Passport Rule: Canadian passport issued 9 years 9 months ago and expiring 4 months after departure satisfies BOTH Schengen clocks (control)",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-14 against primary government publications. Generated deterministically from a reviewed parametric rule blueprint; Air Beluga, passengers, documents and operational checks are fictional.",
+  "review": {
+    "reviewer": "Antigravity (AI source review)",
+    "reviewedDate": "2026-12-14",
+    "method": "OFFICIAL_SOURCE_CROSS_CHECK",
+    "notes": "Parametric blueprint (013-paper-traps-and-dual-citizenship / Schengen Dual-Clock Passport Rule / schengen-both-clocks-pass) cross-checked against live official government publications on 2026-12-14; not independent human or legal advice."
+  },
+  "difficulty": "EASY",
+  "ruleSnapshotId": "weird-cases-2026-12-14-v1",
+  "travelDate": "2026-12-14",
+  "itinerary": [
+    {
+      "from": "YYZ",
+      "to": "CDG",
+      "destinationCountry": "FR",
+      "transit": "NONE",
+      "separateTicket": false,
+      "scheduledDeparture": "2026-12-14T18:45:00Z"
+    }
+  ],
+  "passenger": {
+    "displayName": "Tessa Bouchard",
+    "nationality": "CA"
+  },
+  "assumptions": [
+    "Planned return from Paris is 2026-12-24 (10-day Schengen visit); Canadians are short-stay visa-exempt in Schengen."
+  ],
+  "documents": [
+    {
+      "id": "passport",
+      "type": "PASSPORT",
+      "issuingCountry": "CA",
+      "holder": "Tessa Bouchard",
+      "validFrom": "2017-03-10",
+      "validUntil": "2027-04-20",
+      "attributes": {
+        "number": "CA-SYN-DOC013-01",
+        "passportKind": "ORDINARY",
+        "biometric": true
+      }
+    },
+    {
+      "id": "ca-ticket",
+      "type": "ONWARD_TICKET",
+      "issuingCountry": "CA",
+      "holder": "Tessa Bouchard",
+      "validFrom": "2026-12-14",
+      "validUntil": "2026-12-24",
+      "attributes": {
+        "bookingReference": "AB-CDG-RET13",
+        "destinationCountry": "CA",
+        "category": "Confirmed return · CDG → YYZ on 2026-12-24",
+        "status": "CONFIRMED"
+      }
+    }
+  ],
+  "initiallyPresentedDocumentIds": ["passport", "ca-ticket"],
+  "clues": [
+    "My Canadian passport is getting close to its ten-year mark—I checked the issue date and return date myself, can you confirm it still clears Schengen?"
+  ],
+  "questions": [
+    {
+      "id": "ask-stay",
+      "label": "Confirm no extended Schengen stay beyond 24 December 2026",
+      "response": "Confirmed—flying home to Toronto on 24 December, just ten days in Paris.",
+      "revealsDocumentIds": [],
+      "justified": false,
+      "kind": "PASSENGER"
+    }
+  ],
+  "resolution": {
+    "expectedDecision": "CHECK_IN",
+    "paths": [
+      {
+        "id": "primary-path",
+        "requiredDocumentIds": ["passport", "ca-ticket"],
+        "requiredQuestionIds": []
+      }
+    ]
+  },
+  "rationale": "Issued 2017-03-10 (under 10 years before 2026-12-14 entry) and expiring 2027-04-20 (nearly 4 months after the 2026-12-24 Schengen exit), this passport satisfies both independent Schengen validity clocks.",
+  "ruleIds": ["wc-schengen-ten-year"]
+}

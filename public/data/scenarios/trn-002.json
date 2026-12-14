@@ -1,0 +1,118 @@
+{
+  "id": "trn-002",
+  "version": 1,
+  "title": "U.S. Zero-Airside-Transit: Japanese e-Passport holder clears LAX CBP transit with approved linked U.S. ESTA plus approved Canadian eTA",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-14 against primary government publications. Generated deterministically from a reviewed parametric rule blueprint; Air Beluga, passengers, documents and operational checks are fictional.",
+  "review": {
+    "reviewer": "Antigravity (AI source review)",
+    "reviewedDate": "2026-12-14",
+    "method": "OFFICIAL_SOURCE_CROSS_CHECK",
+    "notes": "Parametric blueprint (012-transit-zone-nightmares / U.S. Zero-Airside-Transit / vwp-dual-electronic-clear) cross-checked against live official government publications on 2026-12-14; not independent human or legal advice."
+  },
+  "difficulty": "EASY",
+  "ruleSnapshotId": "weird-cases-2026-12-14-v1",
+  "travelDate": "2026-12-14",
+  "itinerary": [
+    {
+      "from": "SIN",
+      "to": "LAX",
+      "destinationCountry": "US",
+      "transit": "LANDSIDE",
+      "separateTicket": false,
+      "scheduledDeparture": "2026-12-14T15:20:00Z"
+    },
+    {
+      "from": "LAX",
+      "to": "YVR",
+      "destinationCountry": "CA",
+      "transit": "NONE",
+      "separateTicket": false
+    }
+  ],
+  "passenger": {
+    "displayName": "Naoki Ishikawa",
+    "nationality": "JP"
+  },
+  "assumptions": [
+    "Both U.S. ESTA and Canadian eTA are simulated carrier status lookups rather than printed paper permits."
+  ],
+  "documents": [
+    {
+      "id": "passport",
+      "type": "PASSPORT",
+      "issuingCountry": "JP",
+      "holder": "Naoki Ishikawa",
+      "validFrom": "2022-03-01",
+      "validUntil": "2032-03-01",
+      "attributes": {
+        "number": "JP-SYN-TRN002-01",
+        "passportKind": "ORDINARY",
+        "biometric": true
+      }
+    },
+    {
+      "id": "us-esta",
+      "type": "ELECTRONIC_AUTHORIZATION",
+      "issuingCountry": "US",
+      "holder": "Naoki Ishikawa",
+      "validFrom": "2025-11-10",
+      "validUntil": "2027-11-10",
+      "attributes": {
+        "documentCode": "US-ESTA",
+        "category": "U.S. ESTA (Visa Waiver Program)",
+        "destinationCountry": "US",
+        "status": "APPROVED",
+        "linkedPassportNumber": "JP-SYN-TRN002-01"
+      }
+    },
+    {
+      "id": "ca-eta",
+      "type": "ELECTRONIC_AUTHORIZATION",
+      "issuingCountry": "CA",
+      "holder": "Naoki Ishikawa",
+      "validFrom": "2025-11-12",
+      "validUntil": "2030-11-12",
+      "attributes": {
+        "category": "Canadian eTA carrier record",
+        "destinationCountry": "CA",
+        "status": "APPROVED",
+        "linkedPassportNumber": "JP-SYN-TRN002-01"
+      }
+    }
+  ],
+  "initiallyPresentedDocumentIds": ["passport"],
+  "clues": [
+    "I applied online for both U.S. transit clearance and Canadian entry last month—nothing was mailed to me."
+  ],
+  "questions": [
+    {
+      "id": "check-esta",
+      "label": "Run simulated U.S. ESTA carrier status lookup",
+      "response": "Carrier system returns an approved U.S. ESTA linked to passport JP-SYN-TRN002-01.",
+      "revealsDocumentIds": ["us-esta"],
+      "justified": true,
+      "kind": "DOCUMENT_CHECK"
+    },
+    {
+      "id": "check-ca-eta",
+      "label": "Run simulated Canadian eTA carrier status lookup",
+      "response": "Carrier system returns an approved Canadian eTA linked to passport JP-SYN-TRN002-01.",
+      "revealsDocumentIds": ["ca-eta"],
+      "justified": true,
+      "kind": "DOCUMENT_CHECK"
+    }
+  ],
+  "resolution": {
+    "expectedDecision": "CHECK_IN",
+    "paths": [
+      {
+        "id": "primary-path",
+        "requiredDocumentIds": ["passport", "us-esta", "ca-eta"],
+        "requiredQuestionIds": ["check-esta", "check-ca-eta"]
+      }
+    ]
+  },
+  "rationale": "Transiting LAX requires U.S. CBP entry authorization even on a single ticket. Carrier lookups confirm both an approved U.S. ESTA and an approved Canadian eTA linked to the valid Japanese e-Passport.",
+  "ruleIds": ["wc-us-no-airside", "wc-ca-entry-transit"]
+}

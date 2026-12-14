@@ -1,0 +1,105 @@
+{
+  "id": "brd-011",
+  "version": 1,
+  "title": "Andorra Non-Schengen Return Trap: Single-entry Norwegian Schengen visa cannot re-enter France (Toulouse) after crossing out of Schengen into Andorra",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-14 against primary government publications. Generated deterministically from a reviewed parametric rule blueprint; Air Beluga, passengers, documents and operational checks are fictional.",
+  "review": {
+    "reviewer": "Antigravity (AI source review)",
+    "reviewedDate": "2026-12-14",
+    "method": "OFFICIAL_SOURCE_CROSS_CHECK",
+    "notes": "Parametric blueprint (014-split-borders-and-enclaves / Andorra Non-Schengen Return Trap / id-single-entry-andorra-tls-france) cross-checked against live official government publications on 2026-12-14; not independent human or legal advice."
+  },
+  "difficulty": "MEDIUM",
+  "ruleSnapshotId": "weird-cases-2026-12-14-v1",
+  "travelDate": "2026-12-14",
+  "itinerary": [
+    {
+      "from": "LGW",
+      "to": "BCN",
+      "destinationCountry": "ES",
+      "transit": "LANDSIDE",
+      "separateTicket": false,
+      "scheduledDeparture": "2026-12-14T10:15:00Z"
+    },
+    {
+      "from": "BCN",
+      "transportMode": "GROUND",
+      "to": "ALV",
+      "destinationCountry": "AD",
+      "transit": "LANDSIDE",
+      "separateTicket": true
+    },
+    {
+      "from": "ALV",
+      "transportMode": "GROUND",
+      "to": "TLS",
+      "destinationCountry": "FR",
+      "transit": "NONE",
+      "separateTicket": true
+    }
+  ],
+  "passenger": {
+    "displayName": "Nadia Kusuma",
+    "nationality": "ID"
+  },
+  "assumptions": [
+    "Passenger’s cross-Pyrenees itinerary enters Spain at BCN, exits Schengen into Andorra, and must re-enter Schengen at the French border toward Toulouse (TLS)."
+  ],
+  "documents": [
+    {
+      "id": "passport",
+      "type": "PASSPORT",
+      "issuingCountry": "ID",
+      "holder": "Nadia Kusuma",
+      "validFrom": "2022-03-01",
+      "validUntil": "2032-03-01",
+      "attributes": {
+        "number": "ID-SYN-BRD011-01",
+        "passportKind": "ORDINARY",
+        "biometric": true
+      }
+    },
+    {
+      "id": "no-visa",
+      "type": "VISA",
+      "issuingCountry": "NO",
+      "holder": "Nadia Kusuma",
+      "validFrom": "2026-12-05",
+      "validUntil": "2027-01-20",
+      "attributes": {
+        "number": "NO-SYN-BRD011-V1",
+        "category": "Schengen Short-Stay Visa (Type C — SINGLE ENTRY)",
+        "destinationCountry": "NO",
+        "entriesRemaining": 1,
+        "status": "Number of entries: 01 (Single Entry)"
+      }
+    }
+  ],
+  "initiallyPresentedDocumentIds": ["passport", "no-visa"],
+  "clues": [
+    "I’m not going back to Spain—I’m continuing north from Andorra into Toulouse, France, so it’s just one straight line through Europe!"
+  ],
+  "questions": [
+    {
+      "id": "ask-other-perm",
+      "label": "Ask whether the passenger holds a multi-entry Schengen visa or EU residence card",
+      "response": "No other visa or residence card—only this single-entry Schengen sticker.",
+      "revealsDocumentIds": [],
+      "justified": true,
+      "kind": "PASSENGER"
+    }
+  ],
+  "resolution": {
+    "expectedDecision": "DENY",
+    "paths": [
+      {
+        "id": "primary-path",
+        "requiredDocumentIds": ["passport", "no-visa"],
+        "requiredQuestionIds": ["ask-other-perm"]
+      }
+    ]
+  },
+  "rationale": "Leaving Spain into non-Schengen Andorra ends the single Schengen entry whether you return to Spain or continue into France. Re-entering Schengen toward Toulouse (TLS) requires a second Schengen entry.",
+  "ruleIds": ["wc-ad-andorra-return"]
+}

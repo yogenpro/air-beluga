@@ -1,0 +1,88 @@
+{
+  "id": "brd-015",
+  "version": 1,
+  "title": "Cyprus Non-Schengen EU Equivalency: UK multiple-entry visitor visa grants zero entry rights to EU member Cyprus (requires Cyprus visa or double/multi Schengen visa)",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-14 against primary government publications. Generated deterministically from a reviewed parametric rule blueprint; Air Beluga, passengers, documents and operational checks are fictional.",
+  "review": {
+    "reviewer": "Antigravity (AI source review)",
+    "reviewedDate": "2026-12-14",
+    "method": "OFFICIAL_SOURCE_CROSS_CHECK",
+    "notes": "Parametric blueprint (014-split-borders-and-enclaves / Cyprus Non-Schengen EU Equivalency / cn-uk-visa-rejected-cyprus) cross-checked against live official government publications on 2026-12-14; not independent human or legal advice."
+  },
+  "difficulty": "MEDIUM",
+  "ruleSnapshotId": "weird-cases-2026-12-14-v1",
+  "travelDate": "2026-12-14",
+  "itinerary": [
+    {
+      "from": "LGW",
+      "to": "LCA",
+      "destinationCountry": "CY",
+      "transit": "NONE",
+      "separateTicket": false,
+      "scheduledDeparture": "2026-12-14T10:15:00Z"
+    }
+  ],
+  "passenger": {
+    "displayName": "Ning Song",
+    "nationality": "CN"
+  },
+  "assumptions": [
+    "Passenger holds no Cyprus national visa, no double/multi-entry Schengen visa, and no EU residence card."
+  ],
+  "documents": [
+    {
+      "id": "passport",
+      "type": "PASSPORT",
+      "issuingCountry": "CN",
+      "holder": "Ning Song",
+      "validFrom": "2022-05-01",
+      "validUntil": "2032-05-01",
+      "attributes": {
+        "number": "CN-SYN-BRD015-01",
+        "passportKind": "ORDINARY",
+        "biometric": true
+      }
+    },
+    {
+      "id": "uk-visa",
+      "type": "VISA",
+      "issuingCountry": "GB",
+      "holder": "Ning Song",
+      "validFrom": "2026-07-01",
+      "validUntil": "2028-07-01",
+      "attributes": {
+        "number": "GB-SYN-BRD015-V1",
+        "category": "UK Multiple-Entry Visitor Visa (2-year)",
+        "destinationCountry": "GB",
+        "entriesRemaining": 99
+      }
+    }
+  ],
+  "initiallyPresentedDocumentIds": ["passport", "uk-visa"],
+  "clues": [
+    "I’m flying out of Gatwick to Larnaca for five days of winter sun—my UK visitor visa is multiple-entry and valid until 2028."
+  ],
+  "questions": [
+    {
+      "id": "ask-cy-doc",
+      "label": "Ask whether the passenger holds a Cyprus visa, double/multi-entry Schengen visa, or EU residence card",
+      "response": "No Cyprus or Schengen visa—I thought Cyprus was still linked to UK visas because of the British bases on the island.",
+      "revealsDocumentIds": [],
+      "justified": true,
+      "kind": "PASSENGER"
+    }
+  ],
+  "resolution": {
+    "expectedDecision": "DENY",
+    "paths": [
+      {
+        "id": "primary-path",
+        "requiredDocumentIds": ["passport", "uk-visa"],
+        "requiredQuestionIds": ["ask-cy-doc"]
+      }
+    ]
+  },
+  "rationale": "The Republic of Cyprus is an EU member state and does not accept UK visitor visas for entry. Without a national Cyprus visa, a double/multiple-entry Schengen visa, or a Schengen residence permit, boarding must be denied.",
+  "ruleIds": ["wc-cy-schengen-equiv"]
+}

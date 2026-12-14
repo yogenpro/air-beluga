@@ -8,7 +8,9 @@ export async function runCorridorBrowserChecks(
   baseURL: string,
   library: ContentLibrary,
 ) {
-  const corridors = library.current.stages.filter((stage) => stage.corridor);
+  const corridors = library.current.stages.filter(
+    (stage) => stage.corridor?.series === 'Weird Corridors',
+  );
   assert.equal(corridors.length, 4, 'Expected 4 Weird Corridors shifts');
 
   for (const [name, viewport] of [
@@ -117,10 +119,15 @@ export async function runCorridorBrowserChecks(
     const dailyJsonRequests = dailyHomeRequests.filter((url) =>
       url.endsWith('.json'),
     );
+    const expectedJsonCount =
+      dailyForDate(library, '2026-12-15')?.content.manifest.contentVersion ===
+      library.current.manifest.contentVersion
+        ? 2
+        : 3;
     assert.equal(
       dailyJsonRequests.length,
-      2,
-      `${name}: cold boot on 2026-12-15 should fetch only releases.json and active v5 bundle, got ${dailyJsonRequests.join(', ')}`,
+      expectedJsonCount,
+      `${name}: cold boot on 2026-12-15 should fetch only releases.json, active bundle, and v5 archive if different, got ${dailyJsonRequests.join(', ')}`,
     );
 
     const polarDaily = dailyForDate(library, '2026-12-15')!;

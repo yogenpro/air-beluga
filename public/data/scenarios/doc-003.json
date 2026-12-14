@@ -1,0 +1,83 @@
+{
+  "id": "doc-003",
+  "version": 1,
+  "title": "Dual-Citizen Home-Passport Rules: Dual British–Canadian citizen cannot obtain or fly on a UK ETA using only a Canadian passport",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-14 against primary government publications. Generated deterministically from a reviewed parametric rule blueprint; Air Beluga, passengers, documents and operational checks are fictional.",
+  "review": {
+    "reviewer": "Antigravity (AI source review)",
+    "reviewedDate": "2026-12-14",
+    "method": "OFFICIAL_SOURCE_CROSS_CHECK",
+    "notes": "Parametric blueprint (013-paper-traps-and-dual-citizenship / Dual-Citizen Home-Passport Rules / dual-gb-ca-no-british-passport) cross-checked against live official government publications on 2026-12-14; not independent human or legal advice."
+  },
+  "difficulty": "MEDIUM",
+  "ruleSnapshotId": "weird-cases-2026-12-14-v1",
+  "travelDate": "2026-12-14",
+  "itinerary": [
+    {
+      "from": "YYZ",
+      "to": "LHR",
+      "destinationCountry": "GB",
+      "transit": "NONE",
+      "separateTicket": false,
+      "scheduledDeparture": "2026-12-14T18:45:00Z"
+    }
+  ],
+  "passenger": {
+    "displayName": "Camille Sinclair",
+    "nationality": "CA",
+    "additionalNationalities": ["GB"]
+  },
+  "assumptions": [
+    "Passenger holds dual British and Canadian citizenship (not Irish citizenship) and has no Certificate of Entitlement."
+  ],
+  "documents": [
+    {
+      "id": "passport",
+      "type": "PASSPORT",
+      "issuingCountry": "CA",
+      "holder": "Camille Sinclair",
+      "validFrom": "2022-11-01",
+      "validUntil": "2032-11-01",
+      "attributes": {
+        "number": "CA-SYN-DOC003-01",
+        "passportKind": "ORDINARY",
+        "biometric": true
+      }
+    }
+  ],
+  "initiallyPresentedDocumentIds": ["passport"],
+  "clues": [
+    "My British passport expired last year, so I figured I’d just fly to London on my Canadian passport—the UK ETA app rejected my application when I listed British citizenship."
+  ],
+  "questions": [
+    {
+      "id": "ask-gb-doc",
+      "label": "Ask for a valid British passport, Irish passport, or Certificate of Entitlement",
+      "response": "None of those—my British passport is expired at home and I don’t hold Irish citizenship or a Certificate of Entitlement.",
+      "revealsDocumentIds": [],
+      "justified": true,
+      "kind": "PASSENGER"
+    },
+    {
+      "id": "check-uk-eta",
+      "label": "Check simulated UK ETA carrier status",
+      "response": "No UK ETA on file—dual British citizens are ineligible for UK ETA.",
+      "revealsDocumentIds": [],
+      "justified": true,
+      "kind": "DOCUMENT_CHECK"
+    }
+  ],
+  "resolution": {
+    "expectedDecision": "DENY",
+    "paths": [
+      {
+        "id": "primary-path",
+        "requiredDocumentIds": ["passport"],
+        "requiredQuestionIds": ["ask-gb-doc", "check-uk-eta"]
+      }
+    ]
+  },
+  "rationale": "Under GOV.UK rules, dual British citizens cannot apply for or travel on a UK ETA. Without a valid British passport, Irish passport, or Certificate of Entitlement, boarding to London must be denied.",
+  "ruleIds": ["wc-uk-eta-dual"]
+}

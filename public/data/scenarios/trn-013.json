@@ -1,0 +1,96 @@
+{
+  "id": "trn-013",
+  "version": 1,
+  "title": "China 240h Visa-Free Transit: U.S. citizen booked SIN → PVG → SIN round-trip fails China 240h TWOV third-country rule (US lacks 30-day unilateral visa-free)",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-14 against primary government publications. Generated deterministically from a reviewed parametric rule blueprint; Air Beluga, passengers, documents and operational checks are fictional.",
+  "review": {
+    "reviewer": "Antigravity (AI source review)",
+    "reviewedDate": "2026-12-14",
+    "method": "OFFICIAL_SOURCE_CROSS_CHECK",
+    "notes": "Parametric blueprint (012-transit-zone-nightmares / China 240h Visa-Free Transit / us-roundtrip-sin-pvg-sin) cross-checked against live official government publications on 2026-12-14; not independent human or legal advice."
+  },
+  "difficulty": "MEDIUM",
+  "ruleSnapshotId": "weird-cases-2026-12-14-v1",
+  "travelDate": "2026-12-14",
+  "itinerary": [
+    {
+      "from": "SIN",
+      "to": "PVG",
+      "destinationCountry": "CN",
+      "transit": "LANDSIDE",
+      "separateTicket": false,
+      "scheduledDeparture": "2026-12-14T15:20:00Z"
+    },
+    {
+      "from": "PVG",
+      "to": "SIN",
+      "destinationCountry": "SG",
+      "transit": "NONE",
+      "separateTicket": false,
+      "scheduledDeparture": "2026-12-16T18:00:00Z"
+    }
+  ],
+  "passenger": {
+    "displayName": "Marcus Holloway",
+    "nationality": "US"
+  },
+  "assumptions": [
+    "U.S. citizens are NOT included in China’s 30-day unilateral visa-free entry scheme as of December 2026."
+  ],
+  "documents": [
+    {
+      "id": "passport",
+      "type": "PASSPORT",
+      "issuingCountry": "US",
+      "holder": "Marcus Holloway",
+      "validFrom": "2022-09-01",
+      "validUntil": "2032-09-01",
+      "attributes": {
+        "number": "US-SYN-TRN013-01",
+        "passportKind": "ORDINARY",
+        "biometric": true
+      }
+    },
+    {
+      "id": "sg-ticket",
+      "type": "ONWARD_TICKET",
+      "issuingCountry": "SG",
+      "holder": "Marcus Holloway",
+      "validFrom": "2026-12-14",
+      "validUntil": "2026-12-16",
+      "attributes": {
+        "bookingReference": "AB-SIN-RT13",
+        "destinationCountry": "SG",
+        "category": "Confirmed return · PVG → SIN (48h trip)",
+        "status": "CONFIRMED"
+      }
+    }
+  ],
+  "initiallyPresentedDocumentIds": ["passport", "sg-ticket"],
+  "clues": [
+    "It’s a quick 48-hour weekend trip to Shanghai and right back to Singapore—that’s well under 240 hours, right?"
+  ],
+  "questions": [
+    {
+      "id": "ask-cn-visa",
+      "label": "Ask whether the passenger holds a Chinese visa or third-country onward ticket",
+      "response": "No Chinese visa and no other flight—I’m flying straight back to Singapore on Tuesday.",
+      "revealsDocumentIds": [],
+      "justified": true,
+      "kind": "PASSENGER"
+    }
+  ],
+  "resolution": {
+    "expectedDecision": "DENY",
+    "paths": [
+      {
+        "id": "primary-path",
+        "requiredDocumentIds": ["passport", "sg-ticket"],
+        "requiredQuestionIds": ["ask-cn-visa"]
+      }
+    ]
+  },
+  "rationale": "China’s 240-hour visa-free transit strictly requires continuing to a THIRD country or region, not returning to the origin country (SIN → PVG → SIN). Because U.S. citizens are not covered by China’s 30-day unilateral visa-free policy, a Chinese visa is required.",
+  "ruleIds": ["wc-cn-twov-240"]
+}

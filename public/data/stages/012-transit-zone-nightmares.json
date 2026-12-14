@@ -1,0 +1,43 @@
+{
+  "id": "012-transit-zone-nightmares",
+  "title": "Transit-Zone Nightmares",
+  "departureAirport": "SIN",
+  "airline": "Air Beluga",
+  "corridor": {
+    "series": "Weird Cases",
+    "tagline": "U.S. zero airside transit, UK DATV vs landside TWOV limits, and China’s 240-hour third-region rule.",
+    "stops": ["LAX", "LHR", "PVG", "HKG", "YYZ"],
+    "sources": [
+      {
+        "url": "https://www.cbp.gov/travel/international-visitors/esta",
+        "publisher": "U.S. Customs and Border Protection",
+        "verifiedDate": "2026-12-14"
+      },
+      {
+        "url": "https://www.gov.uk/transit-visa/direct-airside-transit-visa",
+        "publisher": "UK Home Office (GOV.UK)",
+        "verifiedDate": "2026-12-14"
+      },
+      {
+        "url": "https://en.nia.gov.cn/",
+        "publisher": "National Immigration Administration of China (NIA)",
+        "verifiedDate": "2026-12-14"
+      }
+    ]
+  },
+  "flightLabel": "Air Beluga · SIN (Singapore) → LAX / SFO · LHR (London) · PVG (Shanghai)",
+  "scheduledDeparture": "2026-12-14T15:20:00Z",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-14. Part of the Weird Cases parametric series (8 showcase passengers; all 16 cases rotate in Daily Shifts). Air Beluga, passengers, documents and operational checks are fictional.",
+  "caseIds": [
+    "trn-003",
+    "trn-006",
+    "trn-007",
+    "trn-005",
+    "trn-009",
+    "trn-012",
+    "trn-013",
+    "trn-016"
+  ],
+  "tutorial": "You are staffing Singapore Changi (SIN) for long-haul connecting departures through three radically different transit regimes: the U.S. (no sterile airside transit), UK Heathrow (DATV exemptions & next-day landside TWOV), and Shanghai Pudong (240-hour third-region transit). Travel date: 14 December 2026."
+}

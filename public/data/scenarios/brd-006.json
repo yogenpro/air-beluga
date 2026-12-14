@@ -1,0 +1,88 @@
+{
+  "id": "brd-006",
+  "version": 1,
+  "title": "Gibraltar 2026 Schengen Alignment: UK multiple-entry visitor visa no longer exempts Gibraltar entry after the July 15, 2026 Schengen alignment",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-14 against primary government publications. Generated deterministically from a reviewed parametric rule blueprint; Air Beluga, passengers, documents and operational checks are fictional.",
+  "review": {
+    "reviewer": "Antigravity (AI source review)",
+    "reviewedDate": "2026-12-14",
+    "method": "OFFICIAL_SOURCE_CROSS_CHECK",
+    "notes": "Parametric blueprint (014-split-borders-and-enclaves / Gibraltar 2026 Schengen Alignment / in-uk-visa-abolished-for-gibraltar) cross-checked against live official government publications on 2026-12-14; not independent human or legal advice."
+  },
+  "difficulty": "MEDIUM",
+  "ruleSnapshotId": "weird-cases-2026-12-14-v1",
+  "travelDate": "2026-12-14",
+  "itinerary": [
+    {
+      "from": "LGW",
+      "to": "GIB",
+      "destinationCountry": "GI",
+      "transit": "NONE",
+      "separateTicket": false,
+      "scheduledDeparture": "2026-12-14T10:15:00Z"
+    }
+  ],
+  "passenger": {
+    "displayName": "Aarav Deshmukh",
+    "nationality": "IN"
+  },
+  "assumptions": [
+    "Passenger holds no Schengen visa and no EU/Schengen residence card."
+  ],
+  "documents": [
+    {
+      "id": "passport",
+      "type": "PASSPORT",
+      "issuingCountry": "IN",
+      "holder": "Aarav Deshmukh",
+      "validFrom": "2021-12-01",
+      "validUntil": "2031-12-01",
+      "attributes": {
+        "number": "IN-SYN-BRD006-01",
+        "passportKind": "ORDINARY",
+        "biometric": true
+      }
+    },
+    {
+      "id": "uk-visa",
+      "type": "VISA",
+      "issuingCountry": "GB",
+      "holder": "Aarav Deshmukh",
+      "validFrom": "2026-06-01",
+      "validUntil": "2028-06-01",
+      "attributes": {
+        "number": "GB-SYN-BRD006-V1",
+        "category": "UK Multiple-Entry Visitor Visa (2-year)",
+        "destinationCountry": "GB",
+        "entriesRemaining": 99
+      }
+    }
+  ],
+  "initiallyPresentedDocumentIds": ["passport", "uk-visa"],
+  "clues": [
+    "Gibraltar is a British Overseas Territory and I have a two-year multiple-entry UK visitor visa—I visited Gibraltar on a UK visa back in 2024!"
+  ],
+  "questions": [
+    {
+      "id": "ask-schengen",
+      "label": "Ask whether the passenger holds a Schengen visa or Schengen residence permit",
+      "response": "No Schengen visa—I’m not even crossing into Spain, just staying on the Rock on my UK visa.",
+      "revealsDocumentIds": [],
+      "justified": true,
+      "kind": "PASSENGER"
+    }
+  ],
+  "resolution": {
+    "expectedDecision": "DENY",
+    "paths": [
+      {
+        "id": "primary-path",
+        "requiredDocumentIds": ["passport", "uk-visa"],
+        "requiredQuestionIds": ["ask-schengen"]
+      }
+    ]
+  },
+  "rationale": "Effective 15 July 2026, Gibraltar aligned its short-stay visa rules with Schengen and abolished exemptions linked to UK visas. Without a Schengen visa or Schengen residence permit, boarding to Gibraltar must be denied.",
+  "ruleIds": ["wc-gi-schengen-2026"]
+}

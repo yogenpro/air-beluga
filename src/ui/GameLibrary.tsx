@@ -72,7 +72,11 @@ function dailyDeskDetails(
   const pool = content.dailyPools.find((entry) => entry.id === poolId);
   const singleStage = pool?.stageId
     ? content.stages.find((stage) => stage.id === pool.stageId)
-    : undefined;
+    : !pool?.stageIds && pool?.title
+      ? content.stages.find(
+          (stage) => stage.title === pool.title && Boolean(stage.corridor),
+        )
+      : undefined;
   const linkedStages = singleStage
     ? [singleStage]
     : (pool?.stageIds ?? [])
@@ -550,8 +554,12 @@ export function GameLibrary({
                   const verifiedStages = content.stages.filter(
                     (item) => item.verificationStatus === 'VERIFIED',
                   );
+                  const weirdCaseStages = verifiedStages.filter(
+                    (item) => item.corridor?.series === 'Weird Cases',
+                  );
                   const corridorStages = verifiedStages.filter(
-                    (item) => item.corridor,
+                    (item) =>
+                      item.corridor && item.corridor.series !== 'Weird Cases',
                   );
                   const standardStages = verifiedStages.filter(
                     (item) => !item.corridor,
@@ -616,6 +624,23 @@ export function GameLibrary({
                   );
                   return (
                     <>
+                      {weirdCaseStages.length > 0 && (
+                        <section
+                          className="catalog-section"
+                          aria-labelledby="weird-cases-heading"
+                        >
+                          <div className="catalog-section-heading">
+                            <h2 id="weird-cases-heading">Weird Cases series</h2>
+                            <p>
+                              Asymmetric transit-zone traps, dual-citizenship
+                              paper collisions, split borders, and enclaves.
+                            </p>
+                          </div>
+                          <div className="shift-catalog">
+                            {weirdCaseStages.map(renderCard)}
+                          </div>
+                        </section>
+                      )}
                       {corridorStages.length > 0 && (
                         <section
                           className="catalog-section"
@@ -639,7 +664,8 @@ export function GameLibrary({
                         className="catalog-section"
                         aria-labelledby="standard-shifts-heading"
                       >
-                        {corridorStages.length > 0 && (
+                        {(weirdCaseStages.length > 0 ||
+                          corridorStages.length > 0) && (
                           <div className="catalog-section-heading">
                             <h2 id="standard-shifts-heading">
                               Hub networks &amp; classic desks

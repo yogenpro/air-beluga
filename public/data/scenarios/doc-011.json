@@ -1,0 +1,98 @@
+{
+  "id": "doc-011",
+  "version": 1,
+  "title": "Emergency & Non-Biometric Passports: Chilean temporary biometric passport shows conflicting CBP carrier response after consulate-issued urgent travel waiver",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-14 against primary government publications. Generated deterministically from a reviewed parametric rule blueprint; Air Beluga, passengers, documents and operational checks are fictional.",
+  "review": {
+    "reviewer": "Antigravity (AI source review)",
+    "reviewedDate": "2026-12-14",
+    "method": "OFFICIAL_SOURCE_CROSS_CHECK",
+    "notes": "Parametric blueprint (013-paper-traps-and-dual-citizenship / Emergency & Non-Biometric Passports / cl-temporary-passport-rclg-conflict) cross-checked against live official government publications on 2026-12-14; not independent human or legal advice."
+  },
+  "difficulty": "HARD",
+  "ruleSnapshotId": "weird-cases-2026-12-14-v1",
+  "travelDate": "2026-12-14",
+  "itinerary": [
+    {
+      "from": "YYZ",
+      "to": "ORD",
+      "destinationCountry": "US",
+      "transit": "NONE",
+      "separateTicket": false,
+      "scheduledDeparture": "2026-12-14T18:45:00Z"
+    }
+  ],
+  "passenger": {
+    "displayName": "Ignacio Sepulveda",
+    "nationality": "CL"
+  },
+  "assumptions": [
+    "Under fictional carrier policy, when a passenger presents a biometric temporary passport claiming a U.S. CBP RCLG boarding-waiver confirmation that cannot be confirmed before cutoff, escalate to a supervisor."
+  ],
+  "documents": [
+    {
+      "id": "passport",
+      "type": "PASSPORT",
+      "issuingCountry": "CL",
+      "holder": "Ignacio Sepulveda",
+      "validFrom": "2026-12-10",
+      "validUntil": "2027-06-10",
+      "attributes": {
+        "number": "CL-SYN-DOC011-TMP",
+        "passportKind": "TEMPORARY",
+        "biometric": true,
+        "category": "Temporary biometric passport"
+      }
+    },
+    {
+      "id": "us-esta",
+      "type": "ELECTRONIC_AUTHORIZATION",
+      "issuingCountry": "US",
+      "holder": "Ignacio Sepulveda",
+      "validFrom": "2026-12-11",
+      "validUntil": "2027-06-10",
+      "attributes": {
+        "documentCode": "US-ESTA",
+        "category": "U.S. ESTA / CBP RCLG boarding review",
+        "destinationCountry": "US",
+        "status": "CONFLICT — carrier system requests CBP RCLG confirmation",
+        "linkedPassportNumber": "CL-SYN-DOC011-TMP"
+      }
+    }
+  ],
+  "initiallyPresentedDocumentIds": ["passport"],
+  "clues": [
+    "My temporary Chilean passport does have a biometric chip and I got an ESTA on it, but the self-check kiosk told me to see an agent."
+  ],
+  "questions": [
+    {
+      "id": "check-esta",
+      "label": "Run simulated U.S. ESTA carrier status lookup",
+      "response": "Carrier system returns CONFLICT — temporary passport flagged for CBP RCLG verbal clearance.",
+      "revealsDocumentIds": ["us-esta"],
+      "justified": true,
+      "kind": "DOCUMENT_CHECK"
+    },
+    {
+      "id": "call-rclg",
+      "label": "Contact CBP Regional Carrier Liaison Group (RCLG)",
+      "response": "RCLG line placed the counter on extended hold with no boarding directive before cutoff.",
+      "revealsDocumentIds": [],
+      "justified": true,
+      "kind": "DOCUMENT_CHECK"
+    }
+  ],
+  "resolution": {
+    "expectedDecision": "ESCALATE",
+    "paths": [
+      {
+        "id": "primary-path",
+        "requiredDocumentIds": ["passport", "us-esta"],
+        "requiredQuestionIds": ["check-esta", "call-rclg"]
+      }
+    ]
+  },
+  "rationale": "Unlike a non-biometric booklet, this temporary passport carries an electronic chip and a matching ESTA record, yet CBP’s carrier system requires RCLG confirmation that did not resolve in time; escalate under fictional carrier policy.",
+  "ruleIds": ["wc-us-vwp-epassport", "wc-carrier-escalation"]
+}

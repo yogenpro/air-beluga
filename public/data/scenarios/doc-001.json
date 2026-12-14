@@ -1,0 +1,88 @@
+{
+  "id": "doc-001",
+  "version": 1,
+  "title": "Dual-Citizen Home-Passport Rules: Dual U.S.–British citizen initially hands over UK passport, then produces valid U.S. passport satisfying INA §215(b)",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-14 against primary government publications. Generated deterministically from a reviewed parametric rule blueprint; Air Beluga, passengers, documents and operational checks are fictional.",
+  "review": {
+    "reviewer": "Antigravity (AI source review)",
+    "reviewedDate": "2026-12-14",
+    "method": "OFFICIAL_SOURCE_CROSS_CHECK",
+    "notes": "Parametric blueprint (013-paper-traps-and-dual-citizenship / Dual-Citizen Home-Passport Rules / dual-us-gb-presents-us-passport) cross-checked against live official government publications on 2026-12-14; not independent human or legal advice."
+  },
+  "difficulty": "EASY",
+  "ruleSnapshotId": "weird-cases-2026-12-14-v1",
+  "travelDate": "2026-12-14",
+  "itinerary": [
+    {
+      "from": "YYZ",
+      "to": "JFK",
+      "destinationCountry": "US",
+      "transit": "NONE",
+      "separateTicket": false,
+      "scheduledDeparture": "2026-12-14T18:45:00Z"
+    }
+  ],
+  "passenger": {
+    "displayName": "Imogen Caldwell",
+    "nationality": "GB",
+    "additionalNationalities": ["US"]
+  },
+  "assumptions": [
+    "Passenger holds both British and U.S. citizenship; routine security checks are satisfied."
+  ],
+  "documents": [
+    {
+      "id": "gb-passport",
+      "type": "PASSPORT",
+      "issuingCountry": "GB",
+      "holder": "Imogen Caldwell",
+      "validFrom": "2022-03-01",
+      "validUntil": "2032-03-01",
+      "attributes": {
+        "number": "GB-SYN-DOC001-01",
+        "passportKind": "ORDINARY",
+        "biometric": true
+      }
+    },
+    {
+      "id": "us-passport",
+      "type": "PASSPORT",
+      "issuingCountry": "US",
+      "holder": "Imogen Caldwell",
+      "validFrom": "2021-08-15",
+      "validUntil": "2031-08-15",
+      "attributes": {
+        "number": "US-SYN-DOC001-02",
+        "passportKind": "ORDINARY",
+        "biometric": true
+      }
+    }
+  ],
+  "initiallyPresentedDocumentIds": ["gb-passport"],
+  "clues": [
+    "Sorry, I handed you my British booklet first out of habit—I’m a dual U.S. citizen flying down to New York."
+  ],
+  "questions": [
+    {
+      "id": "ask-us-passport",
+      "label": "Ask to inspect the passenger’s valid U.S. passport",
+      "response": "Here is my valid U.S. passport right in my jacket pocket.",
+      "revealsDocumentIds": ["us-passport"],
+      "justified": true,
+      "kind": "PASSENGER"
+    }
+  ],
+  "resolution": {
+    "expectedDecision": "CHECK_IN",
+    "paths": [
+      {
+        "id": "primary-path",
+        "requiredDocumentIds": ["us-passport"],
+        "requiredQuestionIds": ["ask-us-passport"]
+      }
+    ]
+  },
+  "rationale": "Dual U.S. citizens must enter the United States bearing a valid U.S. passport under INA §215(b). Once the valid U.S. passport is presented and inspected, check-in is approved.",
+  "ruleIds": ["wc-us-dual-citizen"]
+}

@@ -1,0 +1,113 @@
+{
+  "id": "brd-012",
+  "version": 1,
+  "title": "Andorra Non-Schengen Return Trap: French Schengen C visa entry-count print (01 vs MULT) is smudged/unreadable and consular verification times out",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-14 against primary government publications. Generated deterministically from a reviewed parametric rule blueprint; Air Beluga, passengers, documents and operational checks are fictional.",
+  "review": {
+    "reviewer": "Antigravity (AI source review)",
+    "reviewedDate": "2026-12-14",
+    "method": "OFFICIAL_SOURCE_CROSS_CHECK",
+    "notes": "Parametric blueprint (014-split-borders-and-enclaves / Andorra Non-Schengen Return Trap / th-smudged-schengen-entry-count) cross-checked against live official government publications on 2026-12-14; not independent human or legal advice."
+  },
+  "difficulty": "HARD",
+  "ruleSnapshotId": "weird-cases-2026-12-14-v1",
+  "travelDate": "2026-12-14",
+  "itinerary": [
+    {
+      "from": "LGW",
+      "to": "BCN",
+      "destinationCountry": "ES",
+      "transit": "LANDSIDE",
+      "separateTicket": false,
+      "scheduledDeparture": "2026-12-14T10:15:00Z"
+    },
+    {
+      "from": "BCN",
+      "transportMode": "GROUND",
+      "to": "ALV",
+      "destinationCountry": "AD",
+      "transit": "LANDSIDE",
+      "separateTicket": true
+    },
+    {
+      "from": "ALV",
+      "transportMode": "GROUND",
+      "to": "BCN",
+      "destinationCountry": "ES",
+      "transit": "NONE",
+      "separateTicket": true
+    }
+  ],
+  "passenger": {
+    "displayName": "Suda Kittiwat",
+    "nationality": "TH"
+  },
+  "assumptions": [
+    "Under fictional carrier policy, when whether a Schengen visa grants single vs multiple entries is physically unreadable and consular verification times out, escalate rather than guessing."
+  ],
+  "documents": [
+    {
+      "id": "passport",
+      "type": "PASSPORT",
+      "issuingCountry": "TH",
+      "holder": "Suda Kittiwat",
+      "validFrom": "2022-06-01",
+      "validUntil": "2032-06-01",
+      "attributes": {
+        "number": "TH-SYN-BRD012-01",
+        "passportKind": "ORDINARY",
+        "biometric": true
+      }
+    },
+    {
+      "id": "fr-visa",
+      "type": "VISA",
+      "issuingCountry": "FR",
+      "holder": "Suda Kittiwat",
+      "validFrom": "2026-11-15",
+      "validUntil": "2027-02-15",
+      "attributes": {
+        "number": "FR-SYN-BRD012-V1",
+        "category": "Schengen Short-Stay Visa (Type C)",
+        "destinationCountry": "FR",
+        "entriesRemaining": 2,
+        "status": "Entry-count print smudged (01 vs MULT unreadable)"
+      }
+    }
+  ],
+  "initiallyPresentedDocumentIds": ["passport", "fr-visa"],
+  "clues": [
+    "I asked the visa center for a multiple-entry visa specifically because of Andorra, though the printer ink smeared right over the entry-count box."
+  ],
+  "questions": [
+    {
+      "id": "check-consular",
+      "label": "Query carrier Schengen visa verification desk for entry-count record",
+      "response": "Verification desk timed out without confirming whether the visa was issued for 01 or MULT entries.",
+      "revealsDocumentIds": [],
+      "justified": true,
+      "kind": "DOCUMENT_CHECK"
+    },
+    {
+      "id": "ask-eu-rp",
+      "label": "Ask whether the passenger holds an EU/Schengen residence card",
+      "response": "No EU residence card—only this French visa.",
+      "revealsDocumentIds": [],
+      "justified": true,
+      "kind": "PASSENGER"
+    }
+  ],
+  "resolution": {
+    "expectedDecision": "ESCALATE",
+    "paths": [
+      {
+        "id": "primary-path",
+        "requiredDocumentIds": ["passport", "fr-visa"],
+        "requiredQuestionIds": ["check-consular", "ask-eu-rp"]
+      }
+    ]
+  },
+  "rationale": "Whether the passenger can legally re-enter Spain from Andorra turns entirely on whether the visa is single- or multiple-entry. With the entry-count field unreadable and verification timed out, escalate under fictional carrier policy.",
+  "ruleIds": ["wc-ad-andorra-return", "wc-carrier-escalation"]
+}
