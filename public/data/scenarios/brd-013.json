@@ -1,0 +1,89 @@
+{
+  "id": "brd-013",
+  "version": 1,
+  "title": "Cyprus Non-Schengen EU Equivalency: Valid multiple-entry Norwegian Schengen C visa unlocks non-Schengen Republic of Cyprus under unilateral equivalency",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-14 against primary government publications. Generated deterministically from a reviewed parametric rule blueprint; Air Beluga, passengers, documents and operational checks are fictional.",
+  "review": {
+    "reviewer": "Antigravity (AI source review)",
+    "reviewedDate": "2026-12-14",
+    "method": "OFFICIAL_SOURCE_CROSS_CHECK",
+    "notes": "Parametric blueprint (014-split-borders-and-enclaves / Cyprus Non-Schengen EU Equivalency / id-multi-schengen-clears-cyprus) cross-checked against live official government publications on 2026-12-14; not independent human or legal advice."
+  },
+  "difficulty": "EASY",
+  "ruleSnapshotId": "weird-cases-2026-12-14-v1",
+  "travelDate": "2026-12-14",
+  "itinerary": [
+    {
+      "from": "LGW",
+      "to": "LCA",
+      "destinationCountry": "CY",
+      "transit": "NONE",
+      "separateTicket": false,
+      "scheduledDeparture": "2026-12-14T10:15:00Z"
+    }
+  ],
+  "passenger": {
+    "displayName": "Nadia Nugroho",
+    "nationality": "ID"
+  },
+  "assumptions": [
+    "Passenger is visiting Larnaca for 6 days within the visa’s validity window; Indonesia is eligible for Cyprus’s Schengen-visa equivalency."
+  ],
+  "documents": [
+    {
+      "id": "passport",
+      "type": "PASSPORT",
+      "issuingCountry": "ID",
+      "holder": "Nadia Nugroho",
+      "validFrom": "2022-04-15",
+      "validUntil": "2032-04-15",
+      "attributes": {
+        "number": "ID-SYN-BRD013-01",
+        "passportKind": "ORDINARY",
+        "biometric": true
+      }
+    },
+    {
+      "id": "no-visa",
+      "type": "VISA",
+      "issuingCountry": "NO",
+      "holder": "Nadia Nugroho",
+      "validFrom": "2026-09-01",
+      "validUntil": "2027-03-01",
+      "attributes": {
+        "number": "NO-SYN-BRD013-V1",
+        "category": "Schengen Short-Stay Visa (Type C — Multiple Entry)",
+        "destinationCountry": "NO",
+        "entriesRemaining": 99,
+        "status": "Multiple-entry Schengen C visa — valid through 2027-03-01"
+      }
+    }
+  ],
+  "initiallyPresentedDocumentIds": ["passport"],
+  "clues": [
+    "I know Cyprus isn’t in the Schengen Area yet, so I don’t have a national Cypriot visa—does my multiple-entry Norwegian Schengen visa work for Larnaca?"
+  ],
+  "questions": [
+    {
+      "id": "ask-schengen",
+      "label": "Inspect the Schengen visa for double/multiple-entry category and dates",
+      "response": "Here it is—a valid multiple-entry Category C Schengen visa issued by Norway.",
+      "revealsDocumentIds": ["no-visa"],
+      "justified": true,
+      "kind": "PASSENGER"
+    }
+  ],
+  "resolution": {
+    "expectedDecision": "CHECK_IN",
+    "paths": [
+      {
+        "id": "primary-path",
+        "requiredDocumentIds": ["passport", "no-visa"],
+        "requiredQuestionIds": ["ask-schengen"]
+      }
+    ]
+  },
+  "rationale": "Although Cyprus sits outside the Schengen Area, it unilaterally recognizes valid double- or multiple-entry Category C Schengen visas for short stays up to 90 days.",
+  "ruleIds": ["wc-cy-schengen-equiv"]
+}

@@ -1,0 +1,89 @@
+{
+  "id": "brd-002",
+  "version": 1,
+  "title": "UK–Ireland CTA & BIVS: Standard UK Visitor Visa lacking the BIVS endorsement does NOT authorize travel into Ireland (DUB)",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-14 against primary government publications. Generated deterministically from a reviewed parametric rule blueprint; Air Beluga, passengers, documents and operational checks are fictional.",
+  "review": {
+    "reviewer": "Antigravity (AI source review)",
+    "reviewedDate": "2026-12-14",
+    "method": "OFFICIAL_SOURCE_CROSS_CHECK",
+    "notes": "Parametric blueprint (014-split-borders-and-enclaves / UK–Ireland CTA & BIVS / in-uk-visa-no-bivs) cross-checked against live official government publications on 2026-12-14; not independent human or legal advice."
+  },
+  "difficulty": "MEDIUM",
+  "ruleSnapshotId": "weird-cases-2026-12-14-v1",
+  "travelDate": "2026-12-14",
+  "itinerary": [
+    {
+      "from": "LGW",
+      "to": "DUB",
+      "destinationCountry": "IE",
+      "transit": "NONE",
+      "separateTicket": false,
+      "scheduledDeparture": "2026-12-14T10:15:00Z"
+    }
+  ],
+  "passenger": {
+    "displayName": "Divya Bhattacharya",
+    "nationality": "IN"
+  },
+  "assumptions": [
+    "Passenger holds no Irish visa and no UK Short Stay Visa Waiver eligibility beyond checking the visa presented."
+  ],
+  "documents": [
+    {
+      "id": "passport",
+      "type": "PASSPORT",
+      "issuingCountry": "IN",
+      "holder": "Divya Bhattacharya",
+      "validFrom": "2021-05-01",
+      "validUntil": "2031-05-01",
+      "attributes": {
+        "number": "IN-SYN-BRD002-01",
+        "passportKind": "ORDINARY",
+        "biometric": true
+      }
+    },
+    {
+      "id": "uk-visa",
+      "type": "VISA",
+      "issuingCountry": "GB",
+      "holder": "Divya Bhattacharya",
+      "validFrom": "2026-08-01",
+      "validUntil": "2027-02-01",
+      "attributes": {
+        "number": "GB-SYN-BRD002-V1",
+        "category": "UK Standard Visitor Visa (NO BIVS endorsement)",
+        "destinationCountry": "GB",
+        "entriesRemaining": 99,
+        "status": "Standard UK visit only — not endorsed BIVS"
+      }
+    }
+  ],
+  "initiallyPresentedDocumentIds": ["passport", "uk-visa"],
+  "clues": [
+    "London to Dublin is practically a domestic flight inside the Common Travel Area, and my UK visitor visa is multiple-entry!"
+  ],
+  "questions": [
+    {
+      "id": "ask-ie-visa",
+      "label": "Ask whether the passenger holds an Irish visa or a BIVS-endorsed visa",
+      "response": "No separate Irish visa—I applied in Singapore so my UK visa doesn’t carry a BIVS endorsement.",
+      "revealsDocumentIds": [],
+      "justified": true,
+      "kind": "PASSENGER"
+    }
+  ],
+  "resolution": {
+    "expectedDecision": "DENY",
+    "paths": [
+      {
+        "id": "primary-path",
+        "requiredDocumentIds": ["passport", "uk-visa"],
+        "requiredQuestionIds": ["ask-ie-visa"]
+      }
+    ]
+  },
+  "rationale": "The Common Travel Area does not merge UK and Irish visa permissions for visa-required nationals. Without an Irish visa or an explicit BIVS endorsement, a standard UK visitor visa cannot be used to board to Dublin.",
+  "ruleIds": ["wc-ie-cta-bivs"]
+}

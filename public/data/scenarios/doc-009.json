@@ -1,0 +1,90 @@
+{
+  "id": "doc-009",
+  "version": 1,
+  "title": "Emergency & Non-Biometric Passports: Non-biometric Japanese emergency passport cannot use ESTA, but carries a valid U.S. consular B1/B2 visa (positive exception)",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-14 against primary government publications. Generated deterministically from a reviewed parametric rule blueprint; Air Beluga, passengers, documents and operational checks are fictional.",
+  "review": {
+    "reviewer": "Antigravity (AI source review)",
+    "reviewedDate": "2026-12-14",
+    "method": "OFFICIAL_SOURCE_CROSS_CHECK",
+    "notes": "Parametric blueprint (013-paper-traps-and-dual-citizenship / Emergency & Non-Biometric Passports / emergency-passport-with-us-visa) cross-checked against live official government publications on 2026-12-14; not independent human or legal advice."
+  },
+  "difficulty": "EASY",
+  "ruleSnapshotId": "weird-cases-2026-12-14-v1",
+  "travelDate": "2026-12-14",
+  "itinerary": [
+    {
+      "from": "YYZ",
+      "to": "JFK",
+      "destinationCountry": "US",
+      "transit": "NONE",
+      "separateTicket": false,
+      "scheduledDeparture": "2026-12-14T18:45:00Z"
+    }
+  ],
+  "passenger": {
+    "displayName": "Yui Takahashi",
+    "nationality": "JP"
+  },
+  "assumptions": [
+    "The emergency passport is valid for travel to the United States and bears an intact U.S. consular visa issued directly inside it."
+  ],
+  "documents": [
+    {
+      "id": "passport",
+      "type": "PASSPORT",
+      "issuingCountry": "JP",
+      "holder": "Yui Takahashi",
+      "validFrom": "2026-12-01",
+      "validUntil": "2027-06-01",
+      "attributes": {
+        "number": "JP-SYN-DOC009-EM",
+        "passportKind": "EMERGENCY",
+        "biometric": false,
+        "category": "Emergency travel passport (non-electronic)"
+      }
+    },
+    {
+      "id": "us-visa",
+      "type": "VISA",
+      "issuingCountry": "US",
+      "holder": "Yui Takahashi",
+      "validFrom": "2026-12-05",
+      "validUntil": "2027-06-01",
+      "attributes": {
+        "number": "US-SYN-DOC009-V1",
+        "category": "B1/B2 Visitor Visa (issued in emergency passport)",
+        "destinationCountry": "US",
+        "entriesRemaining": 2,
+        "linkedPassportNumber": "JP-SYN-DOC009-EM"
+      }
+    }
+  ],
+  "initiallyPresentedDocumentIds": ["passport"],
+  "clues": [
+    "My regular passport was stolen in Toronto, so the Japanese consulate issued this non-electronic emergency booklet—I knew ESTA wouldn’t work, so I went to the U.S. consulate too."
+  ],
+  "questions": [
+    {
+      "id": "ask-us-visa",
+      "label": "Ask to inspect the U.S. visa inside the emergency passport",
+      "response": "Right here on page 4—a valid U.S. B1/B2 visa issued directly for this emergency passport.",
+      "revealsDocumentIds": ["us-visa"],
+      "justified": true,
+      "kind": "PASSENGER"
+    }
+  ],
+  "resolution": {
+    "expectedDecision": "CHECK_IN",
+    "paths": [
+      {
+        "id": "primary-path",
+        "requiredDocumentIds": ["passport", "us-visa"],
+        "requiredQuestionIds": ["ask-us-visa"]
+      }
+    ]
+  },
+  "rationale": "While non-biometric emergency passports are barred from Visa Waiver Program (ESTA) travel, the passenger properly obtained a valid U.S. consular visa inside the emergency passport and may be checked in.",
+  "ruleIds": ["wc-us-vwp-epassport"]
+}

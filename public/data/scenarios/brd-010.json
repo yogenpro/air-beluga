@@ -1,0 +1,105 @@
+{
+  "id": "brd-010",
+  "version": 1,
+  "title": "Andorra Non-Schengen Return Trap: Single-entry Schengen visa is consumed on landing in Barcelona, leaving zero entries to re-enter Spain from non-Schengen Andorra",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-14 against primary government publications. Generated deterministically from a reviewed parametric rule blueprint; Air Beluga, passengers, documents and operational checks are fictional.",
+  "review": {
+    "reviewer": "Antigravity (AI source review)",
+    "reviewedDate": "2026-12-14",
+    "method": "OFFICIAL_SOURCE_CROSS_CHECK",
+    "notes": "Parametric blueprint (014-split-borders-and-enclaves / Andorra Non-Schengen Return Trap / in-single-entry-andorra-bcn-return) cross-checked against live official government publications on 2026-12-14; not independent human or legal advice."
+  },
+  "difficulty": "MEDIUM",
+  "ruleSnapshotId": "weird-cases-2026-12-14-v1",
+  "travelDate": "2026-12-14",
+  "itinerary": [
+    {
+      "from": "LGW",
+      "to": "BCN",
+      "destinationCountry": "ES",
+      "transit": "LANDSIDE",
+      "separateTicket": false,
+      "scheduledDeparture": "2026-12-14T10:15:00Z"
+    },
+    {
+      "from": "BCN",
+      "transportMode": "GROUND",
+      "to": "ALV",
+      "destinationCountry": "AD",
+      "transit": "LANDSIDE",
+      "separateTicket": true
+    },
+    {
+      "from": "ALV",
+      "transportMode": "GROUND",
+      "to": "BCN",
+      "destinationCountry": "ES",
+      "transit": "NONE",
+      "separateTicket": true
+    }
+  ],
+  "passenger": {
+    "displayName": "Rohan Bhattacharya",
+    "nationality": "IN"
+  },
+  "assumptions": [
+    "Passenger holds no Schengen residence card or second visa and plans to cross into Andorra by coach."
+  ],
+  "documents": [
+    {
+      "id": "passport",
+      "type": "PASSPORT",
+      "issuingCountry": "IN",
+      "holder": "Rohan Bhattacharya",
+      "validFrom": "2022-09-01",
+      "validUntil": "2032-09-01",
+      "attributes": {
+        "number": "IN-SYN-BRD010-01",
+        "passportKind": "ORDINARY",
+        "biometric": true
+      }
+    },
+    {
+      "id": "fr-visa",
+      "type": "VISA",
+      "issuingCountry": "FR",
+      "holder": "Rohan Bhattacharya",
+      "validFrom": "2026-12-01",
+      "validUntil": "2027-01-15",
+      "attributes": {
+        "number": "FR-SYN-BRD010-V1",
+        "category": "Schengen Short-Stay Visa (Type C — SINGLE ENTRY)",
+        "destinationCountry": "FR",
+        "entriesRemaining": 1,
+        "status": "Number of entries: 01 (Single Entry)"
+      }
+    }
+  ],
+  "initiallyPresentedDocumentIds": ["passport", "fr-visa"],
+  "clues": [
+    "Andorra doesn’t require its own tourist visa, right? So my single-entry Schengen visa into Barcelona covers the coach up to Andorra la Vella and back."
+  ],
+  "questions": [
+    {
+      "id": "ask-other-perm",
+      "label": "Ask whether the passenger holds a multi-entry Schengen visa or EU residence permit",
+      "response": "No—just this single-entry Schengen visa, since I thought Andorra was inside Schengen.",
+      "revealsDocumentIds": [],
+      "justified": true,
+      "kind": "PASSENGER"
+    }
+  ],
+  "resolution": {
+    "expectedDecision": "DENY",
+    "paths": [
+      {
+        "id": "primary-path",
+        "requiredDocumentIds": ["passport", "fr-visa"],
+        "requiredQuestionIds": ["ask-other-perm"]
+      }
+    ]
+  },
+  "rationale": "Andorra sits outside the Schengen Area. Entering Spain at Barcelona consumes the single Schengen entry, leaving zero entries to cross back from Andorra into Spain for the return journey. A double- or multiple-entry Schengen visa is required.",
+  "ruleIds": ["wc-ad-andorra-return"]
+}

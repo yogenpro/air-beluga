@@ -1,0 +1,104 @@
+{
+  "id": "doc-005",
+  "version": 1,
+  "title": "VIOPP & Electronic Link Traps: Valid undamaged U.S. B1/B2 visa inside expired Indian passport paired with new valid Indian passport satisfies VIOPP",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-14 against primary government publications. Generated deterministically from a reviewed parametric rule blueprint; Air Beluga, passengers, documents and operational checks are fictional.",
+  "review": {
+    "reviewer": "Antigravity (AI source review)",
+    "reviewedDate": "2026-12-14",
+    "method": "OFFICIAL_SOURCE_CROSS_CHECK",
+    "notes": "Parametric blueprint (013-paper-traps-and-dual-citizenship / VIOPP & Electronic Link Traps / viopp-valid-same-nationality) cross-checked against live official government publications on 2026-12-14; not independent human or legal advice."
+  },
+  "difficulty": "EASY",
+  "ruleSnapshotId": "weird-cases-2026-12-14-v1",
+  "travelDate": "2026-12-14",
+  "itinerary": [
+    {
+      "from": "YYZ",
+      "to": "JFK",
+      "destinationCountry": "US",
+      "transit": "NONE",
+      "separateTicket": false,
+      "scheduledDeparture": "2026-12-14T18:45:00Z"
+    }
+  ],
+  "passenger": {
+    "displayName": "Pranav Menon",
+    "nationality": "IN"
+  },
+  "assumptions": [
+    "Both passports are ordinary passports issued by India to the same holder with matching names; routine security checks are clear."
+  ],
+  "documents": [
+    {
+      "id": "new-passport",
+      "type": "PASSPORT",
+      "issuingCountry": "IN",
+      "holder": "Pranav Menon",
+      "validFrom": "2025-07-01",
+      "validUntil": "2035-07-01",
+      "attributes": {
+        "number": "IN-SYN-DOC005-NEW",
+        "passportKind": "ORDINARY",
+        "biometric": true
+      }
+    },
+    {
+      "id": "old-passport",
+      "type": "PASSPORT",
+      "issuingCountry": "IN",
+      "holder": "Pranav Menon",
+      "validFrom": "2015-06-01",
+      "validUntil": "2025-06-01",
+      "attributes": {
+        "number": "IN-SYN-DOC005-OLD",
+        "passportKind": "ORDINARY",
+        "biometric": true,
+        "status": "Expired ordinary booklet — carries intact U.S. visa page"
+      }
+    },
+    {
+      "id": "us-visa",
+      "type": "VISA",
+      "issuingCountry": "US",
+      "holder": "Pranav Menon",
+      "validFrom": "2022-05-01",
+      "validUntil": "2032-05-01",
+      "attributes": {
+        "number": "US-SYN-DOC005-V1",
+        "category": "B1/B2 Visitor Visa (intact in expired Indian passport)",
+        "destinationCountry": "US",
+        "entriesRemaining": 99,
+        "status": "Valid & undamaged — VIOPP",
+        "linkedPassportNumber": "IN-SYN-DOC005-OLD"
+      }
+    }
+  ],
+  "initiallyPresentedDocumentIds": ["new-passport"],
+  "clues": [
+    "My new Indian passport is completely blank—my 10-year U.S. B1/B2 visa is still intact inside my expired Indian passport."
+  ],
+  "questions": [
+    {
+      "id": "ask-old-passport",
+      "label": "Ask to inspect the expired passport containing the U.S. visa",
+      "response": "Here is my expired Indian ordinary passport with the undamaged B1/B2 visa still affixed inside.",
+      "revealsDocumentIds": ["old-passport", "us-visa"],
+      "justified": true,
+      "kind": "PASSENGER"
+    }
+  ],
+  "resolution": {
+    "expectedDecision": "CHECK_IN",
+    "paths": [
+      {
+        "id": "primary-path",
+        "requiredDocumentIds": ["new-passport", "us-visa"],
+        "requiredQuestionIds": ["ask-old-passport"]
+      }
+    ]
+  },
+  "rationale": "Under U.S. VIOPP rules, a valid, undamaged U.S. visa inside an expired passport remains valid when presented together with a new valid passport of the same nationality and passport type.",
+  "ruleIds": ["wc-us-viopp"]
+}

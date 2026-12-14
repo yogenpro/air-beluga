@@ -1,0 +1,97 @@
+{
+  "id": "doc-007",
+  "version": 1,
+  "title": "VIOPP & Electronic Link Traps: Approved U.S. ESTA is electronically tied to the previous cancelled French passport number and does not transfer",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-14 against primary government publications. Generated deterministically from a reviewed parametric rule blueprint; Air Beluga, passengers, documents and operational checks are fictional.",
+  "review": {
+    "reviewer": "Antigravity (AI source review)",
+    "reviewedDate": "2026-12-14",
+    "method": "OFFICIAL_SOURCE_CROSS_CHECK",
+    "notes": "Parametric blueprint (013-paper-traps-and-dual-citizenship / VIOPP & Electronic Link Traps / esta-linked-to-old-passport) cross-checked against live official government publications on 2026-12-14; not independent human or legal advice."
+  },
+  "difficulty": "MEDIUM",
+  "ruleSnapshotId": "weird-cases-2026-12-14-v1",
+  "travelDate": "2026-12-14",
+  "itinerary": [
+    {
+      "from": "YYZ",
+      "to": "JFK",
+      "destinationCountry": "US",
+      "transit": "NONE",
+      "separateTicket": false,
+      "scheduledDeparture": "2026-12-14T18:45:00Z"
+    }
+  ],
+  "passenger": {
+    "displayName": "Olivier Laurent",
+    "nationality": "FR"
+  },
+  "assumptions": [
+    "Passenger holds no U.S. visa and has not obtained a new ESTA for the replacement passport."
+  ],
+  "documents": [
+    {
+      "id": "passport",
+      "type": "PASSPORT",
+      "issuingCountry": "FR",
+      "holder": "Olivier Laurent",
+      "validFrom": "2026-12-02",
+      "validUntil": "2036-12-02",
+      "attributes": {
+        "number": "FR-SYN-DOC007-NEW",
+        "passportKind": "ORDINARY",
+        "biometric": true
+      }
+    },
+    {
+      "id": "us-esta",
+      "type": "ELECTRONIC_AUTHORIZATION",
+      "issuingCountry": "US",
+      "holder": "Olivier Laurent",
+      "validFrom": "2025-08-01",
+      "validUntil": "2027-08-01",
+      "attributes": {
+        "documentCode": "US-ESTA",
+        "category": "U.S. ESTA (Visa Waiver Program)",
+        "destinationCountry": "US",
+        "status": "APPROVED (linked to cancelled passport FR-SYN-DOC007-OLD)",
+        "linkedPassportNumber": "FR-SYN-DOC007-OLD"
+      }
+    }
+  ],
+  "initiallyPresentedDocumentIds": ["passport"],
+  "clues": [
+    "I renewed my French passport last week, and my ESTA isn’t due to expire until August 2027—can’t you just look up my name?"
+  ],
+  "questions": [
+    {
+      "id": "check-esta",
+      "label": "Run simulated U.S. ESTA carrier status lookup",
+      "response": "No ESTA matches new passport FR-SYN-DOC007-NEW; the 2027 approval is linked only to old passport FR-SYN-DOC007-OLD.",
+      "revealsDocumentIds": ["us-esta"],
+      "justified": true,
+      "kind": "DOCUMENT_CHECK"
+    },
+    {
+      "id": "ask-us-visa",
+      "label": "Ask whether the passenger holds a U.S. visa",
+      "response": "No U.S. visa—only that old ESTA.",
+      "revealsDocumentIds": [],
+      "justified": true,
+      "kind": "PASSENGER"
+    }
+  ],
+  "resolution": {
+    "expectedDecision": "DENY",
+    "paths": [
+      {
+        "id": "primary-path",
+        "requiredDocumentIds": ["passport", "us-esta"],
+        "requiredQuestionIds": ["check-esta", "ask-us-visa"]
+      }
+    ]
+  },
+  "rationale": "Unlike a physical U.S. visa foil under VIOPP, an electronic ESTA is bound strictly to the passport number on which it was issued. Renewing the passport requires a brand-new ESTA linked to the new passport number.",
+  "ruleIds": ["wc-us-vwp-epassport"]
+}

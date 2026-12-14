@@ -1,0 +1,97 @@
+{
+  "id": "doc-008",
+  "version": 1,
+  "title": "VIOPP & Electronic Link Traps: Approved UK ETA is linked electronically to the passenger’s previous expired Canadian passport, not the new booklet",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-14 against primary government publications. Generated deterministically from a reviewed parametric rule blueprint; Air Beluga, passengers, documents and operational checks are fictional.",
+  "review": {
+    "reviewer": "Antigravity (AI source review)",
+    "reviewedDate": "2026-12-14",
+    "method": "OFFICIAL_SOURCE_CROSS_CHECK",
+    "notes": "Parametric blueprint (013-paper-traps-and-dual-citizenship / VIOPP & Electronic Link Traps / uk-eta-linked-to-old-passport) cross-checked against live official government publications on 2026-12-14; not independent human or legal advice."
+  },
+  "difficulty": "MEDIUM",
+  "ruleSnapshotId": "weird-cases-2026-12-14-v1",
+  "travelDate": "2026-12-14",
+  "itinerary": [
+    {
+      "from": "YYZ",
+      "to": "LHR",
+      "destinationCountry": "GB",
+      "transit": "NONE",
+      "separateTicket": false,
+      "scheduledDeparture": "2026-12-14T18:45:00Z"
+    }
+  ],
+  "passenger": {
+    "displayName": "Avery Morin",
+    "nationality": "CA"
+  },
+  "assumptions": [
+    "Passenger is a Canadian citizen only (not British or Irish) and holds no UK visa or eVisa status."
+  ],
+  "documents": [
+    {
+      "id": "passport",
+      "type": "PASSPORT",
+      "issuingCountry": "CA",
+      "holder": "Avery Morin",
+      "validFrom": "2026-11-28",
+      "validUntil": "2036-11-28",
+      "attributes": {
+        "number": "CA-SYN-DOC008-NEW",
+        "passportKind": "ORDINARY",
+        "biometric": true
+      }
+    },
+    {
+      "id": "uk-eta",
+      "type": "ELECTRONIC_AUTHORIZATION",
+      "issuingCountry": "GB",
+      "holder": "Avery Morin",
+      "validFrom": "2026-02-01",
+      "validUntil": "2028-02-01",
+      "attributes": {
+        "documentCode": "UK-ETA",
+        "category": "UK Electronic Travel Authorisation",
+        "destinationCountry": "GB",
+        "status": "APPROVED (linked to old passport CA-SYN-DOC008-OLD)",
+        "linkedPassportNumber": "CA-SYN-DOC008-OLD"
+      }
+    }
+  ],
+  "initiallyPresentedDocumentIds": ["passport"],
+  "clues": [
+    "My UK ETA stays valid for two years until 2028! I just swapped in a fresh Canadian passport two weeks ago."
+  ],
+  "questions": [
+    {
+      "id": "check-uk-eta",
+      "label": "Run simulated UK ETA carrier status lookup",
+      "response": "No UK ETA matches passport CA-SYN-DOC008-NEW; existing approval is bound to old passport CA-SYN-DOC008-OLD.",
+      "revealsDocumentIds": ["uk-eta"],
+      "justified": true,
+      "kind": "DOCUMENT_CHECK"
+    },
+    {
+      "id": "ask-uk-status",
+      "label": "Ask whether the passenger holds a UK visa, British/Irish passport, or UK immigration status",
+      "response": "No—just my Canadian passport and the 2026 UK ETA.",
+      "revealsDocumentIds": [],
+      "justified": true,
+      "kind": "PASSENGER"
+    }
+  ],
+  "resolution": {
+    "expectedDecision": "DENY",
+    "paths": [
+      {
+        "id": "primary-path",
+        "requiredDocumentIds": ["passport", "uk-eta"],
+        "requiredQuestionIds": ["check-uk-eta", "ask-uk-status"]
+      }
+    ]
+  },
+  "rationale": "A UK Electronic Travel Authorisation (ETA) is linked electronically to the specific passport used in the application. Getting a new passport requires applying for a new UK ETA before boarding.",
+  "ruleIds": ["wc-uk-eta-dual"]
+}

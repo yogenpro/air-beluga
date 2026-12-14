@@ -601,6 +601,21 @@ const nlCaribbeanVisa = design(
   ['https://www.netherlandsworldwide.nl/caribbean-visa'],
   'Caribbean territories only · fictional training specimen',
 );
+const gbBivsVisa = design(
+  'gb-bivs-visa',
+  'GB',
+  'UNITED KINGDOM',
+  'UK Visitor Visa (BIVS)',
+  'visa-sticker',
+  '#644768',
+  '#efe5ee',
+  '#bfa9c4',
+  'royal-arms',
+  [
+    'https://www.gov.uk/government/publications/british-irish-visa-scheme/british-irish-visa-scheme',
+  ],
+  'British-Irish Visa Scheme · fictional training specimen',
+);
 
 const euResidenceCards: Partial<Record<string, DocumentDesign>> = {
   DK: design(
@@ -699,9 +714,35 @@ const codedAuthorizations: Partial<Record<string, DocumentDesign>> = {
     ['https://www.cbp.gov/travel/international-visitors/esta'],
     'Carrier status record · fictional training specimen',
   ),
+  'GB:UK-ETA': design(
+    'gb-eta-record',
+    'GB',
+    'UK VISAS AND IMMIGRATION',
+    'UK Electronic Travel Authorisation',
+    'eta-record',
+    '#28456c',
+    '#f3f5f8',
+    '#bcc8da',
+    'royal-arms',
+    ['https://www.gov.uk/eta'],
+    'Carrier status record · fictional training specimen',
+  ),
 };
 
 const tickets: Partial<Record<string, DocumentDesign>> = {
+  CA: design(
+    'ca-onward-ticket',
+    'CA',
+    'FICTIONAL AIRLINE',
+    'Onward Ticket',
+    'ticket',
+    '#7c3944',
+    '#f7f0ec',
+    '#d9c1bc',
+    'flight-path',
+    [],
+    'Fictional airline booking · training specimen',
+  ),
   CL: design(
     'cl-onward-ticket',
     'CL',
@@ -711,6 +752,19 @@ const tickets: Partial<Record<string, DocumentDesign>> = {
     '#5e384b',
     '#f7f0ed',
     '#d9c1cb',
+    'flight-path',
+    [],
+    'Fictional airline booking · training specimen',
+  ),
+  CY: design(
+    'cy-onward-ticket',
+    'CY',
+    'FICTIONAL AIRLINE',
+    'Onward Ticket',
+    'ticket',
+    '#345c6b',
+    '#f2f7f7',
+    '#bcd3d6',
     'flight-path',
     [],
     'Fictional airline booking · training specimen',
@@ -737,6 +791,32 @@ const tickets: Partial<Record<string, DocumentDesign>> = {
     '#344c70',
     '#f6efdf',
     '#bfceda',
+    'flight-path',
+    [],
+    'Fictional airline booking · training specimen',
+  ),
+  HK: design(
+    'hk-onward-ticket',
+    'HK',
+    'FICTIONAL AIRLINE',
+    'Onward Ticket',
+    'ticket',
+    '#2d5a68',
+    '#f1f6f5',
+    '#b8d3d0',
+    'flight-path',
+    [],
+    'Fictional airline booking · training specimen',
+  ),
+  JP: design(
+    'jp-onward-ticket',
+    'JP',
+    'FICTIONAL AIRLINE',
+    'Onward Ticket',
+    'ticket',
+    '#6d384c',
+    '#f7f0f2',
+    '#d9c0c9',
     'flight-path',
     [],
     'Fictional airline booking · training specimen',
@@ -780,6 +860,19 @@ const tickets: Partial<Record<string, DocumentDesign>> = {
     [],
     'Fictional airline booking · training specimen',
   ),
+  US: design(
+    'us-onward-ticket',
+    'US',
+    'FICTIONAL AIRLINE',
+    'Onward Ticket',
+    'ticket',
+    '#2f4e76',
+    '#f2f4f8',
+    '#bcc9dd',
+    'flight-path',
+    [],
+    'Fictional airline booking · training specimen',
+  ),
 };
 
 function lookup(
@@ -819,6 +912,7 @@ export function getDocumentDesign(
       document.type === 'VISA' &&
       code === 'CARIBBEAN-VISA'
     ) &&
+    !(country === 'GB' && document.type === 'VISA' && code === 'UK-BIVS') &&
     !(
       document.type === 'ELECTRONIC_AUTHORIZATION' &&
       Object.hasOwn(codedAuthorizations, codedAuthKey)
@@ -830,6 +924,7 @@ export function getDocumentDesign(
       return lookup(passports, country);
     case 'VISA':
       if (country === 'NL' && code === 'CARIBBEAN-VISA') return nlCaribbeanVisa;
+      if (country === 'GB' && code === 'UK-BIVS') return gbBivsVisa;
       return lookup(visas, country);
     case 'RESIDENCE_PERMIT':
       if (code === 'EU-RP') return lookup(euResidenceCards, country);

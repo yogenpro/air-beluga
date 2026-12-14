@@ -1,0 +1,96 @@
+{
+  "id": "brd-007",
+  "version": 1,
+  "title": "Gibraltar 2026 Schengen Alignment: UK eVisa residence status record no longer exempts Gibraltar or Spain after July 15, 2026 Schengen alignment",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-14 against primary government publications. Generated deterministically from a reviewed parametric rule blueprint; Air Beluga, passengers, documents and operational checks are fictional.",
+  "review": {
+    "reviewer": "Antigravity (AI source review)",
+    "reviewedDate": "2026-12-14",
+    "method": "OFFICIAL_SOURCE_CROSS_CHECK",
+    "notes": "Parametric blueprint (014-split-borders-and-enclaves / Gibraltar 2026 Schengen Alignment / cn-uk-evisa-status-not-gibraltar) cross-checked against live official government publications on 2026-12-14; not independent human or legal advice."
+  },
+  "difficulty": "MEDIUM",
+  "ruleSnapshotId": "weird-cases-2026-12-14-v1",
+  "travelDate": "2026-12-14",
+  "itinerary": [
+    {
+      "from": "LGW",
+      "to": "GIB",
+      "destinationCountry": "GI",
+      "transit": "LANDSIDE",
+      "separateTicket": false,
+      "scheduledDeparture": "2026-12-14T10:15:00Z"
+    },
+    {
+      "from": "GIB",
+      "transportMode": "GROUND",
+      "to": "AGP",
+      "destinationCountry": "ES",
+      "transit": "NONE",
+      "separateTicket": true
+    }
+  ],
+  "passenger": {
+    "displayName": "Jia Liao",
+    "nationality": "CN"
+  },
+  "assumptions": [
+    "Passenger lives in the UK on a UK eVisa but holds no Schengen visa or EU/Schengen residence permit."
+  ],
+  "documents": [
+    {
+      "id": "passport",
+      "type": "PASSPORT",
+      "issuingCountry": "CN",
+      "holder": "Jia Liao",
+      "validFrom": "2022-08-01",
+      "validUntil": "2032-08-01",
+      "attributes": {
+        "number": "CN-SYN-BRD007-01",
+        "passportKind": "ORDINARY",
+        "biometric": true
+      }
+    },
+    {
+      "id": "uk-evisa",
+      "type": "RESIDENCE_PERMIT",
+      "issuingCountry": "GB",
+      "holder": "Jia Liao",
+      "validFrom": "2024-09-01",
+      "validUntil": "2029-09-01",
+      "attributes": {
+        "number": "GB-SYN-BRD007-EV",
+        "category": "Simulated issued UK immigration status record",
+        "status": "UK Skilled Worker — eVisa status active",
+        "destinationCountry": "GB"
+      }
+    }
+  ],
+  "initiallyPresentedDocumentIds": ["passport", "uk-evisa"],
+  "clues": [
+    "I live in London on a UK eVisa—my share code proves UK residence, so can I fly to Gibraltar and grab a shuttle into Málaga?"
+  ],
+  "questions": [
+    {
+      "id": "ask-schengen",
+      "label": "Ask whether the passenger holds a Schengen visa or EU residence card",
+      "response": "No Schengen visa or EU residence card—just my UK eVisa status.",
+      "revealsDocumentIds": [],
+      "justified": true,
+      "kind": "PASSENGER"
+    }
+  ],
+  "resolution": {
+    "expectedDecision": "DENY",
+    "paths": [
+      {
+        "id": "primary-path",
+        "requiredDocumentIds": ["passport", "uk-evisa"],
+        "requiredQuestionIds": ["ask-schengen"]
+      }
+    ]
+  },
+  "rationale": "UK residence status (BRP or UK eVisa) neither grants entry to Spain nor exempts Gibraltar after the 15 July 2026 Schengen alignment. Without a Schengen visa or EU residence permit, boarding must be denied.",
+  "ruleIds": ["wc-gi-schengen-2026"]
+}

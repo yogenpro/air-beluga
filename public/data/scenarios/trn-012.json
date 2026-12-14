@@ -1,0 +1,96 @@
+{
+  "id": "trn-012",
+  "version": 1,
+  "title": "China 240h Visa-Free Transit: U.S. citizen transiting Shanghai (48h) to Hong Kong SAR qualifies for China 240h TWOV (Hong Kong counts as third region)",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-14 against primary government publications. Generated deterministically from a reviewed parametric rule blueprint; Air Beluga, passengers, documents and operational checks are fictional.",
+  "review": {
+    "reviewer": "Antigravity (AI source review)",
+    "reviewedDate": "2026-12-14",
+    "method": "OFFICIAL_SOURCE_CROSS_CHECK",
+    "notes": "Parametric blueprint (012-transit-zone-nightmares / China 240h Visa-Free Transit / us-twov-third-region-hkg) cross-checked against live official government publications on 2026-12-14; not independent human or legal advice."
+  },
+  "difficulty": "EASY",
+  "ruleSnapshotId": "weird-cases-2026-12-14-v1",
+  "travelDate": "2026-12-14",
+  "itinerary": [
+    {
+      "from": "SIN",
+      "to": "PVG",
+      "destinationCountry": "CN",
+      "transit": "LANDSIDE",
+      "separateTicket": false,
+      "scheduledDeparture": "2026-12-14T15:20:00Z"
+    },
+    {
+      "from": "PVG",
+      "to": "HKG",
+      "destinationCountry": "HK",
+      "transit": "NONE",
+      "separateTicket": false,
+      "scheduledDeparture": "2026-12-16T15:00:00Z"
+    }
+  ],
+  "passenger": {
+    "displayName": "Naomi Holloway",
+    "nationality": "US"
+  },
+  "assumptions": [
+    "U.S. citizens are eligible for Hong Kong SAR visa-free visits and are on China’s 57-country 240-hour visa-free transit list."
+  ],
+  "documents": [
+    {
+      "id": "passport",
+      "type": "PASSPORT",
+      "issuingCountry": "US",
+      "holder": "Naomi Holloway",
+      "validFrom": "2021-10-15",
+      "validUntil": "2031-10-15",
+      "attributes": {
+        "number": "US-SYN-TRN012-01",
+        "passportKind": "ORDINARY",
+        "biometric": true
+      }
+    },
+    {
+      "id": "hk-ticket",
+      "type": "ONWARD_TICKET",
+      "issuingCountry": "HK",
+      "holder": "Naomi Holloway",
+      "validFrom": "2026-12-14",
+      "validUntil": "2026-12-16",
+      "attributes": {
+        "bookingReference": "AB-HKG-240",
+        "destinationCountry": "HK",
+        "category": "Confirmed seat · PVG → HKG (48h layover)",
+        "status": "CONFIRMED"
+      }
+    }
+  ],
+  "initiallyPresentedDocumentIds": ["passport"],
+  "clues": [
+    "I don’t have a Chinese visa, but I’m only spending 48 hours in Shanghai before continuing onward to Hong Kong—does Hong Kong count as a third region?"
+  ],
+  "questions": [
+    {
+      "id": "ask-onward",
+      "label": "Inspect the confirmed PVG → HKG onward ticket",
+      "response": "Here is my confirmed seat from Shanghai Pudong to Hong Kong 48 hours after arrival.",
+      "revealsDocumentIds": ["hk-ticket"],
+      "justified": true,
+      "kind": "PASSENGER"
+    }
+  ],
+  "resolution": {
+    "expectedDecision": "CHECK_IN",
+    "paths": [
+      {
+        "id": "primary-path",
+        "requiredDocumentIds": ["passport", "hk-ticket"],
+        "requiredQuestionIds": ["ask-onward"]
+      }
+    ]
+  },
+  "rationale": "U.S. ordinary passport holders qualify for China’s 240-hour visa-free transit at PVG when holding a confirmed onward ticket to a third country or region. Under NIA rules, Hong Kong SAR counts as a separate third region from Singapore.",
+  "ruleIds": ["wc-cn-twov-240"]
+}

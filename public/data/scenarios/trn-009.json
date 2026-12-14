@@ -1,0 +1,118 @@
+{
+  "id": "trn-009",
+  "version": 1,
+  "title": "UK DATV & Landside TWOV: Separate-ticket LHR landside stopover departs 2 days later (after 23:59 next day), failing UK TWOV window",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-14 against primary government publications. Generated deterministically from a reviewed parametric rule blueprint; Air Beluga, passengers, documents and operational checks are fictional.",
+  "review": {
+    "reviewer": "Antigravity (AI source review)",
+    "reviewedDate": "2026-12-14",
+    "method": "OFFICIAL_SOURCE_CROSS_CHECK",
+    "notes": "Parametric blueprint (012-transit-zone-nightmares / UK DATV & Landside TWOV / twov-landside-past-next-day) cross-checked against live official government publications on 2026-12-14; not independent human or legal advice."
+  },
+  "difficulty": "MEDIUM",
+  "ruleSnapshotId": "weird-cases-2026-12-14-v1",
+  "travelDate": "2026-12-14",
+  "itinerary": [
+    {
+      "from": "SIN",
+      "to": "LHR",
+      "destinationCountry": "GB",
+      "transit": "LANDSIDE",
+      "separateTicket": false,
+      "scheduledDeparture": "2026-12-14T15:20:00Z"
+    },
+    {
+      "from": "LHR",
+      "to": "YYZ",
+      "destinationCountry": "CA",
+      "transit": "NONE",
+      "separateTicket": true,
+      "scheduledDeparture": "2026-12-17T10:30:00Z"
+    }
+  ],
+  "passenger": {
+    "displayName": "Yan He",
+    "nationality": "CN"
+  },
+  "assumptions": [
+    "Flight SIN → LHR arrives 2026-12-15; separate onward ticket LHR → YYZ departs 2026-12-17 at 10:30 UTC (after 23:59 on 2026-12-16)."
+  ],
+  "documents": [
+    {
+      "id": "passport",
+      "type": "PASSPORT",
+      "issuingCountry": "CN",
+      "holder": "Yan He",
+      "validFrom": "2022-04-01",
+      "validUntil": "2032-04-01",
+      "attributes": {
+        "number": "CN-SYN-TRN009-01",
+        "passportKind": "ORDINARY",
+        "biometric": true
+      }
+    },
+    {
+      "id": "ca-visa",
+      "type": "VISA",
+      "issuingCountry": "CA",
+      "holder": "Yan He",
+      "validFrom": "2026-01-10",
+      "validUntil": "2030-01-10",
+      "attributes": {
+        "number": "CA-SYN-TRN009-V1",
+        "category": "Visitor Visa (V-1)",
+        "destinationCountry": "CA",
+        "entriesRemaining": 99
+      }
+    },
+    {
+      "id": "ca-ticket",
+      "type": "ONWARD_TICKET",
+      "issuingCountry": "CA",
+      "holder": "Yan He",
+      "validFrom": "2026-12-14",
+      "validUntil": "2026-12-17",
+      "attributes": {
+        "bookingReference": "AB-YYZ-909",
+        "destinationCountry": "CA",
+        "category": "Separate ticket · LHR → YYZ departs 2026-12-17 10:30 UTC",
+        "status": "CONFIRMED (arrives LHR 2026-12-15, departs 2 days later)"
+      }
+    }
+  ],
+  "initiallyPresentedDocumentIds": ["passport", "ca-visa"],
+  "clues": [
+    "I booked a separate ticket out of Heathrow so I can collect my bags and spend two nights seeing friends in London before flying to Toronto."
+  ],
+  "questions": [
+    {
+      "id": "ask-onward",
+      "label": "Inspect the separate LHR → YYZ onward ticket departure date",
+      "response": "I land at Heathrow on 15 December and my separate flight to Toronto leaves on the morning of 17 December.",
+      "revealsDocumentIds": ["ca-ticket"],
+      "justified": true,
+      "kind": "PASSENGER"
+    },
+    {
+      "id": "ask-uk-visa",
+      "label": "Ask whether the passenger holds a UK visitor or transit visa",
+      "response": "No UK visa—I thought my Canadian visa gave me a 48-hour landside waiver in London.",
+      "revealsDocumentIds": [],
+      "justified": true,
+      "kind": "PASSENGER"
+    }
+  ],
+  "resolution": {
+    "expectedDecision": "DENY",
+    "paths": [
+      {
+        "id": "primary-path",
+        "requiredDocumentIds": ["passport", "ca-visa", "ca-ticket"],
+        "requiredQuestionIds": ["ask-onward", "ask-uk-visa"]
+      }
+    ]
+  },
+  "rationale": "UK landside Transit Without Visa (TWOV) strictly requires departing the UK by air before 23:59 on the day AFTER arrival (by 23:59 on 16 December). Departing on 17 December requires a UK visa.",
+  "ruleIds": ["wc-uk-twov-landside", "wc-ca-entry-transit"]
+}

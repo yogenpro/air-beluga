@@ -1,0 +1,90 @@
+{
+  "id": "doc-006",
+  "version": 1,
+  "title": "VIOPP & Electronic Link Traps: U.S. B1/B2 visa foil was physically peeled/detached from the expired passport and paper-clipped into the new one",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-14 against primary government publications. Generated deterministically from a reviewed parametric rule blueprint; Air Beluga, passengers, documents and operational checks are fictional.",
+  "review": {
+    "reviewer": "Antigravity (AI source review)",
+    "reviewedDate": "2026-12-14",
+    "method": "OFFICIAL_SOURCE_CROSS_CHECK",
+    "notes": "Parametric blueprint (013-paper-traps-and-dual-citizenship / VIOPP & Electronic Link Traps / viopp-detached-visa-invalid) cross-checked against live official government publications on 2026-12-14; not independent human or legal advice."
+  },
+  "difficulty": "MEDIUM",
+  "ruleSnapshotId": "weird-cases-2026-12-14-v1",
+  "travelDate": "2026-12-14",
+  "itinerary": [
+    {
+      "from": "YYZ",
+      "to": "JFK",
+      "destinationCountry": "US",
+      "transit": "NONE",
+      "separateTicket": false,
+      "scheduledDeparture": "2026-12-14T18:45:00Z"
+    }
+  ],
+  "passenger": {
+    "displayName": "Lan Liao",
+    "nationality": "CN"
+  },
+  "assumptions": [
+    "Passenger holds no other U.S. visa or U.S. residence document."
+  ],
+  "documents": [
+    {
+      "id": "new-passport",
+      "type": "PASSPORT",
+      "issuingCountry": "CN",
+      "holder": "Lan Liao",
+      "validFrom": "2025-09-01",
+      "validUntil": "2035-09-01",
+      "attributes": {
+        "number": "CN-SYN-DOC006-NEW",
+        "passportKind": "ORDINARY",
+        "biometric": true
+      }
+    },
+    {
+      "id": "us-visa",
+      "type": "VISA",
+      "issuingCountry": "US",
+      "holder": "Lan Liao",
+      "validFrom": "2021-10-01",
+      "validUntil": "2031-10-01",
+      "attributes": {
+        "number": "US-SYN-DOC006-V1",
+        "category": "B1/B2 Visitor Visa (DETACHED / REMOVED FROM OLD BOOKLET)",
+        "destinationCountry": "US",
+        "entriesRemaining": 99,
+        "status": "Detached foil paper-clipped into new passport — invalid",
+        "linkedPassportNumber": "CN-SYN-DOC006-OLD"
+      }
+    }
+  ],
+  "initiallyPresentedDocumentIds": ["new-passport", "us-visa"],
+  "clues": [
+    "I didn’t want to carry two bulky passports, so I carefully peeled my U.S. visa sticker out of my expired passport and clipped it in here."
+  ],
+  "questions": [
+    {
+      "id": "ask-other-visa",
+      "label": "Ask whether the passenger holds any other intact U.S. visa",
+      "response": "No, that’s my only U.S. visa—I threw away the old expired booklet after removing the sticker.",
+      "revealsDocumentIds": [],
+      "justified": true,
+      "kind": "PASSENGER"
+    }
+  ],
+  "resolution": {
+    "expectedDecision": "DENY",
+    "paths": [
+      {
+        "id": "primary-path",
+        "requiredDocumentIds": ["new-passport", "us-visa"],
+        "requiredQuestionIds": ["ask-other-visa"]
+      }
+    ]
+  },
+  "rationale": "U.S. VIOPP rules strictly prohibit removing, cutting, or peeling a visa from an expired passport. A detached visa sticker is automatically invalidated, so boarding must be denied.",
+  "ruleIds": ["wc-us-viopp"]
+}

@@ -1,0 +1,104 @@
+{
+  "id": "brd-009",
+  "version": 1,
+  "title": "Andorra Non-Schengen Return Trap: Multiple-entry French Schengen C visa allows exiting Schengen at Barcelona into Andorra and re-entering Spain for return",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-14 against primary government publications. Generated deterministically from a reviewed parametric rule blueprint; Air Beluga, passengers, documents and operational checks are fictional.",
+  "review": {
+    "reviewer": "Antigravity (AI source review)",
+    "reviewedDate": "2026-12-14",
+    "method": "OFFICIAL_SOURCE_CROSS_CHECK",
+    "notes": "Parametric blueprint (014-split-borders-and-enclaves / Andorra Non-Schengen Return Trap / cn-multi-entry-schengen-clears-andorra) cross-checked against live official government publications on 2026-12-14; not independent human or legal advice."
+  },
+  "difficulty": "EASY",
+  "ruleSnapshotId": "weird-cases-2026-12-14-v1",
+  "travelDate": "2026-12-14",
+  "itinerary": [
+    {
+      "from": "LGW",
+      "to": "BCN",
+      "destinationCountry": "ES",
+      "transit": "LANDSIDE",
+      "separateTicket": false,
+      "scheduledDeparture": "2026-12-14T10:15:00Z"
+    },
+    {
+      "from": "BCN",
+      "transportMode": "GROUND",
+      "to": "ALV",
+      "destinationCountry": "AD",
+      "transit": "LANDSIDE",
+      "separateTicket": true
+    },
+    {
+      "from": "ALV",
+      "transportMode": "GROUND",
+      "to": "BCN",
+      "destinationCountry": "ES",
+      "transit": "NONE",
+      "separateTicket": true
+    }
+  ],
+  "passenger": {
+    "displayName": "Chen He",
+    "nationality": "CN"
+  },
+  "assumptions": [
+    "Passenger’s return flight out of BCN falls well within the visa validity window."
+  ],
+  "documents": [
+    {
+      "id": "passport",
+      "type": "PASSPORT",
+      "issuingCountry": "CN",
+      "holder": "Chen He",
+      "validFrom": "2022-04-01",
+      "validUntil": "2032-04-01",
+      "attributes": {
+        "number": "CN-SYN-BRD009-01",
+        "passportKind": "ORDINARY",
+        "biometric": true
+      }
+    },
+    {
+      "id": "fr-visa",
+      "type": "VISA",
+      "issuingCountry": "FR",
+      "holder": "Chen He",
+      "validFrom": "2026-10-01",
+      "validUntil": "2027-04-01",
+      "attributes": {
+        "number": "FR-SYN-BRD009-V1",
+        "category": "Schengen Short-Stay Visa (Type C — Multiple Entry)",
+        "destinationCountry": "FR",
+        "entriesRemaining": 99
+      }
+    }
+  ],
+  "initiallyPresentedDocumentIds": ["passport"],
+  "clues": [
+    "I’m flying to Barcelona, taking the coach up to Andorra for ski meetings, and coming back to Barcelona airport—I made sure to apply for a multiple-entry Schengen visa."
+  ],
+  "questions": [
+    {
+      "id": "ask-schengen",
+      "label": "Inspect the Schengen visa entry count and validity",
+      "response": "Here is my valid multiple-entry French Schengen Category C visa.",
+      "revealsDocumentIds": ["fr-visa"],
+      "justified": true,
+      "kind": "PASSENGER"
+    }
+  ],
+  "resolution": {
+    "expectedDecision": "CHECK_IN",
+    "paths": [
+      {
+        "id": "primary-path",
+        "requiredDocumentIds": ["passport", "fr-visa"],
+        "requiredQuestionIds": ["ask-schengen"]
+      }
+    ]
+  },
+  "rationale": "Crossing into non-Schengen Andorra exits the Schengen Area, so returning to Barcelona requires a second Schengen entry. The valid multiple-entry Schengen visa satisfies both entry and re-entry.",
+  "ruleIds": ["wc-ad-andorra-return"]
+}

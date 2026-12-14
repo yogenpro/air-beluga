@@ -1,0 +1,89 @@
+{
+  "id": "brd-014",
+  "version": 1,
+  "title": "Cyprus Non-Schengen EU Equivalency: Single-entry French Schengen C visa is explicitly NOT accepted under Cyprus’s Schengen equivalency (requires double or multiple entry)",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-14 against primary government publications. Generated deterministically from a reviewed parametric rule blueprint; Air Beluga, passengers, documents and operational checks are fictional.",
+  "review": {
+    "reviewer": "Antigravity (AI source review)",
+    "reviewedDate": "2026-12-14",
+    "method": "OFFICIAL_SOURCE_CROSS_CHECK",
+    "notes": "Parametric blueprint (014-split-borders-and-enclaves / Cyprus Non-Schengen EU Equivalency / in-single-entry-schengen-rejected-cyprus) cross-checked against live official government publications on 2026-12-14; not independent human or legal advice."
+  },
+  "difficulty": "MEDIUM",
+  "ruleSnapshotId": "weird-cases-2026-12-14-v1",
+  "travelDate": "2026-12-14",
+  "itinerary": [
+    {
+      "from": "LGW",
+      "to": "LCA",
+      "destinationCountry": "CY",
+      "transit": "NONE",
+      "separateTicket": false,
+      "scheduledDeparture": "2026-12-14T10:15:00Z"
+    }
+  ],
+  "passenger": {
+    "displayName": "Divya Menon",
+    "nationality": "IN"
+  },
+  "assumptions": [
+    "Passenger holds no Cyprus national visa and no EU/Schengen residence card."
+  ],
+  "documents": [
+    {
+      "id": "passport",
+      "type": "PASSPORT",
+      "issuingCountry": "IN",
+      "holder": "Divya Menon",
+      "validFrom": "2021-10-01",
+      "validUntil": "2031-10-01",
+      "attributes": {
+        "number": "IN-SYN-BRD014-01",
+        "passportKind": "ORDINARY",
+        "biometric": true
+      }
+    },
+    {
+      "id": "fr-visa",
+      "type": "VISA",
+      "issuingCountry": "FR",
+      "holder": "Divya Menon",
+      "validFrom": "2026-12-01",
+      "validUntil": "2027-01-31",
+      "attributes": {
+        "number": "FR-SYN-BRD014-V1",
+        "category": "Schengen Short-Stay Visa (Type C — SINGLE ENTRY)",
+        "destinationCountry": "FR",
+        "entriesRemaining": 1,
+        "status": "Number of entries: 01 (Single Entry)"
+      }
+    }
+  ],
+  "initiallyPresentedDocumentIds": ["passport", "fr-visa"],
+  "clues": [
+    "I heard Cyprus lets Indian tourists in with a Schengen visa—mine is unused and valid until the end of January!"
+  ],
+  "questions": [
+    {
+      "id": "ask-other-visa",
+      "label": "Ask whether the passenger holds a Cyprus national visa, double/multi-entry Schengen visa, or EU residence card",
+      "response": "No national Cyprus visa and no EU residence card—just this single-entry French Schengen visa.",
+      "revealsDocumentIds": [],
+      "justified": true,
+      "kind": "PASSENGER"
+    }
+  ],
+  "resolution": {
+    "expectedDecision": "DENY",
+    "paths": [
+      {
+        "id": "primary-path",
+        "requiredDocumentIds": ["passport", "fr-visa"],
+        "requiredQuestionIds": ["ask-other-visa"]
+      }
+    ]
+  },
+  "rationale": "Cyprus’s Schengen equivalency applies ONLY to double- or multiple-entry Category C Schengen visas (or Schengen residence permits). A single-entry Schengen visa is not accepted for entry to Larnaca.",
+  "ruleIds": ["wc-cy-schengen-equiv"]
+}

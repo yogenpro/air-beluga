@@ -210,6 +210,22 @@ describe('country and form document designs', () => {
     ).toBe('us-esta-record');
     expect(
       getDocumentDesign(
+        sample('ELECTRONIC_AUTHORIZATION', 'GB', { documentCode: 'UK-ETA' }),
+      )?.id,
+    ).toBe('gb-eta-record');
+    expect(
+      getDocumentDesign(sample('VISA', 'GB', { documentCode: 'UK-BIVS' }))?.id,
+    ).toBe('gb-bivs-visa');
+    expect(
+      getDocumentDesign(sample('VISA', 'GB', { documentCode: 'OTHER' })),
+    ).toBeUndefined();
+    for (const issuer of ['CA', 'CY', 'HK', 'JP', 'US']) {
+      expect(getDocumentDesign(sample('ONWARD_TICKET', issuer))?.id).toBe(
+        `${issuer.toLowerCase()}-onward-ticket`,
+      );
+    }
+    expect(
+      getDocumentDesign(
         sample('ELECTRONIC_AUTHORIZATION', 'US', { documentCode: 'UNKNOWN' }),
       ),
     ).toBeUndefined();
