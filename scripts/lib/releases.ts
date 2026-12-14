@@ -26,6 +26,7 @@ export async function freezeRelease(
     if ((await readFile(target, 'utf8')) !== bytes)
       throw new Error(
         'A frozen release cannot be overwritten. Bump contentVersion and freeze a new release.',
+        { cause: error },
       );
   }
   return {

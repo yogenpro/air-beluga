@@ -8,6 +8,15 @@ updates:
       interval: daily
     versioning-strategy: increase
     open-pull-requests-limit: 10
+    ignore:
+      # Keep @types/node aligned with the Node 24 runtime in CI and package engines.
+      - dependency-name: '@types/node'
+        update-types:
+          - version-update:semver-major
+      # typescript-eslint 8.x caps TypeScript support at <6.1.0; revisit when TS 7 is supported.
+      - dependency-name: 'typescript'
+        versions:
+          - '>=7.0.0'
     groups:
       npm-minor-and-patch:
         patterns:
