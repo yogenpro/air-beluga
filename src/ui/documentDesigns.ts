@@ -6,6 +6,7 @@ export type DesignLayout =
   | 'uk-residence-card'
   | 'us-residence-card'
   | 'ca-residence-card'
+  | 'eu-residence-card'
   | 'uk-status-record'
   | 'visa-sticker'
   | 'japan-visa'
@@ -90,6 +91,18 @@ const passports: Partial<Record<string, DocumentDesign>> = {
     'maple-leaf',
     ['https://www.consilium.europa.eu/prado/en/CAN-AO-05001/index.html'],
   ),
+  CL: design(
+    'cl-passport',
+    'CL',
+    'REPÚBLICA DE CHILE',
+    'Pasaporte / Passport',
+    'passport',
+    '#6d2d3b',
+    '#f4edf0',
+    '#cfb7c2',
+    'andes-condor',
+    ['https://www.consilium.europa.eu/prado/en/prado-documents/CHL/index.html'],
+  ),
   CN: design(
     'cn-passport',
     'CN',
@@ -103,6 +116,18 @@ const passports: Partial<Record<string, DocumentDesign>> = {
     ['https://www.consilium.europa.eu/prado/en/CHN-AO-05001/index.html'],
     undefined,
     '中华人民共和国 / 护照',
+  ),
+  FM: design(
+    'fm-passport',
+    'FM',
+    'FEDERATED STATES OF MICRONESIA',
+    'Passport',
+    'passport',
+    '#2a5d7c',
+    '#ebf4f7',
+    '#b1d3df',
+    'coral-stars',
+    ['https://www.consilium.europa.eu/prado/en/prado-documents/FSM/index.html'],
   ),
   FR: design(
     'fr-passport',
@@ -127,6 +152,20 @@ const passports: Partial<Record<string, DocumentDesign>> = {
     '#bdc2d0',
     'royal-arms',
     ['https://www.consilium.europa.eu/prado/en/prado-documents/GBR/index.html'],
+  ),
+  HK: design(
+    'hk-passport',
+    'HK',
+    'HONG KONG SAR, CHINA',
+    'Passport',
+    'passport',
+    '#284d69',
+    '#edf4f2',
+    '#b7d2cd',
+    'bauhinia',
+    [
+      'https://www.immd.gov.hk/eng/service/travel_document/apply_for_hksar_passport.html',
+    ],
   ),
   ID: design(
     'id-passport',
@@ -153,6 +192,32 @@ const passports: Partial<Record<string, DocumentDesign>> = {
     ['https://www.consilium.europa.eu/prado/en/prado-documents/IND/index.html'],
     undefined,
     'भारत गणराज्य / पासपोर्ट',
+  ),
+  JP: design(
+    'jp-passport',
+    'JP',
+    'JAPAN',
+    'Passport',
+    'passport',
+    '#7c2f3f',
+    '#f5eef0',
+    '#d8bcc4',
+    'cherry-blossom',
+    ['https://www.mofa.go.jp/ca/pss/page22e_000925.html'],
+    undefined,
+    '日本国旅券',
+  ),
+  PW: design(
+    'pw-passport',
+    'PW',
+    'REPUBLIC OF PALAU',
+    'Passport',
+    'passport',
+    '#1f5f73',
+    '#eaf5f4',
+    '#b4d6d1',
+    'lagoon-moon',
+    ['https://www.consilium.europa.eu/prado/en/prado-documents/PLW/index.html'],
   ),
   RO: design(
     'ro-passport',
@@ -233,6 +298,46 @@ const visas: Partial<Record<string, DocumentDesign>> = {
     'maple-leaf',
     [canadaDocuments],
   ),
+  CL: design(
+    'cl-visa',
+    'CL',
+    'REPÚBLICA DE CHILE',
+    'Consular Visa',
+    'visa-sticker',
+    '#524778',
+    '#f1ebf4',
+    '#c6bdd6',
+    'andes-condor',
+    ['https://serviciomigraciones.cl/'],
+  ),
+  DK: design(
+    'dk-visa',
+    'DK',
+    'KINGDOM OF DENMARK',
+    'Visa / Visum',
+    'visa-sticker',
+    '#7c3747',
+    '#f7ece9',
+    '#d8b8be',
+    'nordic-wave',
+    [
+      'https://www.nyidanmark.dk/en-GB/You-want-to-apply/Short-stay-visa/Visa-to-the-Faroe-Island-or-Greenland',
+    ],
+  ),
+  FR: design(
+    'fr-visa',
+    'FR',
+    'RÉPUBLIQUE FRANÇAISE',
+    'Visa',
+    'visa-sticker',
+    '#364f78',
+    '#edf0f6',
+    '#bbc6da',
+    'hexagon',
+    [
+      'https://www.diplomatie.gouv.fr/en/services-to-foreigners/visiting-france',
+    ],
+  ),
   GB: design(
     'gb-visa',
     'GB',
@@ -259,6 +364,20 @@ const visas: Partial<Record<string, DocumentDesign>> = {
     ['https://www.mofa.go.jp/j_info/visit/visa/'],
     undefined,
     '日本国査証',
+  ),
+  NO: design(
+    'no-visa',
+    'NO',
+    'KINGDOM OF NORWAY',
+    'Schengen Visa / Visum',
+    'visa-sticker',
+    '#3a5378',
+    '#ecf0f6',
+    '#bbc7da',
+    'nordic-fjord',
+    [
+      'https://www.udi.no/en/want-to-apply/visit-and-holiday/visitors-visa-to-norway/',
+    ],
   ),
   SG: design(
     'sg-visa',
@@ -469,7 +588,146 @@ const labReport = design(
   [],
   'Fictional laboratory · training specimen',
 );
+const nlCaribbeanVisa = design(
+  'nl-caribbean-visa',
+  'NL',
+  'KINGDOM OF THE NETHERLANDS',
+  'Caribbean Visa',
+  'visa-sticker',
+  '#355c78',
+  '#f6efe5',
+  '#cfbda5',
+  'delft-tulip',
+  ['https://www.netherlandsworldwide.nl/caribbean-visa'],
+  'Caribbean territories only · fictional training specimen',
+);
+
+const euResidenceCards: Partial<Record<string, DocumentDesign>> = {
+  DK: design(
+    'dk-residence-card',
+    'DK',
+    'KINGDOM OF DENMARK',
+    'Residence Permit',
+    'eu-residence-card',
+    '#59447a',
+    '#f1ebf4',
+    '#c9bad9',
+    'nordic-wave',
+    ['https://www.consilium.europa.eu/prado/en/prado-documents/DNK/index.html'],
+    'Schengen residence permit · fictional training specimen',
+    'Opholdskort',
+  ),
+  NL: design(
+    'nl-residence-card',
+    'NL',
+    'KINGDOM OF THE NETHERLANDS',
+    'Residence Permit',
+    'eu-residence-card',
+    '#435582',
+    '#eef0f7',
+    '#bec6dc',
+    'delft-tulip',
+    ['https://www.consilium.europa.eu/prado/en/prado-documents/NLD/index.html'],
+    'Schengen residence permit · fictional training specimen',
+    'Verblijfsvergunning',
+  ),
+};
+
+const codedAuthorizations: Partial<Record<string, DocumentDesign>> = {
+  'SH:AC-EVISA': design(
+    'sh-ascension-evisa',
+    'SH',
+    'ASCENSION ISLAND GOVERNMENT',
+    'Ascension e-Visa',
+    'eta-record',
+    '#2e546d',
+    '#f4f6f4',
+    '#bfd0d8',
+    'atlantic-turtle',
+    ['https://www.ascension-visas.com/'],
+    'Electronic entry permit · fictional training specimen',
+  ),
+  'AQ:AT-PERMIT': design(
+    'aq-treaty-permit',
+    'AQ',
+    'ANTARCTIC TREATY EXPEDITION',
+    'Operator Permit',
+    'hk-registration',
+    '#285c75',
+    '#eff7f8',
+    '#b8d5de',
+    'glacier-aurora',
+    ['https://www.ats.aq/e/protocol.html'],
+    'Environmental authorization · fictional training specimen',
+  ),
+  'US:G-CNMI-ETA': design(
+    'us-gcnmi-eta',
+    'US',
+    'U.S. CUSTOMS & BORDER PROTECTION',
+    'Guam-CNMI eTA',
+    'eta-record',
+    '#2d4e78',
+    '#f4f7f9',
+    '#b8cde0',
+    'eagle',
+    ['https://g-cnmi-eta.cbp.dhs.gov/'],
+    'Guam & CNMI only · fictional training specimen',
+  ),
+  'US:EVS-TAP': design(
+    'us-evs-tap-notice',
+    'US',
+    'U.S. CBP · CNMI PROGRAM',
+    'EVS-TAP Notice',
+    'arrival-receipt',
+    '#85443a',
+    '#faf4ee',
+    '#dec2b8',
+    'eagle',
+    ['https://www.dhs.gov/travel-document-requirements'],
+    'Suspended CNMI program notice · fictional training specimen',
+  ),
+  'US:US-ESTA': design(
+    'us-esta-record',
+    'US',
+    'U.S. CUSTOMS & BORDER PROTECTION',
+    'ESTA Carrier Status',
+    'eta-record',
+    '#2a4d74',
+    '#f2f5f9',
+    '#bac9de',
+    'eagle',
+    ['https://www.cbp.gov/travel/international-visitors/esta'],
+    'Carrier status record · fictional training specimen',
+  ),
+};
+
 const tickets: Partial<Record<string, DocumentDesign>> = {
+  CL: design(
+    'cl-onward-ticket',
+    'CL',
+    'FICTIONAL AIRLINE',
+    'Onward Ticket',
+    'ticket',
+    '#5e384b',
+    '#f7f0ed',
+    '#d9c1cb',
+    'flight-path',
+    [],
+    'Fictional airline booking · training specimen',
+  ),
+  FK: design(
+    'fk-onward-ticket',
+    'FK',
+    'FICTIONAL AIRLINE',
+    'Onward Ticket',
+    'ticket',
+    '#2f5370',
+    '#f2f5f7',
+    '#bfd0de',
+    'flight-path',
+    [],
+    'Fictional airline booking · training specimen',
+  ),
   GB: design(
     'gb-onward-ticket',
     'GB',
@@ -483,6 +741,19 @@ const tickets: Partial<Record<string, DocumentDesign>> = {
     [],
     'Fictional airline booking · training specimen',
   ),
+  NO: design(
+    'no-onward-ticket',
+    'NO',
+    'FICTIONAL AIRLINE',
+    'Onward Ticket',
+    'ticket',
+    '#344e70',
+    '#f3f4f8',
+    '#c0cadc',
+    'flight-path',
+    [],
+    'Fictional airline booking · training specimen',
+  ),
   SG: design(
     'sg-onward-ticket',
     'SG',
@@ -492,6 +763,19 @@ const tickets: Partial<Record<string, DocumentDesign>> = {
     '#774550',
     '#f8efdf',
     '#dec8bd',
+    'flight-path',
+    [],
+    'Fictional airline booking · training specimen',
+  ),
+  SX: design(
+    'sx-onward-ticket',
+    'SX',
+    'FICTIONAL AIRLINE',
+    'Onward Ticket',
+    'ticket',
+    '#2c626d',
+    '#f2f8f7',
+    '#b8d8d6',
     'flight-path',
     [],
     'Fictional airline booking · training specimen',
@@ -511,6 +795,7 @@ export function getDocumentDesign(
 ): DocumentDesign | undefined {
   const country = document.issuingCountry;
   const code = document.attributes.documentCode;
+  const codedAuthKey = code ? `${country}:${code}` : '';
   // New forms must be reviewed explicitly, even for an already supported issuer.
   if (
     code !== undefined &&
@@ -523,6 +808,20 @@ export function getDocumentDesign(
       country === 'US' &&
       document.type === 'RESIDENCE_PERMIT' &&
       code === 'I-551'
+    ) &&
+    !(
+      ['DK', 'NL'].includes(country) &&
+      document.type === 'RESIDENCE_PERMIT' &&
+      code === 'EU-RP'
+    ) &&
+    !(
+      country === 'NL' &&
+      document.type === 'VISA' &&
+      code === 'CARIBBEAN-VISA'
+    ) &&
+    !(
+      document.type === 'ELECTRONIC_AUTHORIZATION' &&
+      Object.hasOwn(codedAuthorizations, codedAuthKey)
     )
   )
     return undefined;
@@ -530,8 +829,10 @@ export function getDocumentDesign(
     case 'PASSPORT':
       return lookup(passports, country);
     case 'VISA':
+      if (country === 'NL' && code === 'CARIBBEAN-VISA') return nlCaribbeanVisa;
       return lookup(visas, country);
     case 'RESIDENCE_PERMIT':
+      if (code === 'EU-RP') return lookup(euResidenceCards, country);
       if (
         country === 'GB' &&
         document.attributes.category ===
@@ -564,6 +865,7 @@ export function getDocumentDesign(
         ? lookup(travelBooklets, document.attributes.documentCode)
         : undefined;
     case 'ELECTRONIC_AUTHORIZATION':
+      if (code) return lookup(codedAuthorizations, codedAuthKey);
       return lookup(authorizations, country);
     case 'STUDY_PERMIT':
       return country === 'CA' ? studyPermit : undefined;

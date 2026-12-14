@@ -1,0 +1,96 @@
+{
+  "id": "car-003",
+  "version": 1,
+  "title": "Dutch Caribbean visa presented for Paris (CDG)",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-09. Fictional passenger, itinerary clocks and synthetic identifiers.",
+  "review": {
+    "reviewer": "Antigravity (AI source review)",
+    "reviewedDate": "2026-12-09",
+    "method": "Cross-checked NetherlandsWorldwide Caribbean visa limitations and French Schengen entry rules.",
+    "notes": "A Kingdom of the Netherlands Caribbean Visa is valid ONLY for the Caribbean territories and explicitly never authorizes entry into Schengen Europe (Paris CDG)."
+  },
+  "difficulty": "EASY",
+  "ruleSnapshotId": "weird-corridors-rules-2026-12-09-v1",
+  "travelDate": "2026-12-09",
+  "itinerary": [
+    {
+      "from": "SAB",
+      "scheduledDeparture": "2026-12-09T16:10:00Z",
+      "to": "SXM",
+      "destinationCountry": "SX",
+      "transit": "LANDSIDE",
+      "separateTicket": false
+    },
+    {
+      "from": "SXM",
+      "to": "CDG",
+      "destinationCountry": "FR",
+      "transit": "NONE",
+      "separateTicket": false
+    }
+  ],
+  "passenger": {
+    "displayName": "Sari Wulandari",
+    "nationality": "ID"
+  },
+  "assumptions": [
+    "Tourist stay in Paris for five nights; hotel and return ticket to Jakarta are confirmed."
+  ],
+  "documents": [
+    {
+      "id": "passport",
+      "type": "PASSPORT",
+      "issuingCountry": "ID",
+      "holder": "Sari Wulandari",
+      "validFrom": "2024-01-10",
+      "validUntil": "2029-01-10",
+      "attributes": {
+        "passportKind": "ORDINARY",
+        "biometric": true,
+        "number": "ID-SYNTHETIC-833"
+      }
+    },
+    {
+      "id": "caribbean-visa",
+      "type": "VISA",
+      "issuingCountry": "NL",
+      "holder": "Sari Wulandari",
+      "validFrom": "2026-11-01",
+      "validUntil": "2027-05-01",
+      "attributes": {
+        "documentCode": "CARIBBEAN-VISA",
+        "category": "Caribbean Visa — Kingdom of the Netherlands (Not valid for Schengen)",
+        "destinationCountry": "SX",
+        "entriesRemaining": 99,
+        "linkedPassportNumber": "ID-SYNTHETIC-833"
+      }
+    }
+  ],
+  "initiallyPresentedDocumentIds": ["passport", "caribbean-visa"],
+  "clues": [
+    "My visa was issued by the Kingdom of the Netherlands and is valid until May, so I booked the evening flight from Sint Maarten up to Paris for a long weekend."
+  ],
+  "questions": [
+    {
+      "id": "ask-schengen-visa-cdg",
+      "label": "Ask if she holds a separate Schengen visa or Schengen residence permit for Paris (CDG)",
+      "response": "Sari confirms she has only this Dutch Caribbean Visa and holds no Schengen visa or European residence permit.",
+      "revealsDocumentIds": [],
+      "justified": true,
+      "kind": "PASSENGER"
+    }
+  ],
+  "resolution": {
+    "expectedDecision": "DENY",
+    "paths": [
+      {
+        "id": "caribbean-visa-not-schengen",
+        "requiredDocumentIds": ["passport", "caribbean-visa"],
+        "requiredQuestionIds": ["ask-schengen-visa-cdg"]
+      }
+    ]
+  },
+  "rationale": "Although issued by the Kingdom of the Netherlands, a Dutch Caribbean Visa covers only the Caribbean parts of the Kingdom and never authorizes entry into the Schengen Area. Without a valid Schengen visa or Schengen residence permit, Sari cannot be boarded for Paris (CDG).",
+  "ruleIds": ["cor-sx-dutch-carib", "cor-fr-schengen"]
+}

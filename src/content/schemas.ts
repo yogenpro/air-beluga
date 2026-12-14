@@ -281,6 +281,15 @@ export const StageSchema = z
       })
       .strict()
       .optional(),
+    corridor: z
+      .object({
+        series: text,
+        tagline: text,
+        stops: z.array(airport).min(1),
+        sources: z.array(SourceSchema).min(1),
+      })
+      .strict()
+      .optional(),
     historical: z.boolean().optional(),
     flightLabel: text,
     scheduledDeparture: z.iso.datetime(),
@@ -303,6 +312,10 @@ export const DailyPoolSchema = z
   .object({
     id,
     stageId: id.optional(),
+    stageIds: ids.min(2).optional(),
+    title: text.optional(),
+    flightLabel: text.optional(),
+    tutorial: text.optional(),
     verificationStatus: VerificationSchema,
     notice: text,
     dailyAlgorithmVersion: z.literal('fnv1a32-mulberry32-v1'),

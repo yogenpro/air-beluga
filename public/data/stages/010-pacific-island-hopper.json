@@ -1,0 +1,29 @@
+{
+  "id": "010-pacific-island-hopper",
+  "title": "Pacific Island Hopper",
+  "departureAirport": "ROR",
+  "airline": "Air Beluga",
+  "corridor": {
+    "series": "Weird Corridors",
+    "tagline": "Guam-CNMI territorial caps, suspended EVS-TAP, and Compact of Free Association passports.",
+    "stops": ["GUM", "SPN", "MAJ", "HNL"],
+    "sources": [
+      {
+        "url": "https://g-cnmi-eta.cbp.dhs.gov/",
+        "publisher": "U.S. Customs and Border Protection (CBP)",
+        "verifiedDate": "2026-12-09"
+      },
+      {
+        "url": "https://www.uscis.gov/sites/default/files/document/fact-sheets/FactSheetVerifyFASCitizens.pdf",
+        "publisher": "U.S. Citizenship and Immigration Services (USCIS)",
+        "verifiedDate": "2026-12-09"
+      }
+    ]
+  },
+  "flightLabel": "Air Beluga · ROR (Palau) → GUM → SPN / MAJ → HNL (Honolulu)",
+  "scheduledDeparture": "2026-12-09T04:00:00Z",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-09. Part of the Weird Corridors series. Air Beluga, passengers, documents and operational checks are fictional; the Pacific Island Hopper inspires the geography.",
+  "caseIds": ["pac-001", "pac-002", "pac-003", "pac-004"],
+  "tutorial": "You are checking in at Koror, Palau (ROR) for flights hopping across Guam, Saipan, Majuro and Honolulu. Watch the boundary between Guam-CNMI territorial waivers, suspended CNMI programs, global ESTA and Compact of Free Association passports. Travel date: 9 December 2026."
+}

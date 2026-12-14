@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": "airline-networks-2026-11-03-v4",
+  "contentVersion": "weird-corridors-2026-12-09-v5",
   "scoring": {
     "correctDecision": 100,
     "appropriateInquiry": 15,
@@ -27,6 +27,10 @@
     {
       "id": "network-rules-2026-11-03-v1",
       "path": "rules/networks-2026-11-03-v1.json"
+    },
+    {
+      "id": "weird-corridors-rules-2026-12-09-v1",
+      "path": "rules/weird-corridors-2026-12-09-v1.json"
     }
   ],
   "cases": [
@@ -301,6 +305,70 @@
     {
       "id": "sq-008",
       "path": "scenarios/sq-008.json"
+    },
+    {
+      "id": "sa-001",
+      "path": "scenarios/sa-001.json"
+    },
+    {
+      "id": "sa-002",
+      "path": "scenarios/sa-002.json"
+    },
+    {
+      "id": "sa-003",
+      "path": "scenarios/sa-003.json"
+    },
+    {
+      "id": "sa-004",
+      "path": "scenarios/sa-004.json"
+    },
+    {
+      "id": "arc-001",
+      "path": "scenarios/arc-001.json"
+    },
+    {
+      "id": "arc-002",
+      "path": "scenarios/arc-002.json"
+    },
+    {
+      "id": "arc-003",
+      "path": "scenarios/arc-003.json"
+    },
+    {
+      "id": "arc-004",
+      "path": "scenarios/arc-004.json"
+    },
+    {
+      "id": "pac-001",
+      "path": "scenarios/pac-001.json"
+    },
+    {
+      "id": "pac-002",
+      "path": "scenarios/pac-002.json"
+    },
+    {
+      "id": "pac-003",
+      "path": "scenarios/pac-003.json"
+    },
+    {
+      "id": "pac-004",
+      "path": "scenarios/pac-004.json"
+    },
+    {
+      "id": "car-001",
+      "path": "scenarios/car-001.json"
+    },
+    {
+      "id": "car-002",
+      "path": "scenarios/car-002.json"
+    },
+    {
+      "id": "car-003",
+      "path": "scenarios/car-003.json"
+    },
+    {
+      "id": "car-004",
+      "path": "scenarios/car-004.json"
     }
   ],
   "stages": [
@@ -331,6 +399,22 @@
     {
       "id": "007-lhr-singapore-network",
       "path": "stages/007-lhr-singapore-network.json"
+    },
+    {
+      "id": "008-south-atlantic-antarctica",
+      "path": "stages/008-south-atlantic-antarctica.json"
+    },
+    {
+      "id": "009-arctic-treaty-corridor",
+      "path": "stages/009-arctic-treaty-corridor.json"
+    },
+    {
+      "id": "010-pacific-island-hopper",
+      "path": "stages/010-pacific-island-hopper.json"
+    },
+    {
+      "id": "011-split-island-caribbean",
+      "path": "stages/011-split-island-caribbean.json"
     }
   ],
   "dailyPools": [
@@ -357,6 +441,14 @@
     {
       "id": "sq-network-pool-v1",
       "path": "daily/sq-network-pool-v1.json"
+    },
+    {
+      "id": "polar-corridors-pool-v1",
+      "path": "daily/polar-corridors-pool-v1.json"
+    },
+    {
+      "id": "island-corridors-pool-v1",
+      "path": "daily/island-corridors-pool-v1.json"
     }
   ]
 }

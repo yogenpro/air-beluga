@@ -1,0 +1,124 @@
+{
+  "id": "arc-001",
+  "version": 1,
+  "title": "The Svalbard single-entry Schengen return trap",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-09. Fictional passenger, itinerary clocks and synthetic identifiers.",
+  "review": {
+    "reviewer": "Antigravity (AI source review)",
+    "reviewedDate": "2026-12-09",
+    "method": "Cross-checked Norwegian Directorate of Immigration (UDI) Svalbard visa rules and Governor of Svalbard entry guidance.",
+    "notes": "Svalbard is visa-free under the 1920 Treaty but outside Schengen; flying Oslo-Longyearbyen exits Schengen, so a single-entry Schengen visa with zero entries remaining cannot authorize the booked return leg back into Oslo."
+  },
+  "difficulty": "MEDIUM",
+  "ruleSnapshotId": "weird-corridors-rules-2026-12-09-v1",
+  "travelDate": "2026-12-09",
+  "itinerary": [
+    {
+      "from": "KEF",
+      "scheduledDeparture": "2026-12-09T09:15:00Z",
+      "to": "OSL",
+      "destinationCountry": "NO",
+      "transit": "LANDSIDE",
+      "separateTicket": false
+    },
+    {
+      "from": "OSL",
+      "to": "LYR",
+      "destinationCountry": "SJ",
+      "transit": "LANDSIDE",
+      "separateTicket": false
+    },
+    {
+      "from": "LYR",
+      "to": "OSL",
+      "destinationCountry": "NO",
+      "transit": "NONE",
+      "separateTicket": false
+    }
+  ],
+  "passenger": {
+    "displayName": "Rohan Deshmukh",
+    "nationality": "IN"
+  },
+  "assumptions": [
+    "Rohan entered the Schengen Area in Iceland using his single-entry visa, leaving zero unused entries on that sticker.",
+    "Accommodation in Longyearbyen and funds are verified."
+  ],
+  "documents": [
+    {
+      "id": "passport",
+      "type": "PASSPORT",
+      "issuingCountry": "IN",
+      "holder": "Rohan Deshmukh",
+      "validFrom": "2022-04-01",
+      "validUntil": "2032-04-01",
+      "attributes": {
+        "passportKind": "ORDINARY",
+        "biometric": true,
+        "number": "IN-SYNTHETIC-811"
+      }
+    },
+    {
+      "id": "schengen-visa",
+      "type": "VISA",
+      "issuingCountry": "NO",
+      "holder": "Rohan Deshmukh",
+      "validFrom": "2026-12-01",
+      "validUntil": "2026-12-30",
+      "attributes": {
+        "category": "Schengen States (Type C · Single Entry — used on Schengen arrival)",
+        "destinationCountry": "NO",
+        "entriesRemaining": 0,
+        "linkedPassportNumber": "IN-SYNTHETIC-811"
+      }
+    },
+    {
+      "id": "return-ticket",
+      "type": "ONWARD_TICKET",
+      "issuingCountry": "NO",
+      "holder": "Rohan Deshmukh",
+      "validFrom": "2026-12-09",
+      "validUntil": "2026-12-15",
+      "attributes": {
+        "category": "Confirmed return itinerary LYR → OSL on 14 Dec 2026",
+        "bookingReference": "AB-LYR-811",
+        "destinationCountry": "NO"
+      }
+    }
+  ],
+  "initiallyPresentedDocumentIds": ["passport", "schengen-visa"],
+  "clues": [
+    "I read that Svalbard is visa-free for every nationality, so I'm flying up to Longyearbyen for four days and then flying straight back to Oslo on my existing Norwegian Schengen visa."
+  ],
+  "questions": [
+    {
+      "id": "check-return-booking",
+      "label": "Inspect booked return itinerary from Svalbard to mainland Norway",
+      "response": "Rohan hands over his confirmed return ticket from Longyearbyen (LYR) back into Oslo (OSL) four days later, confirming he must re-enter the Schengen Area.",
+      "revealsDocumentIds": ["return-ticket"],
+      "justified": true,
+      "kind": "PASSENGER"
+    },
+    {
+      "id": "ask-second-entry",
+      "label": "Ask if he holds a double/multiple-entry Schengen visa or Schengen residence permit",
+      "response": "He confirms this single-entry Schengen visa is his only European permission—already used to enter Schengen in Iceland—and he holds no Schengen residence permit.",
+      "revealsDocumentIds": [],
+      "justified": true,
+      "kind": "PASSENGER"
+    }
+  ],
+  "resolution": {
+    "expectedDecision": "DENY",
+    "paths": [
+      {
+        "id": "single-entry-svalbard-trap",
+        "requiredDocumentIds": ["passport", "schengen-visa", "return-ticket"],
+        "requiredQuestionIds": ["check-return-booking", "ask-second-entry"]
+      }
+    ]
+  },
+  "rationale": "Although Svalbard itself is visa-free under the 1920 Treaty, it sits outside the Schengen Area. Flying Oslo → Longyearbyen exits Schengen, and Rohan's single-entry Schengen visa has 0 entries remaining—making him ineligible to re-enter mainland Norway on his booked return flight. UDI requires at least a double-entry Schengen visa (or Schengen residence permit).",
+  "ruleIds": ["cor-sj-svalbard", "cor-no-schengen"]
+}

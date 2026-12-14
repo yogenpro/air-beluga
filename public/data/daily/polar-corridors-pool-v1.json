@@ -1,0 +1,35 @@
+{
+  "id": "polar-corridors-pool-v1",
+  "stageIds": ["008-south-atlantic-antarctica", "009-arctic-treaty-corridor"],
+  "title": "Polar & sub-Antarctic corridors",
+  "flightLabel": "Air Beluga · Weird Corridors (HLE & KEF remote desks)",
+  "tutorial": "Work a mixed remote-desk queue across Saint Helena / Antarctica and Arctic treaty hubs. Check airside versus landside territory stops, Svalbard Schengen return entries, and Greenland or Faroe endorsements.",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-09 against official territorial, treaty and national immigration guidance. Air Beluga, passengers, documents and operational checks are fictional; no affiliation or independent human review is claimed.",
+  "dailyAlgorithmVersion": "fnv1a32-mulberry32-v1",
+  "caseIds": [
+    "sa-001",
+    "sa-002",
+    "sa-003",
+    "sa-004",
+    "arc-001",
+    "arc-002",
+    "arc-003",
+    "arc-004"
+  ],
+  "count": 6,
+  "difficulty": {
+    "EASY": {
+      "min": 1,
+      "max": 2
+    },
+    "MEDIUM": {
+      "min": 3,
+      "max": 3
+    },
+    "HARD": {
+      "min": 1,
+      "max": 2
+    }
+  }
+}

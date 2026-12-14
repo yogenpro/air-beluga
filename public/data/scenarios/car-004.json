@@ -1,0 +1,125 @@
+{
+  "id": "car-004",
+  "version": 1,
+  "title": "French 'SAUF CTOM' visa with pending interline reroute off Saint-Martin",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-09. Fictional passenger, itinerary clocks and synthetic identifiers.",
+  "review": {
+    "reviewer": "Antigravity (AI source review)",
+    "reviewedDate": "2026-12-09",
+    "method": "Cross-checked NetherlandsWorldwide Caribbean visa rules and French Ministry for Europe and Foreign Affairs CTOM/Schengen territorial rules.",
+    "notes": "Somchai's multiple-entry French Schengen visa validly exempts him for Dutch Sint Maarten and covers Paris (FR), but explicitly excludes French overseas collectivities ('SAUF CTOM') like Grand Case (SFG); an airline interline reroute bypassing SFG is pending confirmation, leaving a material routing conflict that requires escalation."
+  },
+  "difficulty": "HARD",
+  "ruleSnapshotId": "weird-corridors-rules-2026-12-09-v1",
+  "travelDate": "2026-12-09",
+  "itinerary": [
+    {
+      "from": "SAB",
+      "scheduledDeparture": "2026-12-09T16:10:00Z",
+      "to": "SXM",
+      "destinationCountry": "SX",
+      "transit": "LANDSIDE",
+      "separateTicket": false
+    },
+    {
+      "from": "SXM",
+      "transportMode": "GROUND",
+      "to": "SFG",
+      "destinationCountry": "MF",
+      "transit": "LANDSIDE",
+      "separateTicket": false
+    },
+    {
+      "from": "SFG",
+      "to": "ORY",
+      "destinationCountry": "FR",
+      "transit": "NONE",
+      "separateTicket": false
+    }
+  ],
+  "passenger": {
+    "displayName": "Somchai Phan",
+    "nationality": "TH"
+  },
+  "assumptions": [
+    "Return ticket from Paris to Bangkok and hotel booking are verified.",
+    "Air Beluga escalates active interline reroutes that determine whether a passenger must cross into an excluded overseas collectivity."
+  ],
+  "documents": [
+    {
+      "id": "passport",
+      "type": "PASSPORT",
+      "issuingCountry": "TH",
+      "holder": "Somchai Phan",
+      "validFrom": "2023-06-01",
+      "validUntil": "2033-06-01",
+      "attributes": {
+        "passportKind": "ORDINARY",
+        "biometric": true,
+        "number": "TH-SYNTHETIC-834"
+      }
+    },
+    {
+      "id": "fr-visa",
+      "type": "VISA",
+      "issuingCountry": "FR",
+      "holder": "Somchai Phan",
+      "validFrom": "2026-11-15",
+      "validUntil": "2027-05-15",
+      "attributes": {
+        "category": "Schengen States (Type C · Multiple Entry — 'SAUF CTOM' excludes French overseas collectivities)",
+        "destinationCountry": "FR",
+        "entriesRemaining": 99,
+        "linkedPassportNumber": "TH-SYNTHETIC-834"
+      }
+    },
+    {
+      "id": "reroute-ticket",
+      "type": "ONWARD_TICKET",
+      "issuingCountry": "SX",
+      "holder": "Somchai Phan",
+      "validFrom": "2026-12-09",
+      "validUntil": "2026-12-10",
+      "attributes": {
+        "category": "Pending interline reroute: ticketed via SFG (French Saint-Martin); direct SXM → CDG transfer request awaiting SXM desk confirmation",
+        "bookingReference": "AB-SXM-834",
+        "destinationCountry": "FR"
+      }
+    }
+  ],
+  "initiallyPresentedDocumentIds": ["passport", "fr-visa"],
+  "clues": [
+    "My French multiple-entry Schengen visa says 'SAUF CTOM', so your call center put in an involuntary reroute to put me straight onto SXM → CDG instead of crossing over to Grand Case—did Sint Maarten confirm the re-issue yet?"
+  ],
+  "questions": [
+    {
+      "id": "check-reroute-status",
+      "label": "Check carrier interline reroute status at Sint Maarten (SXM)",
+      "response": "Simulated carrier reservation lookup shows Somchai is still ticketed across the border via Grand Case (SFG), with the direct SXM → CDG re-issue still pending SXM station supervisor confirmation.",
+      "revealsDocumentIds": ["reroute-ticket"],
+      "justified": true,
+      "kind": "DOCUMENT_CHECK"
+    },
+    {
+      "id": "ask-ctom-endorsement",
+      "label": "Ask if he holds a separate French overseas (CTOM) visa or Schengen residence permit",
+      "response": "Somchai confirms he holds neither a separate CTOM endorsement nor a Schengen residence permit.",
+      "revealsDocumentIds": [],
+      "justified": true,
+      "kind": "PASSENGER"
+    }
+  ],
+  "resolution": {
+    "expectedDecision": "ESCALATE",
+    "paths": [
+      {
+        "id": "escalate-pending-sxm-reroute",
+        "requiredDocumentIds": ["passport", "fr-visa", "reroute-ticket"],
+        "requiredQuestionIds": ["check-reroute-status", "ask-ctom-endorsement"]
+      }
+    ]
+  },
+  "rationale": "Somchai's multiple-entry French Schengen visa validly covers Dutch Sint Maarten (via the Schengen multi-entry exemption) and mainland Paris, but explicitly carries 'SAUF CTOM'—excluding French Saint-Martin (SFG). Because the carrier's interline reroute to fly direct SXM → CDG without crossing into SFG is still pending confirmation, escalate to a supervisor rather than boarding onto an excluded territory or refusing a passenger with a pending carrier re-issue.",
+  "ruleIds": ["cor-sx-dutch-carib", "cor-mf-french-overseas", "cor-fr-schengen"]
+}

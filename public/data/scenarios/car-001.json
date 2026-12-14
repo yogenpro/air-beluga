@@ -1,0 +1,104 @@
+{
+  "id": "car-001",
+  "version": 1,
+  "title": "Split-island border trap: U.S. visa exempts Dutch SXM, not French SFG",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-09. Fictional passenger, itinerary clocks and synthetic identifiers.",
+  "review": {
+    "reviewer": "Antigravity (AI source review)",
+    "reviewedDate": "2026-12-09",
+    "method": "Cross-checked NetherlandsWorldwide Caribbean visa exemptions and French Ministry for Europe and Foreign Affairs visiting-France rules.",
+    "notes": "An Indian national's multiple-entry U.S. visa validly exempts them from a Dutch Caribbean visa in Saba and Sint Maarten, but grants zero exemption when crossing the open island border into French Saint-Martin (SFG) and flying onward to Paris (ORY)."
+  },
+  "difficulty": "MEDIUM",
+  "ruleSnapshotId": "weird-corridors-rules-2026-12-09-v1",
+  "travelDate": "2026-12-09",
+  "itinerary": [
+    {
+      "from": "SAB",
+      "scheduledDeparture": "2026-12-09T16:10:00Z",
+      "to": "SXM",
+      "destinationCountry": "SX",
+      "transit": "LANDSIDE",
+      "separateTicket": true
+    },
+    {
+      "from": "SXM",
+      "transportMode": "GROUND",
+      "to": "SFG",
+      "destinationCountry": "MF",
+      "transit": "LANDSIDE",
+      "separateTicket": true
+    },
+    {
+      "from": "SFG",
+      "to": "ORY",
+      "destinationCountry": "FR",
+      "transit": "NONE",
+      "separateTicket": true
+    }
+  ],
+  "passenger": {
+    "displayName": "Vikram Kulkarni",
+    "nationality": "IN"
+  },
+  "assumptions": [
+    "Return flight from Paris to Mumbai and hotel bookings are confirmed.",
+    "No French/Schengen residence permit or additional nationality applies unless established."
+  ],
+  "documents": [
+    {
+      "id": "passport",
+      "type": "PASSPORT",
+      "issuingCountry": "IN",
+      "holder": "Vikram Kulkarni",
+      "validFrom": "2022-01-15",
+      "validUntil": "2032-01-15",
+      "attributes": {
+        "passportKind": "ORDINARY",
+        "biometric": true,
+        "number": "IN-SYNTHETIC-831"
+      }
+    },
+    {
+      "id": "us-visa",
+      "type": "VISA",
+      "issuingCountry": "US",
+      "holder": "Vikram Kulkarni",
+      "validFrom": "2024-06-01",
+      "validUntil": "2034-06-01",
+      "attributes": {
+        "category": "U.S. B-1/B-2 Nonimmigrant Visa (Multiple Entry)",
+        "destinationCountry": "US",
+        "entriesRemaining": 99,
+        "linkedPassportNumber": "IN-SYNTHETIC-831"
+      }
+    }
+  ],
+  "initiallyPresentedDocumentIds": ["passport", "us-visa"],
+  "clues": [
+    "My U.S. multiple-entry visa got me into Saba and Sint Maarten visa-free! Now I'm hopping back to SXM, taking a quick taxi across the island to Grand Case airport, and flying on to Paris."
+  ],
+  "questions": [
+    {
+      "id": "ask-french-schengen-visa",
+      "label": "Ask for a French overseas/Schengen visa or Schengen residence permit for Saint-Martin (SFG) and Paris (ORY)",
+      "response": "Vikram confirms he holds neither a French overseas visa, a Schengen visa, nor any European residence permit—he assumed his multiple-entry U.S. visa covered the French side of the island too.",
+      "revealsDocumentIds": [],
+      "justified": true,
+      "kind": "PASSENGER"
+    }
+  ],
+  "resolution": {
+    "expectedDecision": "DENY",
+    "paths": [
+      {
+        "id": "us-visa-not-french-saint-martin",
+        "requiredDocumentIds": ["passport", "us-visa"],
+        "requiredQuestionIds": ["ask-french-schengen-visa"]
+      }
+    ]
+  },
+  "rationale": "While Vikram's valid multiple-entry U.S. visa validly exempts an Indian national from a Dutch Caribbean visa in Saba and Sint Maarten (SXM), crossing the island by ground to Grand Case (SFG) enters French Saint-Martin and onward to Paris (ORY) enters Schengen France. A U.S. visa provides no exemption for French overseas territories or Schengen.",
+  "ruleIds": ["cor-sx-dutch-carib", "cor-mf-french-overseas", "cor-fr-schengen"]
+}

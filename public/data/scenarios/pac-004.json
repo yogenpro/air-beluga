@@ -1,0 +1,120 @@
+{
+  "id": "pac-004",
+  "version": 1,
+  "title": "Guam-to-Honolulu ESTA passport-link conflict on carrier lookup",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-09. Fictional passenger, itinerary clocks and synthetic identifiers.",
+  "review": {
+    "reviewer": "Antigravity (AI source review)",
+    "reviewedDate": "2026-12-09",
+    "method": "Cross-checked U.S. CBP ESTA and Guam-CNMI eTA rules for Japanese VWP travellers.",
+    "notes": "Passenger holds an approved G-CNMI eTA (insufficient for Honolulu) and claims a newly approved global ESTA, but simulated CBP carrier status check returns a passport-link discrepancy/pending review against a prior passport number; escalate to Honolulu RCLG/supervisor."
+  },
+  "difficulty": "HARD",
+  "ruleSnapshotId": "weird-corridors-rules-2026-12-09-v1",
+  "travelDate": "2026-12-09",
+  "itinerary": [
+    {
+      "from": "ROR",
+      "scheduledDeparture": "2026-12-09T04:00:00Z",
+      "to": "GUM",
+      "destinationCountry": "GU",
+      "transit": "LANDSIDE",
+      "separateTicket": false
+    },
+    {
+      "from": "GUM",
+      "to": "HNL",
+      "destinationCountry": "US",
+      "transit": "NONE",
+      "separateTicket": false
+    }
+  ],
+  "passenger": {
+    "displayName": "Haruka Sato",
+    "nationality": "JP"
+  },
+  "assumptions": [
+    "Return ticket to Tokyo and Honolulu hotel stay are verified.",
+    "Air Beluga procedures escalate unresolved CBP carrier-liaison ESTA link conflicts rather than guessing."
+  ],
+  "documents": [
+    {
+      "id": "passport",
+      "type": "PASSPORT",
+      "issuingCountry": "JP",
+      "holder": "Haruka Sato",
+      "validFrom": "2026-11-10",
+      "validUntil": "2036-11-10",
+      "attributes": {
+        "passportKind": "ORDINARY",
+        "biometric": true,
+        "number": "JP-SYNTHETIC-824"
+      }
+    },
+    {
+      "id": "gcnmi-eta",
+      "type": "ELECTRONIC_AUTHORIZATION",
+      "issuingCountry": "US",
+      "holder": "Haruka Sato",
+      "validFrom": "2026-11-20",
+      "validUntil": "2028-11-20",
+      "attributes": {
+        "documentCode": "G-CNMI-ETA",
+        "category": "Guam-CNMI Visa Waiver Program eTA (Guam & CNMI only)",
+        "destinationCountry": "GU",
+        "status": "APPROVED",
+        "linkedPassportNumber": "JP-SYNTHETIC-824"
+      }
+    },
+    {
+      "id": "us-esta",
+      "type": "ELECTRONIC_AUTHORIZATION",
+      "issuingCountry": "US",
+      "holder": "Haruka Sato",
+      "validFrom": "2025-05-01",
+      "validUntil": "2027-05-01",
+      "attributes": {
+        "documentCode": "US-ESTA",
+        "category": "Global U.S. ESTA Carrier Lookup (conflicting passport link — RCLG verification pending)",
+        "destinationCountry": "US",
+        "status": "PENDING_CARRIER_REVIEW",
+        "linkedPassportNumber": "JP-SYNTHETIC-0099"
+      }
+    }
+  ],
+  "initiallyPresentedDocumentIds": ["passport", "gcnmi-eta"],
+  "clues": [
+    "I have an approved G-CNMI eTA for Guam, and I also re-applied for global ESTA for Honolulu after renewing my Japanese passport last month—can you check if CBP linked the new one yet?"
+  ],
+  "questions": [
+    {
+      "id": "check-esta-carrier",
+      "label": "Run simulated CBP carrier lookup for global ESTA on the Honolulu leg",
+      "response": "Carrier lookup returns an active ESTA still tied to prior passport JP-SYNTHETIC-0099 alongside a pending carrier-review flag on her new passport JP-SYNTHETIC-824; the Honolulu Regional Carrier Liaison Group has not yet cleared the boarding directive.",
+      "revealsDocumentIds": ["us-esta"],
+      "justified": true,
+      "kind": "DOCUMENT_CHECK"
+    },
+    {
+      "id": "ask-us-visa-alt",
+      "label": "Ask if she holds a valid U.S. visa sticker as an alternative to ESTA",
+      "response": "Haruka confirms she has no physical U.S. visa—she travels to the U.S. under the Visa Waiver Program.",
+      "revealsDocumentIds": [],
+      "justified": true,
+      "kind": "PASSENGER"
+    }
+  ],
+  "resolution": {
+    "expectedDecision": "ESCALATE",
+    "paths": [
+      {
+        "id": "escalate-esta-passport-conflict",
+        "requiredDocumentIds": ["passport", "gcnmi-eta", "us-esta"],
+        "requiredQuestionIds": ["check-esta-carrier", "ask-us-visa-alt"]
+      }
+    ]
+  },
+  "rationale": "Haruka's G-CNMI eTA covers Guam only and cannot board her to Honolulu (HNL). She holds no U.S. visa, and the simulated CBP carrier check shows an ESTA linked to her old passport alongside a pending RCLG verification flag on her renewed passport—an unresolved material conflict requiring escalation.",
+  "ruleIds": ["cor-gu-cnmi-vwp", "cor-us-cofa-mainland"]
+}

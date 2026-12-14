@@ -1,0 +1,100 @@
+{
+  "id": "arc-004",
+  "version": 1,
+  "title": "Illegible Greenland territorial remark on Danish visa",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-09. Fictional passenger, itinerary clocks and synthetic identifiers.",
+  "review": {
+    "reviewer": "Antigravity (AI source review)",
+    "reviewedDate": "2026-12-09",
+    "method": "Cross-checked Danish Immigration Service (Ny i Danmark) Greenland visa endorsement rules.",
+    "notes": "Passenger presents a valid Danish visa sticker for Greenland, but the territorial remarks line is smudged and simulated consular/carrier verification cannot confirm whether 'Valid for Greenland' was endorsed; escalate rather than guessing."
+  },
+  "difficulty": "HARD",
+  "ruleSnapshotId": "weird-corridors-rules-2026-12-09-v1",
+  "travelDate": "2026-12-09",
+  "itinerary": [
+    {
+      "from": "KEF",
+      "scheduledDeparture": "2026-12-09T09:15:00Z",
+      "to": "GOH",
+      "destinationCountry": "GL",
+      "transit": "NONE",
+      "separateTicket": false
+    }
+  ],
+  "passenger": {
+    "displayName": "Bima Santoso",
+    "nationality": "ID"
+  },
+  "assumptions": [
+    "Seven-day Arctic climate workshop in Nuuk; return booking and invitation letter are verified.",
+    "Air Beluga procedures escalate visas whose required territorial endorsement cannot be confirmed via carrier liaison."
+  ],
+  "documents": [
+    {
+      "id": "passport",
+      "type": "PASSPORT",
+      "issuingCountry": "ID",
+      "holder": "Bima Santoso",
+      "validFrom": "2024-02-10",
+      "validUntil": "2029-02-10",
+      "attributes": {
+        "passportKind": "ORDINARY",
+        "biometric": true,
+        "number": "ID-SYNTHETIC-814"
+      }
+    },
+    {
+      "id": "dk-visa",
+      "type": "VISA",
+      "issuingCountry": "DK",
+      "holder": "Bima Santoso",
+      "validFrom": "2026-11-20",
+      "validUntil": "2027-01-20",
+      "attributes": {
+        "category": "Danish Short-Stay Visa — remarks text smudged ('Valid for Gr... / Schengen?')",
+        "destinationCountry": "GL",
+        "entriesRemaining": 2,
+        "linkedPassportNumber": "ID-SYNTHETIC-814"
+      }
+    }
+  ],
+  "initiallyPresentedDocumentIds": ["passport", "dk-visa"],
+  "clues": [
+    "I specifically asked the Danish embassy in Jakarta to include Greenland on this visa, though rain smudged the remarks line on the sticker during my transfer."
+  ],
+  "questions": [
+    {
+      "id": "verify-greenland-remark",
+      "label": "Verify the Danish visa's Greenland territorial endorsement via carrier liaison",
+      "response": "Simulated carrier liaison reports the Danish visa verification queue is timing out and cannot confirm before departure whether 'Valid for Greenland' was issued in the official endorsement record. Supervisor escalation required.",
+      "revealsDocumentIds": [],
+      "justified": true,
+      "kind": "DOCUMENT_CHECK"
+    },
+    {
+      "id": "ask-schengen-residence",
+      "label": "Ask if he holds a Danish or Schengen residence permit as an alternative",
+      "response": "Bima confirms he lives in Jakarta and holds no European residence permit.",
+      "revealsDocumentIds": [],
+      "justified": true,
+      "kind": "PASSENGER"
+    }
+  ],
+  "resolution": {
+    "expectedDecision": "ESCALATE",
+    "paths": [
+      {
+        "id": "escalate-smudged-greenland-remark",
+        "requiredDocumentIds": ["passport", "dk-visa"],
+        "requiredQuestionIds": [
+          "verify-greenland-remark",
+          "ask-schengen-residence"
+        ]
+      }
+    ]
+  },
+  "rationale": "Greenland requires either an explicit 'Valid for Greenland' visa endorsement or a Schengen residence permit. Bima holds no residence permit, and because the sticker's remarks line is smudged and carrier liaison verification timed out without confirming or refuting the Greenland endorsement, this unresolved material conflict requires escalation.",
+  "ruleIds": ["cor-gl-danish"]
+}
