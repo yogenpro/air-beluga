@@ -505,6 +505,9 @@ export function validateContent(input: unknown): ContentBundle {
   }
   for (const pool of bundle.dailyPools) {
     notice(pool, pool.id);
+    if (pool.stageId && pool.stageIds) {
+      fail(pool.id, 'daily pool cannot declare both stageId and stageIds');
+    }
     if (pool.stageId) {
       const stage = bundle.stages.find((item) => item.id === pool.stageId);
       if (!stage) fail(pool.id, 'unknown daily stage');
@@ -515,6 +518,30 @@ export function validateContent(input: unknown): ContentBundle {
           stage.verificationStatus !== 'VERIFIED'
         )
           fail(pool.id, 'verified daily pool requires a verified stage');
+      }
+    }
+    if (pool.stageIds) {
+      references(
+        pool.stageIds,
+        bundle.stages.map((item) => item.id),
+        `${pool.id}.stageIds`,
+      );
+      const linkedStages = pool.stageIds
+        .map((stageId) => bundle.stages.find((item) => item.id === stageId))
+        .filter((stage): stage is (typeof bundle.stages)[number] =>
+          Boolean(stage),
+        );
+      if (linkedStages.length === pool.stageIds.length) {
+        references(
+          pool.caseIds,
+          linkedStages.flatMap((stage) => stage.caseIds),
+          `${pool.id}.stages`,
+        );
+        if (
+          pool.verificationStatus === 'VERIFIED' &&
+          linkedStages.some((stage) => stage.verificationStatus !== 'VERIFIED')
+        )
+          fail(pool.id, 'verified daily pool requires verified stages');
       }
     }
     references(

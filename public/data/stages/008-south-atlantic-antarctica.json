@@ -1,0 +1,29 @@
+{
+  "id": "008-south-atlantic-antarctica",
+  "title": "South Atlantic & Antarctica",
+  "departureAirport": "HLE",
+  "airline": "Air Beluga",
+  "corridor": {
+    "series": "Weird Corridors",
+    "tagline": "British Overseas Territories, the Ascension Airbridge, and Antarctica via Punta Arenas.",
+    "stops": ["ASI", "MPN", "PUQ", "TNM"],
+    "sources": [
+      {
+        "url": "https://www.ascension.gov.ac/travel-and-shipping",
+        "publisher": "Ascension Island Government",
+        "verifiedDate": "2026-12-09"
+      },
+      {
+        "url": "https://dapairline.com/en/home/",
+        "publisher": "Aerovías DAP",
+        "verifiedDate": "2026-12-09"
+      }
+    ]
+  },
+  "flightLabel": "Air Beluga · HLE (Saint Helena) → ASI → MPN → PUQ → TNM (Antarctica)",
+  "scheduledDeparture": "2026-12-09T14:30:00Z",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-09. Part of the Weird Corridors series. Air Beluga, passengers, documents and operational checks are fictional; real remote corridors inspire the geography.",
+  "caseIds": ["sa-001", "sa-002", "sa-003", "sa-004"],
+  "tutorial": "You are working the Saint Helena (HLE) counter on the South Atlantic & Antarctica corridor. Overseas territory rules do not mirror UK immigration, and Antarctica's gatekeeper is both the Treaty operator permit and Punta Arenas, Chile. Travel date: 9 December 2026."
+}

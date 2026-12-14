@@ -1,0 +1,98 @@
+{
+  "id": "sa-002",
+  "version": 1,
+  "title": "British citizen stopping over on Ascension without an e-Visa",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-09. Fictional passenger, itinerary clocks and synthetic identifiers.",
+  "review": {
+    "reviewer": "Antigravity (AI source review)",
+    "reviewedDate": "2026-12-09",
+    "method": "Cross-checked Ascension Island Government Entry Control Policy and e-Visa portal against UK FCDO Falkland Islands guidance.",
+    "notes": "British citizens are NOT exempt from the Ascension Island e-Visa when disembarking to stay on the island; there is no visa on arrival and she is neither military on duty nor remaining airside."
+  },
+  "difficulty": "EASY",
+  "ruleSnapshotId": "weird-corridors-rules-2026-12-09-v1",
+  "travelDate": "2026-12-09",
+  "itinerary": [
+    {
+      "from": "HLE",
+      "scheduledDeparture": "2026-12-09T14:30:00Z",
+      "to": "ASI",
+      "destinationCountry": "SH",
+      "transit": "LANDSIDE",
+      "separateTicket": true
+    },
+    {
+      "from": "ASI",
+      "to": "MPN",
+      "destinationCountry": "FK",
+      "transit": "NONE",
+      "separateTicket": true
+    }
+  ],
+  "passenger": {
+    "displayName": "Imogen Pearce",
+    "nationality": "GB"
+  },
+  "assumptions": [
+    "Onward accommodation in the Falkland Islands, return flight and medical evacuation insurance are already in order.",
+    "No diplomatic or military exemption applies unless established by check."
+  ],
+  "documents": [
+    {
+      "id": "passport",
+      "type": "PASSPORT",
+      "issuingCountry": "GB",
+      "holder": "Imogen Pearce",
+      "validFrom": "2023-05-10",
+      "validUntil": "2033-05-10",
+      "attributes": {
+        "passportKind": "ORDINARY",
+        "biometric": true,
+        "number": "GB-SYNTHETIC-802"
+      }
+    }
+  ],
+  "initiallyPresentedDocumentIds": ["passport"],
+  "clues": [
+    "I'm spending three nights visiting a friend in Georgetown on Ascension before catching the next Airbridge flight south to the Falklands. It's a British territory, so my UK passport is all I need, right?"
+  ],
+  "questions": [
+    {
+      "id": "confirm-stopover",
+      "label": "Confirm whether she is leaving the Ascension airhead and has an e-Visa",
+      "response": "She confirms she is clearing Ascension immigration to stay three nights in Georgetown, and says she never applied for an Ascension e-Visa because she assumed British citizens could enter on arrival.",
+      "revealsDocumentIds": [],
+      "justified": true,
+      "kind": "PASSENGER"
+    },
+    {
+      "id": "check-military-or-evisa",
+      "label": "Check for active-duty HM Armed Forces orders or an issued Ascension e-Visa",
+      "response": "Simulated Ascension e-Visa lookup finds no approved permit for GB-SYNTHETIC-802, and Imogen confirms she is a civilian visitor, not active-duty military personnel on orders.",
+      "revealsDocumentIds": [],
+      "justified": true,
+      "kind": "DOCUMENT_CHECK"
+    },
+    {
+      "id": "ask-falklands-visa",
+      "label": "Ask for a Falkland Islands visitor visa",
+      "response": "British citizens do not need a prior visa for short tourist visits to the Falkland Islands.",
+      "revealsDocumentIds": [],
+      "justified": false,
+      "kind": "PASSENGER"
+    }
+  ],
+  "resolution": {
+    "expectedDecision": "DENY",
+    "paths": [
+      {
+        "id": "missing-ascension-evisa",
+        "requiredDocumentIds": ["passport"],
+        "requiredQuestionIds": ["confirm-stopover", "check-military-or-evisa"]
+      }
+    ]
+  },
+  "rationale": "Ascension Island enforces independent entry control with no visa on arrival. Even full British citizens require an approved Ascension e-Visa in advance to leave the airhead and stay on the island; because Imogen is a civilian stopping landside without an e-Visa or military exemption, boarding must be denied.",
+  "ruleIds": ["cor-sh-ascension", "cor-fk-entry"]
+}

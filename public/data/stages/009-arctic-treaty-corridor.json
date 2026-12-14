@@ -1,0 +1,29 @@
+{
+  "id": "009-arctic-treaty-corridor",
+  "title": "Arctic Treaty & North Atlantic",
+  "departureAirport": "KEF",
+  "airline": "Air Beluga",
+  "corridor": {
+    "series": "Weird Corridors",
+    "tagline": "Svalbard's single-entry Schengen return trap, Greenland, and the Faroe Islands.",
+    "stops": ["OSL", "LYR", "GOH", "FAE"],
+    "sources": [
+      {
+        "url": "https://www.sysselmesteren.no/en/entry-and-residence/",
+        "publisher": "Governor of Svalbard (Sysselmesteren)",
+        "verifiedDate": "2026-12-09"
+      },
+      {
+        "url": "https://www.nyidanmark.dk/en-GB/You-want-to-apply/Short-stay-visa/Visa-to-the-Faroe-Island-or-Greenland",
+        "publisher": "Danish Immigration Service (Ny i Danmark)",
+        "verifiedDate": "2026-12-09"
+      }
+    ]
+  },
+  "flightLabel": "Air Beluga · KEF (Iceland) → OSL / LYR (Svalbard) · GOH (Greenland) · FAE (Faroes)",
+  "scheduledDeparture": "2026-12-09T09:15:00Z",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-09. Part of the Weird Corridors series. Air Beluga, passengers, documents and operational checks are fictional; real North Atlantic links inspire the geography.",
+  "caseIds": ["arc-001", "arc-002", "arc-003", "arc-004"],
+  "tutorial": "You are checking in at Keflavík (KEF) for routes into Arctic and North Atlantic special territories. Svalbard, Greenland and the Faroe Islands all sit outside Schengen—watch visa entry counts, territorial remarks and Schengen residence exceptions. Travel date: 9 December 2026."
+}

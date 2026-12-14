@@ -22,14 +22,19 @@ export async function runNetworkBrowserChecks(
     await page.goto(baseURL);
     await page.getByText('SFO · Tokyo connections', { exact: true }).waitFor();
     const jsonRequests = homeRequests.filter((url) => url.endsWith('.json'));
+    const expectedJsonCount =
+      dailyForDate(library, '2026-11-04')?.content.manifest.contentVersion ===
+      library.current.manifest.contentVersion
+        ? 2
+        : 3;
     assert.equal(
       jsonRequests.length,
-      2,
-      `${name}: cold terminal boot should fetch only releases.json and active bundle, got ${jsonRequests.join(', ')}`,
+      expectedJsonCount,
+      `${name}: cold terminal boot should fetch only releases.json, active bundle, and today's archive if different, got ${jsonRequests.join(', ')}`,
     );
     assert(
-      !homeRequests.some((url) => url.includes('issuer-patterns-v1')),
-      `${name}: cold terminal boot should not preload document atlas before entering a shift`,
+      !homeRequests.some((url) => url.includes('issuer-patterns')),
+      `${name}: cold terminal boot should not preload document atlases before entering a shift`,
     );
     for (const date of ['2026-11-04', '2026-11-05', '2026-11-06']) {
       const daily = dailyForDate(library, date)!;

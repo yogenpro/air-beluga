@@ -147,14 +147,70 @@ describe('country and form document designs', () => {
     expect(
       getDocumentDesign({ ...report, issuingCountry: 'ZZ' }),
     ).toBeUndefined();
-    expect(getDocumentDesign(sample('PASSPORT', 'JP'))).toBeUndefined();
-    expect(getDocumentDesign(sample('VISA', 'FR'))).toBeUndefined();
+    expect(getDocumentDesign(sample('PASSPORT', 'SG'))).toBeUndefined();
+    expect(getDocumentDesign(sample('VISA', 'TH'))).toBeUndefined();
+    expect(getDocumentDesign(sample('VISA', 'NL'))).toBeUndefined();
     expect(getDocumentDesign(sample('STUDY_PERMIT', 'GB'))).toBeUndefined();
     expect(
       getDocumentDesign(
         sample('TRAVEL_DOCUMENT', 'CA', {
           documentCode: 'I-571',
         }),
+      ),
+    ).toBeUndefined();
+  });
+
+  it('selects reviewed weird-corridor passports, EU residence cards, Caribbean visas and electronic permits narrowly', () => {
+    expect(getDocumentDesign(sample('PASSPORT', 'PW'))?.id).toBe('pw-passport');
+    expect(getDocumentDesign(sample('PASSPORT', 'HK'))?.id).toBe('hk-passport');
+    expect(getDocumentDesign(sample('PASSPORT', 'JP'))?.id).toBe('jp-passport');
+    expect(
+      getDocumentDesign(
+        sample('RESIDENCE_PERMIT', 'DK', { documentCode: 'EU-RP' }),
+      )?.layout,
+    ).toBe('eu-residence-card');
+    expect(
+      getDocumentDesign(
+        sample('RESIDENCE_PERMIT', 'NL', { documentCode: 'EU-RP' }),
+      )?.layout,
+    ).toBe('eu-residence-card');
+    expect(getDocumentDesign(sample('RESIDENCE_PERMIT', 'DK'))).toBeUndefined();
+    expect(getDocumentDesign(sample('RESIDENCE_PERMIT', 'NL'))).toBeUndefined();
+    expect(
+      getDocumentDesign(
+        sample('VISA', 'NL', { documentCode: 'CARIBBEAN-VISA' }),
+      )?.id,
+    ).toBe('nl-caribbean-visa');
+    expect(
+      getDocumentDesign(
+        sample('ELECTRONIC_AUTHORIZATION', 'SH', { documentCode: 'AC-EVISA' }),
+      )?.id,
+    ).toBe('sh-ascension-evisa');
+    expect(
+      getDocumentDesign(
+        sample('ELECTRONIC_AUTHORIZATION', 'AQ', { documentCode: 'AT-PERMIT' }),
+      )?.id,
+    ).toBe('aq-treaty-permit');
+    expect(
+      getDocumentDesign(
+        sample('ELECTRONIC_AUTHORIZATION', 'US', {
+          documentCode: 'G-CNMI-ETA',
+        }),
+      )?.id,
+    ).toBe('us-gcnmi-eta');
+    expect(
+      getDocumentDesign(
+        sample('ELECTRONIC_AUTHORIZATION', 'US', { documentCode: 'EVS-TAP' }),
+      )?.id,
+    ).toBe('us-evs-tap-notice');
+    expect(
+      getDocumentDesign(
+        sample('ELECTRONIC_AUTHORIZATION', 'US', { documentCode: 'US-ESTA' }),
+      )?.id,
+    ).toBe('us-esta-record');
+    expect(
+      getDocumentDesign(
+        sample('ELECTRONIC_AUTHORIZATION', 'US', { documentCode: 'UNKNOWN' }),
       ),
     ).toBeUndefined();
   });
