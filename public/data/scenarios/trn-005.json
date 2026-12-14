@@ -1,0 +1,126 @@
+{
+  "id": "trn-005",
+  "version": 1,
+  "title": "U.S. Zero-Airside-Transit: British traveller has approved Canadian eTA, but U.S. ESTA carrier lookup stays PENDING manual security review",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-14 against primary government publications. Generated deterministically from a reviewed parametric rule blueprint; Air Beluga, passengers, documents and operational checks are fictional.",
+  "review": {
+    "reviewer": "Antigravity (AI source review)",
+    "reviewedDate": "2026-12-14",
+    "method": "OFFICIAL_SOURCE_CROSS_CHECK",
+    "notes": "Parametric blueprint (012-transit-zone-nightmares / U.S. Zero-Airside-Transit / esta-pending-hold) cross-checked against live official government publications on 2026-12-14; not independent human or legal advice."
+  },
+  "difficulty": "HARD",
+  "ruleSnapshotId": "weird-cases-2026-12-14-v1",
+  "travelDate": "2026-12-14",
+  "itinerary": [
+    {
+      "from": "SIN",
+      "to": "LAX",
+      "destinationCountry": "US",
+      "transit": "LANDSIDE",
+      "separateTicket": false,
+      "scheduledDeparture": "2026-12-14T15:20:00Z"
+    },
+    {
+      "from": "LAX",
+      "to": "YYZ",
+      "destinationCountry": "CA",
+      "transit": "NONE",
+      "separateTicket": false
+    }
+  ],
+  "passenger": {
+    "displayName": "Lachlan Whitaker",
+    "nationality": "GB"
+  },
+  "assumptions": [
+    "Under fictional carrier policy, a PENDING ESTA carrier response that does not clear on retry must be escalated to the duty supervisor rather than boarded or denied as refused."
+  ],
+  "documents": [
+    {
+      "id": "passport",
+      "type": "PASSPORT",
+      "issuingCountry": "GB",
+      "holder": "Lachlan Whitaker",
+      "validFrom": "2022-05-01",
+      "validUntil": "2032-05-01",
+      "attributes": {
+        "number": "GB-SYN-TRN005-01",
+        "passportKind": "ORDINARY",
+        "biometric": true
+      }
+    },
+    {
+      "id": "us-esta",
+      "type": "ELECTRONIC_AUTHORIZATION",
+      "issuingCountry": "US",
+      "holder": "Lachlan Whitaker",
+      "validFrom": "2026-12-13",
+      "validUntil": "2028-12-13",
+      "attributes": {
+        "documentCode": "US-ESTA",
+        "category": "U.S. ESTA (Visa Waiver Program)",
+        "destinationCountry": "US",
+        "status": "PENDING — CBP carrier liaison review",
+        "linkedPassportNumber": "GB-SYN-TRN005-01"
+      }
+    },
+    {
+      "id": "ca-eta",
+      "type": "ELECTRONIC_AUTHORIZATION",
+      "issuingCountry": "CA",
+      "holder": "Lachlan Whitaker",
+      "validFrom": "2026-04-01",
+      "validUntil": "2031-04-01",
+      "attributes": {
+        "category": "Canadian eTA carrier record",
+        "destinationCountry": "CA",
+        "status": "APPROVED",
+        "linkedPassportNumber": "GB-SYN-TRN005-01"
+      }
+    }
+  ],
+  "initiallyPresentedDocumentIds": ["passport"],
+  "clues": [
+    "I submitted my U.S. ESTA yesterday and got a confirmation number, though the portal still said authorization pending when I left the hotel."
+  ],
+  "questions": [
+    {
+      "id": "check-esta",
+      "label": "Run simulated U.S. ESTA carrier status lookup",
+      "response": "Carrier system returns PENDING — CBP carrier liaison review (neither approved nor refused).",
+      "revealsDocumentIds": ["us-esta"],
+      "justified": true,
+      "kind": "DOCUMENT_CHECK"
+    },
+    {
+      "id": "retry-rclg",
+      "label": "Contact CBP carrier liaison desk for boarding directive",
+      "response": "Liaison desk queue is busy and has not returned a clear board/no-board directive before desk cutoff.",
+      "revealsDocumentIds": [],
+      "justified": true,
+      "kind": "DOCUMENT_CHECK"
+    },
+    {
+      "id": "ask-us-visa",
+      "label": "Ask whether the passenger holds a separate U.S. visa",
+      "response": "No U.S. visa—only the pending ESTA application.",
+      "revealsDocumentIds": [],
+      "justified": true,
+      "kind": "PASSENGER"
+    }
+  ],
+  "resolution": {
+    "expectedDecision": "ESCALATE",
+    "paths": [
+      {
+        "id": "primary-path",
+        "requiredDocumentIds": ["passport", "us-esta"],
+        "requiredQuestionIds": ["check-esta", "retry-rclg", "ask-us-visa"]
+      }
+    ]
+  },
+  "rationale": "Under fictional carrier policy, an unresolved PENDING ESTA status with an unanswered CBP liaison query cannot be cleared at the counter and must be escalated to a supervisor rather than presumed refused or approved.",
+  "ruleIds": ["wc-us-no-airside", "wc-carrier-escalation"]
+}

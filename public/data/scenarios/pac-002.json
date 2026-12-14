@@ -1,0 +1,97 @@
+{
+  "id": "pac-002",
+  "version": 1,
+  "title": "Approved Guam-CNMI eTA used for onward travel to Honolulu",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-09. Fictional passenger, itinerary clocks and synthetic identifiers.",
+  "review": {
+    "reviewer": "Antigravity (AI source review)",
+    "reviewedDate": "2026-12-09",
+    "method": "Cross-checked U.S. CBP Guam-CNMI Visa Waiver Program rules and DHS travel requirements.",
+    "notes": "Hong Kong SAR passport holders (with HK Permanent ID Card) are eligible for the Guam-CNMI eTA for Guam/CNMI only, NOT for onward travel or transit to Hawaii (HNL) or the U.S. mainland; Hong Kong SAR passports are also ineligible for global ESTA."
+  },
+  "difficulty": "EASY",
+  "ruleSnapshotId": "weird-corridors-rules-2026-12-09-v1",
+  "travelDate": "2026-12-09",
+  "itinerary": [
+    {
+      "from": "ROR",
+      "scheduledDeparture": "2026-12-09T04:00:00Z",
+      "to": "GUM",
+      "destinationCountry": "GU",
+      "transit": "LANDSIDE",
+      "separateTicket": false
+    },
+    {
+      "from": "GUM",
+      "to": "HNL",
+      "destinationCountry": "US",
+      "transit": "NONE",
+      "separateTicket": false
+    }
+  ],
+  "passenger": {
+    "displayName": "Wing-Yan Ho",
+    "nationality": "HK"
+  },
+  "assumptions": [
+    "Passenger carries her valid Hong Kong Permanent Identity Card alongside her HKSAR passport, satisfying G-CNMI VWP documentary rules for Guam alone.",
+    "No dual citizenship with a global U.S. VWP country applies unless established."
+  ],
+  "documents": [
+    {
+      "id": "passport",
+      "type": "PASSPORT",
+      "issuingCountry": "HK",
+      "holder": "Wing-Yan Ho",
+      "validFrom": "2023-01-20",
+      "validUntil": "2033-01-20",
+      "attributes": {
+        "passportKind": "ORDINARY",
+        "biometric": true,
+        "number": "HK-SYNTHETIC-822"
+      }
+    },
+    {
+      "id": "gcnmi-eta",
+      "type": "ELECTRONIC_AUTHORIZATION",
+      "issuingCountry": "US",
+      "holder": "Wing-Yan Ho",
+      "validFrom": "2026-11-28",
+      "validUntil": "2028-11-28",
+      "attributes": {
+        "documentCode": "G-CNMI-ETA",
+        "category": "Guam-CNMI Visa Waiver Program eTA (Guam & CNMI only)",
+        "destinationCountry": "GU",
+        "status": "APPROVED",
+        "linkedPassportNumber": "HK-SYNTHETIC-822"
+      }
+    }
+  ],
+  "initiallyPresentedDocumentIds": ["passport", "gcnmi-eta"],
+  "clues": [
+    "My Guam-CNMI eTA is already approved! I'm spending one night in Guam and then taking the domestic flight over to Honolulu for a week."
+  ],
+  "questions": [
+    {
+      "id": "ask-us-visa-hnl",
+      "label": "Ask if she holds a valid U.S. visitor visa or another passport for Honolulu (HNL)",
+      "response": "Wing-Yan confirms she holds only her Hong Kong SAR passport and has no U.S. B-1/B-2 visa—she thought clearing CBP in Guam on a G-CNMI eTA let her fly onward to Hawaii.",
+      "revealsDocumentIds": [],
+      "justified": true,
+      "kind": "PASSENGER"
+    }
+  ],
+  "resolution": {
+    "expectedDecision": "DENY",
+    "paths": [
+      {
+        "id": "gcnmi-no-hawaii",
+        "requiredDocumentIds": ["passport", "gcnmi-eta"],
+        "requiredQuestionIds": ["ask-us-visa-hnl"]
+      }
+    ]
+  },
+  "rationale": "Even though Wing-Yan's Guam-CNMI eTA is validly approved for Guam, G-CNMI Visa Waiver admission is strictly territorial and prohibits onward travel to Hawaii (HNL) or the U.S. mainland. Without a valid U.S. visa (or a global VWP passport with ESTA), she cannot be boarded on an itinerary continuing to Honolulu.",
+  "ruleIds": ["cor-gu-cnmi-vwp", "cor-us-cofa-mainland"]
+}

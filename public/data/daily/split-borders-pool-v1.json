@@ -1,0 +1,42 @@
+{
+  "id": "split-borders-pool-v1",
+  "title": "Split Borders, CTA & Enclaves",
+  "flightLabel": "Air Beluga · Weird Cases (LGW European border desk — 16-case pool)",
+  "tutorial": "You are checking in European short-haul departures at London Gatwick (LGW) where EU, Schengen, UK, and microstate borders refuse to line up: Ireland’s CTA/BIVS scheme, Gibraltar’s July 2026 Schengen alignment, non-Schengen Andorra road crossings, and Cyprus’s double/multi-entry Schengen rule. Travel date: 14 December 2026.",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-14 against primary government publications. Generated deterministically from a reviewed parametric rule blueprint; Air Beluga, passengers, documents and operational checks are fictional.",
+  "dailyAlgorithmVersion": "fnv1a32-mulberry32-v1",
+  "caseIds": [
+    "brd-001",
+    "brd-002",
+    "brd-003",
+    "brd-004",
+    "brd-005",
+    "brd-006",
+    "brd-007",
+    "brd-008",
+    "brd-009",
+    "brd-010",
+    "brd-011",
+    "brd-012",
+    "brd-013",
+    "brd-014",
+    "brd-015",
+    "brd-016"
+  ],
+  "count": 6,
+  "difficulty": {
+    "EASY": {
+      "min": 1,
+      "max": 2
+    },
+    "MEDIUM": {
+      "min": 2,
+      "max": 3
+    },
+    "HARD": {
+      "min": 1,
+      "max": 2
+    }
+  }
+}

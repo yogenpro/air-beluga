@@ -1,0 +1,42 @@
+{
+  "id": "transit-nightmares-pool-v1",
+  "title": "Transit-Zone Nightmares",
+  "flightLabel": "Air Beluga · Weird Cases (SIN global transit hub — 16-case pool)",
+  "tutorial": "You are staffing Singapore Changi (SIN) for long-haul connecting departures through three radically different transit regimes: the U.S. (no sterile airside transit), UK Heathrow (DATV exemptions & next-day landside TWOV), and Shanghai Pudong (240-hour third-region transit). Travel date: 14 December 2026.",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-14 against primary government publications. Generated deterministically from a reviewed parametric rule blueprint; Air Beluga, passengers, documents and operational checks are fictional.",
+  "dailyAlgorithmVersion": "fnv1a32-mulberry32-v1",
+  "caseIds": [
+    "trn-001",
+    "trn-002",
+    "trn-003",
+    "trn-004",
+    "trn-005",
+    "trn-006",
+    "trn-007",
+    "trn-008",
+    "trn-009",
+    "trn-010",
+    "trn-011",
+    "trn-012",
+    "trn-013",
+    "trn-014",
+    "trn-015",
+    "trn-016"
+  ],
+  "count": 6,
+  "difficulty": {
+    "EASY": {
+      "min": 1,
+      "max": 2
+    },
+    "MEDIUM": {
+      "min": 2,
+      "max": 3
+    },
+    "HARD": {
+      "min": 1,
+      "max": 2
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "id": "013-paper-traps-and-dual-citizenship",
+  "title": "Paper Traps & Dual Citizenship",
+  "departureAirport": "YYZ",
+  "airline": "Air Beluga",
+  "corridor": {
+    "series": "Weird Cases",
+    "tagline": "Dual-citizen home-passport mandates, VIOPP expired-booklet visas, non-biometric emergency passports, and Schengen’s 10-year issue clock.",
+    "stops": ["JFK", "LHR", "CDG", "AMS", "CPH"],
+    "sources": [
+      {
+        "url": "https://www.cbp.gov/travel/us-citizens",
+        "publisher": "U.S. Customs and Border Protection",
+        "verifiedDate": "2026-12-14"
+      },
+      {
+        "url": "https://www.gov.uk/eta",
+        "publisher": "UK Home Office (GOV.UK)",
+        "verifiedDate": "2026-12-14"
+      },
+      {
+        "url": "https://europa.eu/youreurope/citizens/travel/entry-exit/non-eu-nationals/index_en.htm",
+        "publisher": "European Union (Your Europe)",
+        "verifiedDate": "2026-12-14"
+      }
+    ]
+  },
+  "flightLabel": "Air Beluga · YYZ (Toronto) → JFK / ORD · LHR (London) · CDG / AMS / CPH",
+  "scheduledDeparture": "2026-12-14T18:45:00Z",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-14. Part of the Weird Cases parametric series (8 showcase passengers; all 16 cases rotate in Daily Shifts). Air Beluga, passengers, documents and operational checks are fictional.",
+  "caseIds": [
+    "doc-002",
+    "doc-005",
+    "doc-003",
+    "doc-004",
+    "doc-010",
+    "doc-009",
+    "doc-014",
+    "doc-012"
+  ],
+  "tutorial": "You are working Toronto Pearson (YYZ) international departures where the traps live inside the documents themselves: dual U.S. and British citizenship rules, valid U.S. visas inside expired passports, non-electronic emergency passports, and Schengen’s dual 10-year issue / 3-month expiry clocks. Travel date: 14 December 2026."
+}

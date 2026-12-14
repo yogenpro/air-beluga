@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": "airline-networks-2026-11-03-v4",
+  "contentVersion": "weird-cases-2026-12-14-v6",
   "scoring": {
     "correctDecision": 100,
     "appropriateInquiry": 15,
@@ -27,6 +27,14 @@
     {
       "id": "network-rules-2026-11-03-v1",
       "path": "rules/networks-2026-11-03-v1.json"
+    },
+    {
+      "id": "weird-corridors-rules-2026-12-09-v1",
+      "path": "rules/weird-corridors-2026-12-09-v1.json"
+    },
+    {
+      "id": "weird-cases-2026-12-14-v1",
+      "path": "rules/weird-cases-2026-12-14-v1.json"
     }
   ],
   "cases": [
@@ -301,6 +309,262 @@
     {
       "id": "sq-008",
       "path": "scenarios/sq-008.json"
+    },
+    {
+      "id": "sa-001",
+      "path": "scenarios/sa-001.json"
+    },
+    {
+      "id": "sa-002",
+      "path": "scenarios/sa-002.json"
+    },
+    {
+      "id": "sa-003",
+      "path": "scenarios/sa-003.json"
+    },
+    {
+      "id": "sa-004",
+      "path": "scenarios/sa-004.json"
+    },
+    {
+      "id": "arc-001",
+      "path": "scenarios/arc-001.json"
+    },
+    {
+      "id": "arc-002",
+      "path": "scenarios/arc-002.json"
+    },
+    {
+      "id": "arc-003",
+      "path": "scenarios/arc-003.json"
+    },
+    {
+      "id": "arc-004",
+      "path": "scenarios/arc-004.json"
+    },
+    {
+      "id": "pac-001",
+      "path": "scenarios/pac-001.json"
+    },
+    {
+      "id": "pac-002",
+      "path": "scenarios/pac-002.json"
+    },
+    {
+      "id": "pac-003",
+      "path": "scenarios/pac-003.json"
+    },
+    {
+      "id": "pac-004",
+      "path": "scenarios/pac-004.json"
+    },
+    {
+      "id": "car-001",
+      "path": "scenarios/car-001.json"
+    },
+    {
+      "id": "car-002",
+      "path": "scenarios/car-002.json"
+    },
+    {
+      "id": "car-003",
+      "path": "scenarios/car-003.json"
+    },
+    {
+      "id": "car-004",
+      "path": "scenarios/car-004.json"
+    },
+    {
+      "id": "trn-001",
+      "path": "scenarios/trn-001.json"
+    },
+    {
+      "id": "trn-002",
+      "path": "scenarios/trn-002.json"
+    },
+    {
+      "id": "trn-003",
+      "path": "scenarios/trn-003.json"
+    },
+    {
+      "id": "trn-004",
+      "path": "scenarios/trn-004.json"
+    },
+    {
+      "id": "trn-005",
+      "path": "scenarios/trn-005.json"
+    },
+    {
+      "id": "trn-006",
+      "path": "scenarios/trn-006.json"
+    },
+    {
+      "id": "trn-007",
+      "path": "scenarios/trn-007.json"
+    },
+    {
+      "id": "trn-008",
+      "path": "scenarios/trn-008.json"
+    },
+    {
+      "id": "trn-009",
+      "path": "scenarios/trn-009.json"
+    },
+    {
+      "id": "trn-010",
+      "path": "scenarios/trn-010.json"
+    },
+    {
+      "id": "trn-011",
+      "path": "scenarios/trn-011.json"
+    },
+    {
+      "id": "trn-012",
+      "path": "scenarios/trn-012.json"
+    },
+    {
+      "id": "trn-013",
+      "path": "scenarios/trn-013.json"
+    },
+    {
+      "id": "trn-014",
+      "path": "scenarios/trn-014.json"
+    },
+    {
+      "id": "trn-015",
+      "path": "scenarios/trn-015.json"
+    },
+    {
+      "id": "trn-016",
+      "path": "scenarios/trn-016.json"
+    },
+    {
+      "id": "doc-001",
+      "path": "scenarios/doc-001.json"
+    },
+    {
+      "id": "doc-002",
+      "path": "scenarios/doc-002.json"
+    },
+    {
+      "id": "doc-003",
+      "path": "scenarios/doc-003.json"
+    },
+    {
+      "id": "doc-004",
+      "path": "scenarios/doc-004.json"
+    },
+    {
+      "id": "doc-005",
+      "path": "scenarios/doc-005.json"
+    },
+    {
+      "id": "doc-006",
+      "path": "scenarios/doc-006.json"
+    },
+    {
+      "id": "doc-007",
+      "path": "scenarios/doc-007.json"
+    },
+    {
+      "id": "doc-008",
+      "path": "scenarios/doc-008.json"
+    },
+    {
+      "id": "doc-009",
+      "path": "scenarios/doc-009.json"
+    },
+    {
+      "id": "doc-010",
+      "path": "scenarios/doc-010.json"
+    },
+    {
+      "id": "doc-011",
+      "path": "scenarios/doc-011.json"
+    },
+    {
+      "id": "doc-012",
+      "path": "scenarios/doc-012.json"
+    },
+    {
+      "id": "doc-013",
+      "path": "scenarios/doc-013.json"
+    },
+    {
+      "id": "doc-014",
+      "path": "scenarios/doc-014.json"
+    },
+    {
+      "id": "doc-015",
+      "path": "scenarios/doc-015.json"
+    },
+    {
+      "id": "doc-016",
+      "path": "scenarios/doc-016.json"
+    },
+    {
+      "id": "brd-001",
+      "path": "scenarios/brd-001.json"
+    },
+    {
+      "id": "brd-002",
+      "path": "scenarios/brd-002.json"
+    },
+    {
+      "id": "brd-003",
+      "path": "scenarios/brd-003.json"
+    },
+    {
+      "id": "brd-004",
+      "path": "scenarios/brd-004.json"
+    },
+    {
+      "id": "brd-005",
+      "path": "scenarios/brd-005.json"
+    },
+    {
+      "id": "brd-006",
+      "path": "scenarios/brd-006.json"
+    },
+    {
+      "id": "brd-007",
+      "path": "scenarios/brd-007.json"
+    },
+    {
+      "id": "brd-008",
+      "path": "scenarios/brd-008.json"
+    },
+    {
+      "id": "brd-009",
+      "path": "scenarios/brd-009.json"
+    },
+    {
+      "id": "brd-010",
+      "path": "scenarios/brd-010.json"
+    },
+    {
+      "id": "brd-011",
+      "path": "scenarios/brd-011.json"
+    },
+    {
+      "id": "brd-012",
+      "path": "scenarios/brd-012.json"
+    },
+    {
+      "id": "brd-013",
+      "path": "scenarios/brd-013.json"
+    },
+    {
+      "id": "brd-014",
+      "path": "scenarios/brd-014.json"
+    },
+    {
+      "id": "brd-015",
+      "path": "scenarios/brd-015.json"
+    },
+    {
+      "id": "brd-016",
+      "path": "scenarios/brd-016.json"
     }
   ],
   "stages": [
@@ -331,6 +595,34 @@
     {
       "id": "007-lhr-singapore-network",
       "path": "stages/007-lhr-singapore-network.json"
+    },
+    {
+      "id": "008-south-atlantic-antarctica",
+      "path": "stages/008-south-atlantic-antarctica.json"
+    },
+    {
+      "id": "009-arctic-treaty-corridor",
+      "path": "stages/009-arctic-treaty-corridor.json"
+    },
+    {
+      "id": "010-pacific-island-hopper",
+      "path": "stages/010-pacific-island-hopper.json"
+    },
+    {
+      "id": "011-split-island-caribbean",
+      "path": "stages/011-split-island-caribbean.json"
+    },
+    {
+      "id": "012-transit-zone-nightmares",
+      "path": "stages/012-transit-zone-nightmares.json"
+    },
+    {
+      "id": "013-paper-traps-and-dual-citizenship",
+      "path": "stages/013-paper-traps-and-dual-citizenship.json"
+    },
+    {
+      "id": "014-split-borders-and-enclaves",
+      "path": "stages/014-split-borders-and-enclaves.json"
     }
   ],
   "dailyPools": [
@@ -357,6 +649,26 @@
     {
       "id": "sq-network-pool-v1",
       "path": "daily/sq-network-pool-v1.json"
+    },
+    {
+      "id": "polar-corridors-pool-v1",
+      "path": "daily/polar-corridors-pool-v1.json"
+    },
+    {
+      "id": "island-corridors-pool-v1",
+      "path": "daily/island-corridors-pool-v1.json"
+    },
+    {
+      "id": "transit-nightmares-pool-v1",
+      "path": "daily/transit-nightmares-pool-v1.json"
+    },
+    {
+      "id": "paper-traps-pool-v1",
+      "path": "daily/paper-traps-pool-v1.json"
+    },
+    {
+      "id": "split-borders-pool-v1",
+      "path": "daily/split-borders-pool-v1.json"
     }
   ]
 }

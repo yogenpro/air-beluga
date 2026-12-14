@@ -130,6 +130,12 @@ export function legLookup(
         'transfer',
         'narita',
         'haneda',
+        'saint-martin',
+        'andorra',
+        'gibraltar',
+        'road',
+        'border',
+        'overseas',
         'entry',
         'transit',
         'immigration',
@@ -148,6 +154,9 @@ export function legLookup(
         'transit',
         'immigration',
         'entry',
+        'stopover',
+        're-entry',
+        'schengen',
         '96-hour',
         'vftf',
         'registration',
@@ -161,6 +170,8 @@ export function legLookup(
       country: leg.destinationCountry,
       terms: [
         'airside',
+        'airbridge',
+        'airhead',
         'transfer',
         'transit',
         'immigration clearance',
@@ -178,10 +189,14 @@ export function legLookup(
       'visa',
       'visitor',
       'passport',
+      'permit',
+      'treaty',
       'registration',
       'arrival card',
       'evisa',
       'eta',
+      'cofa',
+      'schengen',
       'permanent resident',
     ],
   };
@@ -228,17 +243,55 @@ export function documentAttributeLookups(
   const lookups: LookupFilter[] = [];
   const a = document.attributes;
   if (a.documentCode) {
-    lookups.push({
-      id: `doc:${document.id}:code:${a.documentCode}`,
-      label: a.documentCode,
-      terms: [
-        a.documentCode.toLowerCase(),
-        'travel document',
-        'refugee',
-        'permanent resident',
-        'green card',
-      ],
-    });
+    if (a.documentCode === 'CARIBBEAN-VISA') {
+      lookups.push({
+        id: `doc:${document.id}:code:${a.documentCode}`,
+        label: 'Caribbean visa',
+        terms: ['caribbean visa', 'sint maarten', 'schengen'],
+      });
+    } else if (a.documentCode === 'UK-BIVS') {
+      lookups.push({
+        id: `doc:${document.id}:code:${a.documentCode}`,
+        label: 'BIVS visa',
+        terms: ['bivs', 'british-irish', 'ireland', 'common travel area'],
+      });
+    } else if (a.documentCode === 'EU-RP') {
+      lookups.push({
+        id: `doc:${document.id}:code:${a.documentCode}`,
+        label: 'Schengen residence permit',
+        terms: [
+          'residence permit',
+          'schengen',
+          'greenland',
+          'faroe',
+          'overseas',
+          'gibraltar',
+          'cyprus',
+          'datv',
+        ],
+      });
+    } else if (
+      ![
+        'AC-EVISA',
+        'AT-PERMIT',
+        'G-CNMI-ETA',
+        'EVS-TAP',
+        'US-ESTA',
+        'UK-ETA',
+      ].includes(a.documentCode)
+    ) {
+      lookups.push({
+        id: `doc:${document.id}:code:${a.documentCode}`,
+        label: a.documentCode,
+        terms: [
+          a.documentCode.toLowerCase(),
+          'travel document',
+          'refugee',
+          'permanent resident',
+          'green card',
+        ],
+      });
+    }
   }
   if (a.passportKind && a.passportKind !== 'ORDINARY') {
     const kind = a.passportKind.toLowerCase();
@@ -275,7 +328,54 @@ export function documentAttributeLookups(
   }
   if (document.type === 'ELECTRONIC_AUTHORIZATION') {
     const cat = `${a.category ?? ''} ${a.status ?? ''}`.toLowerCase();
-    if (cat.includes('arrival card')) {
+    if (a.documentCode === 'AC-EVISA') {
+      lookups.push({
+        id: `doc:${document.id}:ac-evisa`,
+        label: 'Ascension e-Visa',
+        country: 'SH',
+        terms: ['ascension', 'e-visa', 'airbridge'],
+      });
+    } else if (a.documentCode === 'AT-PERMIT') {
+      lookups.push({
+        id: `doc:${document.id}:at-permit`,
+        label: 'Antarctic permit',
+        country: 'AQ',
+        terms: ['antarctic', 'treaty', 'operator permit'],
+      });
+    } else if (a.documentCode === 'G-CNMI-ETA') {
+      lookups.push({
+        id: `doc:${document.id}:g-cnmi`,
+        label: 'G-CNMI eTA',
+        terms: ['g-cnmi', 'guam', 'cnmi', 'hawaii', 'honolulu'],
+      });
+    } else if (a.documentCode === 'EVS-TAP') {
+      lookups.push({
+        id: `doc:${document.id}:evs-tap`,
+        label: 'EVS-TAP notice',
+        terms: ['evs-tap', 'suspended', 'saipan', 'cnmi'],
+      });
+    } else if (a.documentCode === 'US-ESTA') {
+      lookups.push({
+        id: `doc:${document.id}:esta`,
+        label: 'ESTA record',
+        country: 'US',
+        terms: [
+          'esta',
+          'hawaii',
+          'honolulu',
+          'united states',
+          'vwp',
+          'e-passport',
+        ],
+      });
+    } else if (a.documentCode === 'UK-ETA') {
+      lookups.push({
+        id: `doc:${document.id}:uk-eta`,
+        label: 'UK ETA record',
+        country: 'GB',
+        terms: ['uk eta', 'electronic travel authorisation', 'dual', 'british'],
+      });
+    } else if (cat.includes('arrival card')) {
       lookups.push({
         id: `doc:${document.id}:arrival`,
         label: 'Arrival card',
@@ -331,6 +431,7 @@ export function buildRuleMatches(
   };
 
   const nat = context.passenger.nationality;
+  const additionalNats = context.passenger.additionalNationalities ?? [];
   const natTerms = countrySearchTerms(nat);
   const res = context.passenger.residence;
   const hasAirside = context.itinerary.some((leg) => leg.transit === 'AIRSIDE');
@@ -370,13 +471,49 @@ export function buildRuleMatches(
       }
     }
 
+    // 1a. Additional nationalities (dual citizenship)
+    for (const extraNat of additionalNats) {
+      if (
+        matchesAny(text, countrySearchTerms(extraNat)) ||
+        matchesAny(text, ['dual citizen', 'dual national', 'own passport'])
+      ) {
+        add(rule.id, `Dual ${extraNat}`);
+      }
+    }
+
     // 1b. Final destination baseline entry rule on multi-jurisdiction routes
     if (
       finalCountry &&
-      rule.jurisdictionCountry === finalCountry &&
+      (rule.jurisdictionCountry === finalCountry ||
+        (!rule.jurisdictionCountry &&
+          rule.scope.destinationCountries.includes(finalCountry))) &&
       matchesAny(text, [
         'entry visa, arrival card and passport',
+        'entry visa, eta or canadian passport',
         'entry and passport-specific exemptions',
+        'visitor stays versus work permits',
+        'treaty operator permits',
+        'antarctic treaty',
+        'visa-free treaty zone',
+        'schengen re-entry after svalbard',
+        'separate territorial remark',
+        'territorial g-cnmi eta limits',
+        'suspended evs-tap',
+        'cofa exemption versus territorial waivers',
+        'extra-schengen visa exemptions',
+        'outside schengen',
+        'caribbean visas do not grant entry',
+        'british-irish visa scheme',
+        'common travel area limits',
+        'schengen alignment',
+        'non-schengen eu equivalency',
+        'exiting schengen requires',
+        '10-year issue-date',
+        'valid visa in an expired passport',
+        'uk eta passport link',
+        'vwp/esta requires',
+        'no sterile airside transit',
+        '240-hour visa-free transit',
       ])
     ) {
       add(rule.id, `${finalCountry} entry`);
@@ -407,6 +544,11 @@ export function buildRuleMatches(
         ])
       ) {
         add(rule.id, 'US PR');
+      } else if (
+        res.status === 'PERMANENT_RESIDENT' &&
+        matchesAny(text, ['residence permit', 'schengen residence'])
+      ) {
+        add(rule.id, `${res.country} PR`);
       }
     }
 
@@ -415,7 +557,18 @@ export function buildRuleMatches(
       hasGround &&
       (!rule.jurisdictionCountry ||
         transitCountries.has(rule.jurisdictionCountry)) &&
-      matchesAny(text, ['narita', 'haneda', 'airside', 'transfer'])
+      matchesAny(text, [
+        'narita',
+        'haneda',
+        'airside',
+        'transfer',
+        'saint-martin',
+        'andorra',
+        'gibraltar',
+        'road',
+        'open border',
+        'land border',
+      ])
     ) {
       add(rule.id, 'Ground transfer');
     } else if (
@@ -426,7 +579,10 @@ export function buildRuleMatches(
         'landside',
         'airside',
         'transfer',
-        'immigration clearance',
+        'transit',
+        'immigration',
+        'stopover',
+        're-entry',
         '96-hour',
         'vftf',
       ])
@@ -436,7 +592,13 @@ export function buildRuleMatches(
       hasAirside &&
       (!rule.jurisdictionCountry ||
         transitCountries.has(rule.jurisdictionCountry)) &&
-      matchesAny(text, ['airside', 'transfer', 'immigration clearance'])
+      matchesAny(text, [
+        'airside',
+        'airbridge',
+        'airhead',
+        'transfer',
+        'immigration clearance',
+      ])
     ) {
       add(rule.id, 'Airside');
     }
@@ -523,6 +685,37 @@ export function buildRuleMatches(
         ) {
           add(rule.id, 'U.S. visa');
         } else if (
+          a.documentCode === 'CARIBBEAN-VISA' &&
+          matchesAny(text, ['caribbean visa'])
+        ) {
+          add(rule.id, 'Caribbean visa');
+        } else if (
+          a.documentCode === 'UK-BIVS' &&
+          matchesAny(text, ['bivs', 'british-irish'])
+        ) {
+          add(rule.id, 'BIVS visa');
+        } else if (
+          doc.issuingCountry === 'GB' &&
+          matchesAny(text, ['uk visitor visa', 'uk visa', 'bivs', 'gibraltar'])
+        ) {
+          add(rule.id, 'UK visa');
+        } else if (
+          ['NO', 'DK', 'FR'].includes(doc.issuingCountry) &&
+          matchesAny(text, [
+            'schengen visa',
+            'territorial remark',
+            'cyprus',
+            'andorra',
+            'gibraltar',
+          ])
+        ) {
+          add(rule.id, 'Schengen visa');
+        } else if (
+          doc.issuingCountry === 'CL' &&
+          matchesAny(text, ['chile', 'punta arenas'])
+        ) {
+          add(rule.id, 'CL visa');
+        } else if (
           doc.issuingCountry === finalCountry &&
           matchesAny(titleLower, [
             'visitor permission',
@@ -536,6 +729,33 @@ export function buildRuleMatches(
       if (doc.type === 'ELECTRONIC_AUTHORIZATION') {
         const desc = `${a.category ?? ''} ${a.status ?? ''}`.toLowerCase();
         if (
+          a.documentCode === 'AC-EVISA' &&
+          matchesAny(text, ['ascension', 'e-visa'])
+        ) {
+          add(rule.id, 'Ascension e-Visa');
+        } else if (
+          a.documentCode === 'AT-PERMIT' &&
+          matchesAny(text, ['antarctic', 'operator permit'])
+        ) {
+          add(rule.id, 'Antarctic permit');
+        } else if (
+          a.documentCode === 'G-CNMI-ETA' &&
+          matchesAny(text, ['g-cnmi', 'guam', 'cnmi'])
+        ) {
+          add(rule.id, 'G-CNMI eTA');
+        } else if (
+          a.documentCode === 'EVS-TAP' &&
+          matchesAny(text, ['evs-tap', 'suspended'])
+        ) {
+          add(rule.id, 'EVS-TAP');
+        } else if (a.documentCode === 'US-ESTA' && matchesAny(text, ['esta'])) {
+          add(rule.id, 'ESTA');
+        } else if (
+          a.documentCode === 'UK-ETA' &&
+          matchesAny(text, ['uk eta', 'electronic travel authorisation'])
+        ) {
+          add(rule.id, 'UK ETA');
+        } else if (
           desc.includes('evisa') &&
           matchesAny(text, ['evisa', 'issuance notice'])
         ) {

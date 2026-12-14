@@ -1,0 +1,116 @@
+{
+  "id": "car-002",
+  "version": 1,
+  "title": "Dutch Schengen residence permit unlocking both halves of Saint-Martin",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-09. Fictional passenger, itinerary clocks and synthetic identifiers.",
+  "review": {
+    "reviewer": "Antigravity (AI source review)",
+    "reviewedDate": "2026-12-09",
+    "method": "Cross-checked NetherlandsWorldwide Caribbean visa exemptions and French Ministry for Europe and Foreign Affairs overseas/Schengen residence rules.",
+    "notes": "A valid Netherlands Schengen residence permit simultaneously exempts a Chinese national in Dutch Sint Maarten (SX), French Saint-Martin short transit/stay (MF), and Schengen mainland France (FR)."
+  },
+  "difficulty": "MEDIUM",
+  "ruleSnapshotId": "weird-corridors-rules-2026-12-09-v1",
+  "travelDate": "2026-12-09",
+  "itinerary": [
+    {
+      "from": "SAB",
+      "scheduledDeparture": "2026-12-09T16:10:00Z",
+      "to": "SXM",
+      "destinationCountry": "SX",
+      "transit": "LANDSIDE",
+      "separateTicket": true
+    },
+    {
+      "from": "SXM",
+      "transportMode": "GROUND",
+      "to": "SFG",
+      "destinationCountry": "MF",
+      "transit": "LANDSIDE",
+      "separateTicket": true
+    },
+    {
+      "from": "SFG",
+      "to": "ORY",
+      "destinationCountry": "FR",
+      "transit": "NONE",
+      "separateTicket": true
+    }
+  ],
+  "passenger": {
+    "displayName": "Mei-Ling Sun",
+    "nationality": "CN",
+    "residence": {
+      "country": "NL",
+      "status": "PERMANENT_RESIDENT"
+    }
+  },
+  "assumptions": [
+    "Confirmed hotel/ground transfer and onward rail ticket from Paris back to Rotterdam are in order."
+  ],
+  "documents": [
+    {
+      "id": "passport",
+      "type": "PASSPORT",
+      "issuingCountry": "CN",
+      "holder": "Mei-Ling Sun",
+      "validFrom": "2023-03-01",
+      "validUntil": "2033-03-01",
+      "attributes": {
+        "passportKind": "ORDINARY",
+        "biometric": true,
+        "number": "CN-SYNTHETIC-832"
+      }
+    },
+    {
+      "id": "nl-residence",
+      "type": "RESIDENCE_PERMIT",
+      "issuingCountry": "NL",
+      "holder": "Mei-Ling Sun",
+      "validFrom": "2024-05-01",
+      "validUntil": "2029-05-01",
+      "attributes": {
+        "documentCode": "EU-RP",
+        "category": "Permanent Residence Card (Verblijfsvergunning · Schengen State)",
+        "status": "Valid Netherlands Schengen residence permit",
+        "destinationCountry": "NL",
+        "number": "NL-RP-832"
+      }
+    }
+  ],
+  "initiallyPresentedDocumentIds": ["passport"],
+  "clues": [
+    "I'm heading home to Europe via Sint Maarten, a taxi to Grand Case on the French side, and the flight to Paris Orly. I don't have Caribbean or French visa stickers, just my Dutch residence card."
+  ],
+  "questions": [
+    {
+      "id": "ask-nl-residence",
+      "label": "Ask to inspect her Netherlands Schengen residence permit",
+      "response": "Mei-Ling presents her valid Dutch permanent residence card (Verblijfsvergunning), valid through 2029.",
+      "revealsDocumentIds": ["nl-residence"],
+      "justified": true,
+      "kind": "PASSENGER"
+    },
+    {
+      "id": "ask-caribbean-visa",
+      "label": "Ask for a separate Dutch Caribbean or French overseas visa",
+      "response": "She confirms she has no separate Caribbean or French overseas visa stickers because her Schengen residence permit covers all three jurisdictions.",
+      "revealsDocumentIds": [],
+      "justified": false,
+      "kind": "PASSENGER"
+    }
+  ],
+  "resolution": {
+    "expectedDecision": "CHECK_IN",
+    "paths": [
+      {
+        "id": "nl-schengen-rp-triple-clear",
+        "requiredDocumentIds": ["passport", "nl-residence"],
+        "requiredQuestionIds": ["ask-nl-residence"]
+      }
+    ]
+  },
+  "rationale": "A valid Netherlands Schengen residence permit unlocks every jurisdiction on this split-island journey: it exempts Mei-Ling from a Dutch Caribbean visa in Sint Maarten (SX), grants short-stay/transit exemption in French Saint-Martin (MF), and authorizes entry into Schengen mainland France (ORY).",
+  "ruleIds": ["cor-sx-dutch-carib", "cor-mf-french-overseas", "cor-fr-schengen"]
+}

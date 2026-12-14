@@ -1,0 +1,123 @@
+{
+  "id": "trn-014",
+  "version": 1,
+  "title": "UK DATV & Landside TWOV: Netherlands EU-RP exempts Chinese traveller from UK DATV, but Canadian visa electronic carrier check returns an unresolved mismatch",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-14 against primary government publications. Generated deterministically from a reviewed parametric rule blueprint; Air Beluga, passengers, documents and operational checks are fictional.",
+  "review": {
+    "reviewer": "Antigravity (AI source review)",
+    "reviewedDate": "2026-12-14",
+    "method": "OFFICIAL_SOURCE_CROSS_CHECK",
+    "notes": "Parametric blueprint (012-transit-zone-nightmares / UK DATV & Landside TWOV / eu-rp-datv-clear-ca-carrier-conflict) cross-checked against live official government publications on 2026-12-14; not independent human or legal advice."
+  },
+  "difficulty": "HARD",
+  "ruleSnapshotId": "weird-cases-2026-12-14-v1",
+  "travelDate": "2026-12-14",
+  "itinerary": [
+    {
+      "from": "SIN",
+      "to": "LHR",
+      "destinationCountry": "GB",
+      "transit": "AIRSIDE",
+      "separateTicket": false,
+      "scheduledDeparture": "2026-12-14T15:20:00Z"
+    },
+    {
+      "from": "LHR",
+      "to": "YYZ",
+      "destinationCountry": "CA",
+      "transit": "NONE",
+      "separateTicket": false
+    }
+  ],
+  "passenger": {
+    "displayName": "Qiang Xie",
+    "nationality": "CN",
+    "residence": {
+      "country": "NL",
+      "status": "PERMANENT_RESIDENT"
+    }
+  },
+  "assumptions": [
+    "Under fictional carrier policy, when UK DATV exemption is clear via a valid EEA residence card (EU-RP) but Canada’s Interactive Advance Passenger Information check returns an unresolved visa-foil discrepancy, escalate to a supervisor."
+  ],
+  "documents": [
+    {
+      "id": "passport",
+      "type": "PASSPORT",
+      "issuingCountry": "CN",
+      "holder": "Qiang Xie",
+      "validFrom": "2022-03-10",
+      "validUntil": "2032-03-10",
+      "attributes": {
+        "number": "CN-SYN-TRN014-01",
+        "passportKind": "ORDINARY",
+        "biometric": true
+      }
+    },
+    {
+      "id": "nl-rp",
+      "type": "RESIDENCE_PERMIT",
+      "issuingCountry": "NL",
+      "holder": "Qiang Xie",
+      "validFrom": "2024-01-15",
+      "validUntil": "2029-01-15",
+      "attributes": {
+        "number": "NL-SYN-TRN014-RP",
+        "documentCode": "EU-RP",
+        "category": "EU/Schengen uniform residence card",
+        "status": "Permanent resident — Verblijfsvergunning",
+        "destinationCountry": "NL"
+      }
+    },
+    {
+      "id": "ca-visa",
+      "type": "VISA",
+      "issuingCountry": "CA",
+      "holder": "Qiang Xie",
+      "validFrom": "2026-05-01",
+      "validUntil": "2030-05-01",
+      "attributes": {
+        "number": "CA-SYN-TRN014-V1",
+        "category": "Visitor Visa (V-1)",
+        "destinationCountry": "CA",
+        "entriesRemaining": 99,
+        "status": "Carrier system alert: foil number unreadable / liaison retry timed out"
+      }
+    }
+  ],
+  "initiallyPresentedDocumentIds": ["passport", "nl-rp"],
+  "clues": [
+    "My Dutch residence card exempts me from a UK airside transit visa at Heathrow, and I have a Canadian visitor visa for Toronto."
+  ],
+  "questions": [
+    {
+      "id": "ask-ca-visa",
+      "label": "Inspect the Canadian visitor visa and verify via carrier system",
+      "response": "Here is my Canadian visa—the counter scanner flags a foil-number mismatch and the IRCC carrier helpline timed out.",
+      "revealsDocumentIds": ["ca-visa"],
+      "justified": true,
+      "kind": "DOCUMENT_CHECK"
+    },
+    {
+      "id": "retry-ircc",
+      "label": "Retry Canadian carrier boarding authorization check",
+      "response": "Retry still returns a manual-review hold with no final board or no-board instruction before cutoff.",
+      "revealsDocumentIds": [],
+      "justified": true,
+      "kind": "DOCUMENT_CHECK"
+    }
+  ],
+  "resolution": {
+    "expectedDecision": "ESCALATE",
+    "paths": [
+      {
+        "id": "primary-path",
+        "requiredDocumentIds": ["passport", "nl-rp", "ca-visa"],
+        "requiredQuestionIds": ["ask-ca-visa", "retry-ircc"]
+      }
+    ]
+  },
+  "rationale": "The valid Netherlands EU-RP exempts the passenger from a UK DATV at LHR, so Heathrow transit is not a rule failure. However, the unresolved Canadian carrier verification hold on the visa foil requires supervisor escalation under fictional carrier policy.",
+  "ruleIds": ["wc-uk-datv", "wc-ca-entry-transit", "wc-carrier-escalation"]
+}

@@ -1,0 +1,95 @@
+{
+  "id": "trn-006",
+  "version": 1,
+  "title": "UK DATV & Landside TWOV: Indian DATV national connecting airside at LHR is exempt from UK DATV by holding a valid Canadian visa",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-14 against primary government publications. Generated deterministically from a reviewed parametric rule blueprint; Air Beluga, passengers, documents and operational checks are fictional.",
+  "review": {
+    "reviewer": "Antigravity (AI source review)",
+    "reviewedDate": "2026-12-14",
+    "method": "OFFICIAL_SOURCE_CROSS_CHECK",
+    "notes": "Parametric blueprint (012-transit-zone-nightmares / UK DATV & Landside TWOV / datv-exempt-ca-visa) cross-checked against live official government publications on 2026-12-14; not independent human or legal advice."
+  },
+  "difficulty": "EASY",
+  "ruleSnapshotId": "weird-cases-2026-12-14-v1",
+  "travelDate": "2026-12-14",
+  "itinerary": [
+    {
+      "from": "SIN",
+      "to": "LHR",
+      "destinationCountry": "GB",
+      "transit": "AIRSIDE",
+      "separateTicket": false,
+      "scheduledDeparture": "2026-12-14T15:20:00Z"
+    },
+    {
+      "from": "LHR",
+      "to": "YYZ",
+      "destinationCountry": "CA",
+      "transit": "NONE",
+      "separateTicket": false
+    }
+  ],
+  "passenger": {
+    "displayName": "Nikhil Bhattacharya",
+    "nationality": "IN"
+  },
+  "assumptions": [
+    "Baggage is checked through to YYZ and both flights operate within Heathrow airside transit."
+  ],
+  "documents": [
+    {
+      "id": "passport",
+      "type": "PASSPORT",
+      "issuingCountry": "IN",
+      "holder": "Nikhil Bhattacharya",
+      "validFrom": "2021-09-12",
+      "validUntil": "2031-09-12",
+      "attributes": {
+        "number": "IN-SYN-TRN006-01",
+        "passportKind": "ORDINARY",
+        "biometric": true
+      }
+    },
+    {
+      "id": "ca-visa",
+      "type": "VISA",
+      "issuingCountry": "CA",
+      "holder": "Nikhil Bhattacharya",
+      "validFrom": "2026-03-01",
+      "validUntil": "2030-03-01",
+      "attributes": {
+        "number": "CA-SYN-TRN006-V1",
+        "category": "Visitor Visa (V-1)",
+        "destinationCountry": "CA",
+        "entriesRemaining": 99
+      }
+    }
+  ],
+  "initiallyPresentedDocumentIds": ["passport"],
+  "clues": [
+    "I stay airside at Heathrow on one ticket to Toronto. I don’t have a UK transit visa—does my Canadian visa cover me?"
+  ],
+  "questions": [
+    {
+      "id": "ask-ca-visa",
+      "label": "Ask to inspect the Canadian visa",
+      "response": "Here is my valid multiple-entry Canadian visitor visa.",
+      "revealsDocumentIds": ["ca-visa"],
+      "justified": true,
+      "kind": "PASSENGER"
+    }
+  ],
+  "resolution": {
+    "expectedDecision": "CHECK_IN",
+    "paths": [
+      {
+        "id": "primary-path",
+        "requiredDocumentIds": ["passport", "ca-visa"],
+        "requiredQuestionIds": ["ask-ca-visa"]
+      }
+    ]
+  },
+  "rationale": "Although Indian nationals normally need a UK Direct Airside Transit Visa (DATV), GOV.UK explicitly exempts holders of a valid Canadian visa who remain airside at LHR.",
+  "ruleIds": ["wc-uk-datv", "wc-ca-entry-transit"]
+}

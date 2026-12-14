@@ -1,0 +1,104 @@
+{
+  "id": "trn-016",
+  "version": 1,
+  "title": "China 240h Visa-Free Transit: Indonesian national is eligible for China 240h TWOV to Hong Kong, but onward PVG → HKG PNR shows WAITLISTED and confirmation times out",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-14 against primary government publications. Generated deterministically from a reviewed parametric rule blueprint; Air Beluga, passengers, documents and operational checks are fictional.",
+  "review": {
+    "reviewer": "Antigravity (AI source review)",
+    "reviewedDate": "2026-12-14",
+    "method": "OFFICIAL_SOURCE_CROSS_CHECK",
+    "notes": "Parametric blueprint (012-transit-zone-nightmares / China 240h Visa-Free Transit / id-twov-waitlisted-onward-pnr) cross-checked against live official government publications on 2026-12-14; not independent human or legal advice."
+  },
+  "difficulty": "HARD",
+  "ruleSnapshotId": "weird-cases-2026-12-14-v1",
+  "travelDate": "2026-12-14",
+  "itinerary": [
+    {
+      "from": "SIN",
+      "to": "PVG",
+      "destinationCountry": "CN",
+      "transit": "LANDSIDE",
+      "separateTicket": false,
+      "scheduledDeparture": "2026-12-14T15:20:00Z"
+    },
+    {
+      "from": "PVG",
+      "to": "HKG",
+      "destinationCountry": "HK",
+      "transit": "NONE",
+      "separateTicket": true,
+      "scheduledDeparture": "2026-12-16T16:00:00Z"
+    }
+  ],
+  "passenger": {
+    "displayName": "Aditya Rahmawati",
+    "nationality": "ID"
+  },
+  "assumptions": [
+    "Indonesia is eligible for China’s 240-hour visa-free transit and Hong Kong SAR visa-free entry. Under fictional carrier policy, a WAITLISTED onward seat whose partner carrier verification times out must be escalated."
+  ],
+  "documents": [
+    {
+      "id": "passport",
+      "type": "PASSPORT",
+      "issuingCountry": "ID",
+      "holder": "Aditya Rahmawati",
+      "validFrom": "2022-06-15",
+      "validUntil": "2032-06-15",
+      "attributes": {
+        "number": "ID-SYN-TRN016-01",
+        "passportKind": "ORDINARY",
+        "biometric": true
+      }
+    },
+    {
+      "id": "hk-ticket",
+      "type": "ONWARD_TICKET",
+      "issuingCountry": "HK",
+      "holder": "Aditya Rahmawati",
+      "validFrom": "2026-12-14",
+      "validUntil": "2026-12-16",
+      "attributes": {
+        "bookingReference": "AB-HKG-WL16",
+        "destinationCountry": "HK",
+        "category": "Separate ticket · PVG → HKG (48h layover)",
+        "status": "WAITLISTED — seat confirmation pending"
+      }
+    }
+  ],
+  "initiallyPresentedDocumentIds": ["passport", "hk-ticket"],
+  "clues": [
+    "Indonesia is on China’s 240-hour transit list and I’m going onward to Hong Kong—my travel agent says the Shanghai–Hong Kong seat cleared an hour ago."
+  ],
+  "questions": [
+    {
+      "id": "check-pnr",
+      "label": "Verify PVG → HKG onward booking status with partner carrier",
+      "response": "Partner airline GDS link still displays WAITLISTED and the confirmation query timed out before cutoff.",
+      "revealsDocumentIds": [],
+      "justified": true,
+      "kind": "DOCUMENT_CHECK"
+    },
+    {
+      "id": "ask-cn-visa",
+      "label": "Ask whether the passenger holds a Chinese visa as backup",
+      "response": "No Chinese visa—only the 240-hour transit itinerary.",
+      "revealsDocumentIds": [],
+      "justified": true,
+      "kind": "PASSENGER"
+    }
+  ],
+  "resolution": {
+    "expectedDecision": "ESCALATE",
+    "paths": [
+      {
+        "id": "primary-path",
+        "requiredDocumentIds": ["passport", "hk-ticket"],
+        "requiredQuestionIds": ["check-pnr", "ask-cn-visa"]
+      }
+    ]
+  },
+  "rationale": "Indonesian citizens qualify for China’s 240-hour visa-free transit onward to Hong Kong SAR ONLY with a confirmed onward seat. Because the PNR still shows WAITLISTED and partner verification timed out, escalate under fictional carrier policy.",
+  "ruleIds": ["wc-cn-twov-240", "wc-carrier-escalation"]
+}

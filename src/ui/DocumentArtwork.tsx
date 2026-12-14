@@ -31,6 +31,21 @@ const TILE: Record<string, number> = {
   HK: 11,
 };
 
+const CORRIDOR_TILE: Record<string, number> = {
+  SH: 0,
+  FK: 1,
+  CL: 2,
+  AQ: 3,
+  NO: 4,
+  DK: 5,
+  IS: 6,
+  NL: 7,
+  PW: 8,
+  FM: 9,
+  MH: 10,
+  SX: 11,
+};
+
 function Field({
   label,
   value,
@@ -542,7 +557,10 @@ function Surface({
   design: DocumentDesign;
   back: boolean;
 }) {
-  const tile = TILE[document.issuingCountry];
+  const v1Tile = TILE[document.issuingCountry];
+  const corridorTile =
+    v1Tile === undefined ? CORRIDOR_TILE[document.issuingCountry] : undefined;
+  const tile = v1Tile ?? corridorTile;
   const style = {
     '--art-accent': design.accent,
     '--art-paper': design.paper,
@@ -559,6 +577,7 @@ function Surface({
     case 'uk-residence-card':
     case 'us-residence-card':
     case 'ca-residence-card':
+    case 'eu-residence-card':
       body = <ResidentCard document={document} design={design} back={back} />;
       break;
     case 'visa-sticker':
@@ -590,7 +609,7 @@ function Surface({
   }
   return (
     <div
-      className={`document-art art-layout-${design.layout} art-issuer-${document.issuingCountry.toLowerCase()} ${tile === undefined ? 'art-no-pattern' : ''}`}
+      className={`document-art art-layout-${design.layout} art-issuer-${document.issuingCountry.toLowerCase()} ${corridorTile !== undefined ? 'art-atlas-corridors' : ''} ${tile === undefined ? 'art-no-pattern' : ''}`}
       data-design={design.id}
       style={style}
     >

@@ -1,0 +1,29 @@
+{
+  "id": "011-split-island-caribbean",
+  "title": "Split-Island Caribbean & France",
+  "departureAirport": "SAB",
+  "airline": "Air Beluga",
+  "corridor": {
+    "series": "Weird Corridors",
+    "tagline": "Saba's 400m runway, Sint Maarten's open island border into French Saint-Martin, and Paris.",
+    "stops": ["SXM", "SFG", "ORY"],
+    "sources": [
+      {
+        "url": "https://www.winair.sx/destinations",
+        "publisher": "Winair",
+        "verifiedDate": "2026-12-09"
+      },
+      {
+        "url": "https://www.netherlandsworldwide.nl/caribbean-visa",
+        "publisher": "NetherlandsWorldwide (Ministry of Foreign Affairs)",
+        "verifiedDate": "2026-12-09"
+      }
+    ]
+  },
+  "flightLabel": "Air Beluga · SAB (Saba) → SXM → [GROUND] SFG → ORY / CDG",
+  "scheduledDeparture": "2026-12-09T16:10:00Z",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-09. Part of the Weird Corridors series. Air Beluga, passengers, documents and operational checks are fictional; Saba's 400m runway and split-island Saint-Martin inspire the geography.",
+  "caseIds": ["car-001", "car-002", "car-003", "car-004"],
+  "tutorial": "You are checking in at Saba (SAB, the world's shortest commercial runway) for hops into Dutch Sint Maarten (SXM), ground crossings across the open island border to French Saint-Martin (SFG), and flights onward to Paris. Dutch Caribbean exemptions do not cross the island border into French or Schengen rules. Travel date: 9 December 2026."
+}

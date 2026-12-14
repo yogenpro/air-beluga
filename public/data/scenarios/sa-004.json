@@ -1,0 +1,145 @@
+{
+  "id": "sa-004",
+  "version": 1,
+  "title": "Antarctic glaciologist with Chilean visa surname mismatch",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-09. Fictional passenger, itinerary clocks and synthetic identifiers.",
+  "review": {
+    "reviewer": "Antigravity (AI source review)",
+    "reviewedDate": "2026-12-09",
+    "method": "Cross-checked Servicio Nacional de Migraciones de Chile, Antarctic Treaty Madrid Protocol, Ascension airbridge transit and Falklands airside transit guidance.",
+    "notes": "Ascension and Falklands are airside transfers and Antarctic operator permit is valid, but Chilean consular visa prints 'Subramaniam' instead of passport surname 'Subramanian', and carrier liaison cannot resolve admissibility before check-in closes."
+  },
+  "difficulty": "HARD",
+  "ruleSnapshotId": "weird-corridors-rules-2026-12-09-v1",
+  "travelDate": "2026-12-09",
+  "itinerary": [
+    {
+      "from": "HLE",
+      "scheduledDeparture": "2026-12-09T14:30:00Z",
+      "to": "ASI",
+      "destinationCountry": "SH",
+      "transit": "AIRSIDE",
+      "separateTicket": false
+    },
+    {
+      "from": "ASI",
+      "to": "MPN",
+      "destinationCountry": "FK",
+      "transit": "AIRSIDE",
+      "separateTicket": false
+    },
+    {
+      "from": "MPN",
+      "to": "PUQ",
+      "destinationCountry": "CL",
+      "transit": "LANDSIDE",
+      "separateTicket": false
+    },
+    {
+      "from": "PUQ",
+      "to": "TNM",
+      "destinationCountry": "AQ",
+      "transit": "NONE",
+      "separateTicket": false
+    }
+  ],
+  "passenger": {
+    "displayName": "Meera Subramanian",
+    "nationality": "IN"
+  },
+  "assumptions": [
+    "Polar medical evacuation insurance, Punta Arenas hotel booking and confirmed return itinerary are verified.",
+    "Air Beluga escalation policy refers unresolved passport-to-visa identity discrepancies to carrier liaison/supervisor."
+  ],
+  "documents": [
+    {
+      "id": "passport",
+      "type": "PASSPORT",
+      "issuingCountry": "IN",
+      "holder": "Meera Subramanian",
+      "validFrom": "2023-02-01",
+      "validUntil": "2033-02-01",
+      "attributes": {
+        "passportKind": "ORDINARY",
+        "biometric": true,
+        "number": "IN-SYNTHETIC-804"
+      }
+    },
+    {
+      "id": "chile-visa",
+      "type": "VISA",
+      "issuingCountry": "CL",
+      "holder": "Meera Subramaniam",
+      "validFrom": "2026-11-01",
+      "validUntil": "2027-02-28",
+      "attributes": {
+        "category": "Chilean Consular Tourist Visa (Multiple Entry)",
+        "destinationCountry": "CL",
+        "entriesRemaining": 2,
+        "linkedPassportNumber": "IN-SYNTHETIC-804"
+      }
+    },
+    {
+      "id": "antarctic-permit",
+      "type": "ELECTRONIC_AUTHORIZATION",
+      "issuingCountry": "AQ",
+      "holder": "Meera Subramanian",
+      "validFrom": "2026-11-15",
+      "validUntil": "2027-03-15",
+      "attributes": {
+        "documentCode": "AT-PERMIT",
+        "category": "Antarctic Treaty expedition operator environmental permit (King George Island)",
+        "destinationCountry": "AQ",
+        "status": "APPROVED",
+        "linkedPassportNumber": "IN-SYNTHETIC-804"
+      }
+    }
+  ],
+  "initiallyPresentedDocumentIds": [
+    "passport",
+    "chile-visa",
+    "antarctic-permit"
+  ],
+  "clues": [
+    "My expedition permit and multi-entry Chilean visa are all here—though the consulate spelled the last letter of my surname with an 'm' instead of an 'n' even though my passport number matches."
+  ],
+  "questions": [
+    {
+      "id": "verify-chile-mismatch",
+      "label": "Check Chilean visa surname discrepancy with carrier liaison",
+      "response": "Simulated carrier liaison confirms passport number IN-SYNTHETIC-804 matches the consular issuance log, but Punta Arenas border liaison has not yet confirmed whether the 'Subramaniam' spelling discrepancy is acceptable for dual entry and return. Supervisor escalation is required.",
+      "revealsDocumentIds": [],
+      "justified": true,
+      "kind": "DOCUMENT_CHECK"
+    },
+    {
+      "id": "confirm-airside-islands",
+      "label": "Confirm airside transit handling at Ascension and Mount Pleasant",
+      "response": "Through-check records confirm Meera stays airside at both Ascension Island and Mount Pleasant, leaving the Chilean visa identity discrepancy as the sole unresolved issue.",
+      "revealsDocumentIds": [],
+      "justified": true,
+      "kind": "DOCUMENT_CHECK"
+    }
+  ],
+  "resolution": {
+    "expectedDecision": "ESCALATE",
+    "paths": [
+      {
+        "id": "escalate-chile-visa-name",
+        "requiredDocumentIds": ["passport", "chile-visa", "antarctic-permit"],
+        "requiredQuestionIds": [
+          "verify-chile-mismatch",
+          "confirm-airside-islands"
+        ]
+      }
+    ]
+  },
+  "rationale": "Meera clears Ascension and Falklands via airside transit and holds a valid Antarctic Treaty operator permit, but her multiple-entry Chilean visa prints 'Meera Subramaniam' while her passport reads 'Meera Subramanian'. Because carrier verification could not confirm whether Punta Arenas immigration will accept the spelling mismatch for outbound and return entry, escalate rather than silently checking in or issuing a determinate refusal.",
+  "ruleIds": [
+    "cor-sh-ascension",
+    "cor-fk-entry",
+    "cor-cl-gateway",
+    "cor-aq-antarctica"
+  ]
+}

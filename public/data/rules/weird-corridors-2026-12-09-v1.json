@@ -1,0 +1,301 @@
+{
+  "id": "weird-corridors-rules-2026-12-09-v1",
+  "asOfDate": "2026-12-09",
+  "reviewedDate": "2026-12-09",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-09. Air Beluga, passengers, documents and operational checks are fictional. Real remote corridors inspire the geography; no airline affiliation or independent human review is claimed.",
+  "rules": [
+    {
+      "id": "cor-sh-ascension",
+      "title": "Ascension Island: e-visa required, even for British citizens",
+      "body": "Ascension Island is a British Overseas Territory with its own immigration control and no visa on arrival. Nearly all visitors—including full British citizens—require an approved Ascension e-Visa in advance, plus medical evacuation insurance, to disembark or stay on the island. Exception: passengers transiting airside through the Ascension airhead en route to or from the Falkland Islands without leaving the aircraft/transit lounge do not require an Ascension e-Visa. Active-duty HM Armed Forces personnel on orders are also exempt.",
+      "jurisdictionCountry": "SH",
+      "scope": {
+        "departureAirports": ["HLE"],
+        "destinationCountries": ["FK", "CL", "AQ"],
+        "transitCountries": ["SH", "FK", "CL"]
+      },
+      "sources": [
+        {
+          "url": "https://www.ascension-visas.com/",
+          "publisher": "Ascension Island Government E-Visa Portal",
+          "verifiedDate": "2026-12-09"
+        },
+        {
+          "url": "https://www.ascension.gov.ac/travel-and-shipping",
+          "publisher": "Ascension Island Government",
+          "verifiedDate": "2026-12-09"
+        }
+      ]
+    },
+    {
+      "id": "cor-fk-entry",
+      "title": "Falkland Islands: visitor stays versus work permits",
+      "body": "British, Canadian and other visa-exempt nationals may visit the Falkland Islands without a prior visa for up to one month with a valid passport, confirmed return/onward ticket, accommodation and sufficient funds. Employment or paid contract work is strictly prohibited on visitor status: travellers entering to work must hold an issued Falkland Islands work permit before travel. Direct airside connections that do not clear Falklands immigration do not require visitor admission.",
+      "jurisdictionCountry": "FK",
+      "scope": {
+        "departureAirports": ["HLE"],
+        "destinationCountries": ["FK", "AQ"],
+        "transitCountries": ["SH", "FK", "CL"]
+      },
+      "sources": [
+        {
+          "url": "https://www.gov.uk/foreign-travel-advice/falkland-islands/entry-requirements",
+          "publisher": "UK Foreign, Commonwealth & Development Office",
+          "verifiedDate": "2026-12-09"
+        },
+        {
+          "url": "https://www.falklandislands.com/plan-your-trip/entry-requirements",
+          "publisher": "Falkland Islands Tourist Board",
+          "verifiedDate": "2026-12-09"
+        }
+      ]
+    },
+    {
+      "id": "cor-cl-gateway",
+      "title": "Chile (Punta Arenas): Antarctic gateway entry and consular visas",
+      "body": "Flights to King George Island depart landside from Punta Arenas, Chile, and return through Chilean immigration. British and Canadian tourists are visa-exempt for short stays, while Indian ordinary-passport travellers require a valid Chilean consular visa matching the traveller's passport identity and covering required entries through Punta Arenas. A holder-name discrepancy between passport and visa that cannot be resolved at check-in requires carrier escalation rather than silent acceptance.",
+      "jurisdictionCountry": "CL",
+      "scope": {
+        "departureAirports": ["HLE"],
+        "destinationCountries": ["CL", "AQ"],
+        "transitCountries": ["SH", "FK", "CL"]
+      },
+      "sources": [
+        {
+          "url": "https://serviciomigraciones.cl/",
+          "publisher": "Servicio Nacional de Migraciones de Chile",
+          "verifiedDate": "2026-12-09"
+        }
+      ]
+    },
+    {
+      "id": "cor-aq-antarctica",
+      "title": "Antarctica: no sovereign visa, but Treaty operator permits apply",
+      "body": "Antarctica has no sovereign border agency and issues no national visa. Instead, under the Protocol on Environmental Protection to the Antarctic Treaty, travellers flying to King George Island (TNM) must travel under a confirmed expedition operator environmental permit and carry polar medical evacuation coverage. Entry gating therefore depends on both the confirmed Antarctic operator permit and full immigration eligibility at the departure/return gateway in Punta Arenas, Chile.",
+      "jurisdictionCountry": "AQ",
+      "scope": {
+        "departureAirports": ["HLE"],
+        "destinationCountries": ["AQ"],
+        "transitCountries": ["SH", "FK", "CL"]
+      },
+      "sources": [
+        {
+          "url": "https://www.ats.aq/e/protocol.html",
+          "publisher": "Secretariat of the Antarctic Treaty",
+          "verifiedDate": "2026-12-09"
+        }
+      ]
+    },
+    {
+      "id": "cor-sj-svalbard",
+      "title": "Svalbard: visa-free treaty zone, outside Schengen",
+      "body": "Under the 1920 Svalbard Treaty, Svalbard is part of the Kingdom of Norway and requires no visa or residence permit for entry by any nationality. Crucially, however, Svalbard lies outside the Schengen Area: flying from Oslo to Longyearbyen formally exits Schengen, and flying back to mainland Norway requires a fresh Schengen entry.",
+      "jurisdictionCountry": "SJ",
+      "scope": {
+        "departureAirports": ["KEF"],
+        "destinationCountries": ["SJ", "NO"],
+        "transitCountries": ["NO", "SJ"]
+      },
+      "sources": [
+        {
+          "url": "https://www.sysselmesteren.no/en/entry-and-residence/",
+          "publisher": "Governor of Svalbard (Sysselmesteren)",
+          "verifiedDate": "2026-12-09"
+        },
+        {
+          "url": "https://www.udi.no/en/want-to-apply/visit-and-holiday/visitors-visa-to-norway/",
+          "publisher": "Norwegian Directorate of Immigration (UDI)",
+          "verifiedDate": "2026-12-09"
+        }
+      ]
+    },
+    {
+      "id": "cor-no-schengen",
+      "title": "Mainland Norway: Schengen re-entry after Svalbard",
+      "body": "Visa-required nationals (such as Indian ordinary-passport holders) travelling from mainland Norway to Svalbard and returning via Oslo must hold a double-entry or multiple-entry Schengen visa with an unused entry remaining, or a valid Schengen residence permit. A single-entry Schengen visa already used to enter Schengen is consumed upon departing Oslo for Svalbard and cannot authorize the return flight back into Oslo.",
+      "jurisdictionCountry": "NO",
+      "scope": {
+        "departureAirports": ["KEF"],
+        "destinationCountries": ["NO", "SJ"],
+        "transitCountries": ["NO", "SJ"]
+      },
+      "sources": [
+        {
+          "url": "https://www.udi.no/en/want-to-apply/visit-and-holiday/visitors-visa-to-norway/",
+          "publisher": "Norwegian Directorate of Immigration (UDI)",
+          "verifiedDate": "2026-12-09"
+        }
+      ]
+    },
+    {
+      "id": "cor-gl-danish",
+      "title": "Greenland: separate territorial remark or Schengen residence permit",
+      "body": "Greenland is part of the Kingdom of Denmark but lies outside both the EU and the Schengen Area. A standard Schengen short-stay visa is NOT valid for Greenland unless explicitly endorsed 'Valid for Greenland'. Positive exception: third-country nationals (such as Chinese or Indonesian citizens) who hold a valid residence permit issued by Denmark or another Schengen member state may visit Greenland for up to 90 days without a separate Greenland visa. If a visa sticker's territorial endorsement is illegible or conflicts with carrier verification, escalate rather than guessing.",
+      "jurisdictionCountry": "GL",
+      "scope": {
+        "departureAirports": ["KEF"],
+        "destinationCountries": ["GL"],
+        "transitCountries": ["DK"]
+      },
+      "sources": [
+        {
+          "url": "https://www.nyidanmark.dk/en-GB/You-want-to-apply/Short-stay-visa/Visa-to-the-Faroe-Island-or-Greenland",
+          "publisher": "Danish Immigration Service (Ny i Danmark)",
+          "verifiedDate": "2026-12-09"
+        }
+      ]
+    },
+    {
+      "id": "cor-fo-danish",
+      "title": "Faroe Islands: separate territorial remark or Schengen residence permit",
+      "body": "The Faroe Islands belong to the Kingdom of Denmark but are outside both the EU and the Schengen Area. A standard multiple-entry Schengen visa issued by Norway or another Schengen state does NOT authorize entry to Vágar (FAE) unless it explicitly states 'Valid for the Faroe Islands'. Holders of a valid residence permit issued by Denmark or another Schengen state are exempt for short visits up to 90 days.",
+      "jurisdictionCountry": "FO",
+      "scope": {
+        "departureAirports": ["KEF"],
+        "destinationCountries": ["FO"],
+        "transitCountries": ["DK"]
+      },
+      "sources": [
+        {
+          "url": "https://www.nyidanmark.dk/en-GB/You-want-to-apply/Short-stay-visa/Visa-to-the-Faroe-Island-or-Greenland",
+          "publisher": "Danish Immigration Service (Ny i Danmark)",
+          "verifiedDate": "2026-12-09"
+        }
+      ]
+    },
+    {
+      "id": "cor-gu-cnmi-vwp",
+      "title": "Guam & CNMI: territorial G-CNMI eTA limits",
+      "body": "Eligible travellers (including Hong Kong SAR passport holders with a Hong Kong Permanent Identity Card) may enter Guam and the Northern Mariana Islands for up to 45 days using an approved Guam-CNMI eTA. However, G-CNMI eTA admission is strictly territorial: it NEVER authorizes onward travel or transit to Hawaii (HNL) or the U.S. mainland. Separate U.S. visa or global ESTA eligibility is mandatory for any itinerary continuing to Honolulu.",
+      "jurisdictionCountry": "GU",
+      "scope": {
+        "departureAirports": ["ROR"],
+        "destinationCountries": ["GU", "MP", "US"],
+        "transitCountries": ["GU", "MP", "MH"]
+      },
+      "sources": [
+        {
+          "url": "https://g-cnmi-eta.cbp.dhs.gov/",
+          "publisher": "U.S. Customs and Border Protection (CBP)",
+          "verifiedDate": "2026-12-09"
+        },
+        {
+          "url": "https://www.dhs.gov/travel-document-requirements",
+          "publisher": "U.S. Department of Homeland Security (DHS)",
+          "verifiedDate": "2026-12-09"
+        }
+      ]
+    },
+    {
+      "id": "cor-mp-cnmi",
+      "title": "Northern Mariana Islands (Saipan): suspended EVS-TAP program",
+      "body": "DHS and CBP suspended the CNMI Economic Vitality & Security Travel Authorization Program (EVS-TAP), which previously allowed certain PRC nationals visa-free entry strictly into Saipan and the CNMI. Nationals of the People's Republic of China cannot board flights to Guam or Saipan using a suspended EVS-TAP notice and must hold a valid U.S. visitor visa (such as B-1/B-2).",
+      "jurisdictionCountry": "MP",
+      "scope": {
+        "departureAirports": ["ROR"],
+        "destinationCountries": ["MP"],
+        "transitCountries": ["GU"]
+      },
+      "sources": [
+        {
+          "url": "https://www.dhs.gov/travel-document-requirements",
+          "publisher": "U.S. Department of Homeland Security (DHS)",
+          "verifiedDate": "2026-12-09"
+        },
+        {
+          "url": "https://g-cnmi-eta.cbp.dhs.gov/",
+          "publisher": "U.S. Customs and Border Protection (CBP)",
+          "verifiedDate": "2026-12-09"
+        }
+      ]
+    },
+    {
+      "id": "cor-us-cofa-mainland",
+      "title": "United States & Hawaii: COFA exemption versus global ESTA/visa",
+      "body": "Continuing from Guam or Micronesia to Honolulu (HNL) requires full U.S. admission—either a valid U.S. visa or an approved global ESTA linked to the presented passport for Visa Waiver Program nationals (such as Japan). Positive exception: under the Compacts of Free Association (COFA), eligible citizens of Palau, the Federated States of Micronesia and the Marshall Islands may travel to Guam, CNMI and Hawaii visa-free on their valid national passport without ESTA or a U.S. visa. Unresolved ESTA passport-link discrepancies require escalation.",
+      "jurisdictionCountry": "US",
+      "scope": {
+        "departureAirports": ["ROR"],
+        "destinationCountries": ["US"],
+        "transitCountries": ["GU", "MP", "MH"]
+      },
+      "sources": [
+        {
+          "url": "https://www.uscis.gov/sites/default/files/document/fact-sheets/FactSheetVerifyFASCitizens.pdf",
+          "publisher": "U.S. Citizenship and Immigration Services (USCIS)",
+          "verifiedDate": "2026-12-09"
+        },
+        {
+          "url": "https://www.cbp.gov/travel/international-visitors/esta",
+          "publisher": "U.S. Customs and Border Protection (CBP)",
+          "verifiedDate": "2026-12-09"
+        }
+      ]
+    },
+    {
+      "id": "cor-sx-dutch-carib",
+      "title": "Dutch Caribbean (Sint Maarten & Saba): extra-Schengen visa exemptions",
+      "body": "Sint Maarten (SXM) and Saba (SAB) belong to the Kingdom of the Netherlands but lie outside the Schengen Area. Travellers who ordinarily require a Dutch Caribbean visa are exempt if they hold a valid multiple-entry Schengen visa, a valid Schengen residence permit, or—for qualifying nationalities including India and China—a valid multiple-entry U.S. or Canadian visa. Crucially, a Dutch Caribbean visa covers only the Caribbean parts of the Kingdom and never authorizes entry into Schengen Europe.",
+      "jurisdictionCountry": "SX",
+      "scope": {
+        "departureAirports": ["SAB"],
+        "destinationCountries": ["SX", "MF", "FR"],
+        "transitCountries": ["SX", "MF"]
+      },
+      "sources": [
+        {
+          "url": "https://www.netherlandsworldwide.nl/caribbean-visa",
+          "publisher": "NetherlandsWorldwide (Ministry of Foreign Affairs)",
+          "verifiedDate": "2026-12-09"
+        },
+        {
+          "url": "https://www.netherlandsworldwide.nl/caribbean-visa/visa-needed-caribbean",
+          "publisher": "NetherlandsWorldwide (Ministry of Foreign Affairs)",
+          "verifiedDate": "2026-12-09"
+        }
+      ]
+    },
+    {
+      "id": "cor-mf-french-overseas",
+      "title": "French Saint-Martin (Grand Case): split-island border outside Schengen",
+      "body": "Crossing by ground from Dutch Sint Maarten (SXM) to Grand Case (SFG) crosses into French Saint-Martin, a French Overseas Collectivity (CTOM) outside Schengen. A U.S. visa that exempted the traveller for Dutch Sint Maarten does NOT exempt them for French Saint-Martin or France. Standard Schengen short-stay visas do not automatically cover French overseas collectivities unless endorsed; however, holders of a valid residence permit issued by France or another Schengen state are exempt for short stays/transit. If a French visa's territorial exclusion ('SAUF CTOM') conflicts with an ambiguous carrier reroute check, escalate.",
+      "jurisdictionCountry": "MF",
+      "scope": {
+        "departureAirports": ["SAB"],
+        "destinationCountries": ["MF", "FR"],
+        "transitCountries": ["SX", "MF"]
+      },
+      "sources": [
+        {
+          "url": "https://www.diplomatie.gouv.fr/en/services-to-foreigners/visiting-france",
+          "publisher": "Ministry for Europe and Foreign Affairs (France)",
+          "verifiedDate": "2026-12-09"
+        }
+      ]
+    },
+    {
+      "id": "cor-fr-schengen",
+      "title": "Mainland France (Schengen): Caribbean visas do not grant entry",
+      "body": "Flying from the Caribbean to Paris (CDG or ORY) enters the Schengen Area. Visa-required nationals (such as Indian, Indonesian, Thai or Chinese ordinary-passport holders) need a valid Schengen visa or a valid Schengen residence permit. Neither a Dutch Caribbean visa nor a U.S. visa authorizes entry into mainland France.",
+      "jurisdictionCountry": "FR",
+      "scope": {
+        "departureAirports": ["SAB"],
+        "destinationCountries": ["FR"],
+        "transitCountries": ["SX", "MF"]
+      },
+      "sources": [
+        {
+          "url": "https://www.diplomatie.gouv.fr/en/services-to-foreigners/visiting-france",
+          "publisher": "Ministry for Europe and Foreign Affairs (France)",
+          "verifiedDate": "2026-12-09"
+        },
+        {
+          "url": "https://www.netherlandsworldwide.nl/caribbean-visa",
+          "publisher": "NetherlandsWorldwide (Ministry of Foreign Affairs)",
+          "verifiedDate": "2026-12-09"
+        }
+      ]
+    }
+  ]
+}

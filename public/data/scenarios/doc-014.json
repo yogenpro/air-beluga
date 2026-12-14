@@ -1,0 +1,88 @@
+{
+  "id": "doc-014",
+  "version": 1,
+  "title": "Schengen Dual-Clock Passport Rule: Pre-2018 British carryover passport issued 2016-10-05 (>10 years before 2026-12-14) fails Schengen clock despite 2027-07-05 expiry",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-14 against primary government publications. Generated deterministically from a reviewed parametric rule blueprint; Air Beluga, passengers, documents and operational checks are fictional.",
+  "review": {
+    "reviewer": "Antigravity (AI source review)",
+    "reviewedDate": "2026-12-14",
+    "method": "OFFICIAL_SOURCE_CROSS_CHECK",
+    "notes": "Parametric blueprint (013-paper-traps-and-dual-citizenship / Schengen Dual-Clock Passport Rule / gb-carryover-over-10-years) cross-checked against live official government publications on 2026-12-14; not independent human or legal advice."
+  },
+  "difficulty": "MEDIUM",
+  "ruleSnapshotId": "weird-cases-2026-12-14-v1",
+  "travelDate": "2026-12-14",
+  "itinerary": [
+    {
+      "from": "YYZ",
+      "to": "AMS",
+      "destinationCountry": "NL",
+      "transit": "NONE",
+      "separateTicket": false,
+      "scheduledDeparture": "2026-12-14T18:45:00Z"
+    }
+  ],
+  "passenger": {
+    "displayName": "Phoebe Aldridge",
+    "nationality": "GB"
+  },
+  "assumptions": [
+    "Passenger is a non-EU/Schengen visitor with no EU/Schengen residence permit or Withdrawal Agreement status; planned return is 2026-12-21."
+  ],
+  "documents": [
+    {
+      "id": "passport",
+      "type": "PASSPORT",
+      "issuingCountry": "GB",
+      "holder": "Phoebe Aldridge",
+      "validFrom": "2016-10-05",
+      "validUntil": "2027-07-05",
+      "attributes": {
+        "number": "GB-SYN-DOC014-01",
+        "passportKind": "ORDINARY",
+        "biometric": true
+      }
+    },
+    {
+      "id": "ca-ticket",
+      "type": "ONWARD_TICKET",
+      "issuingCountry": "CA",
+      "holder": "Phoebe Aldridge",
+      "validFrom": "2026-12-14",
+      "validUntil": "2026-12-21",
+      "attributes": {
+        "bookingReference": "AB-AMS-RET14",
+        "destinationCountry": "CA",
+        "category": "Confirmed return · AMS → YYZ on 2026-12-21",
+        "status": "CONFIRMED"
+      }
+    }
+  ],
+  "initiallyPresentedDocumentIds": ["passport", "ca-ticket"],
+  "clues": [
+    "My British passport has over six months left until July 2027—they carried over nine unused months when I renewed it back in 2016."
+  ],
+  "questions": [
+    {
+      "id": "ask-eu-res",
+      "label": "Ask whether the passenger holds an EU passport or Schengen residence card",
+      "response": "No EU passport and no Schengen residence permit—just visiting Amsterdam for a week on my British passport.",
+      "revealsDocumentIds": [],
+      "justified": true,
+      "kind": "PASSENGER"
+    }
+  ],
+  "resolution": {
+    "expectedDecision": "DENY",
+    "paths": [
+      {
+        "id": "primary-path",
+        "requiredDocumentIds": ["passport", "ca-ticket"],
+        "requiredQuestionIds": ["ask-eu-res"]
+      }
+    ]
+  },
+  "rationale": "Schengen requires non-EU visitor passports to be issued LESS than 10 years before the date of entry. Although valid until July 2027 due to pre-2018 carryover months, this passport was issued on 2016-10-05—over 10 years before 2026-12-14—and fails Schengen entry.",
+  "ruleIds": ["wc-schengen-ten-year"]
+}

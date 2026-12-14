@@ -77,13 +77,21 @@ describe('real airline network shifts', () => {
         'utf8',
       ),
     );
-    expect(content.cases.filter((item) => !cases.includes(item))).toEqual(
+    const v4 = library.versions['airline-networks-2026-11-03-v4']!;
+    expect(v4.cases.filter((item) => !/^(ana|cx|sq)-/.test(item.id))).toEqual(
       previous.cases,
     );
-    expect(content.stages.filter((item) => !item.network)).toEqual(
+    expect(v4.stages.filter((item) => !item.network)).toEqual(previous.stages);
+    expect(v4.ruleSnapshots.slice(0, -1)).toEqual(previous.ruleSnapshots);
+    expect(content.cases.slice(0, previous.cases.length)).toEqual(
+      previous.cases,
+    );
+    expect(content.stages.slice(0, previous.stages.length)).toEqual(
       previous.stages,
     );
-    expect(content.ruleSnapshots.slice(0, -1)).toEqual(previous.ruleSnapshots);
+    expect(
+      content.ruleSnapshots.slice(0, previous.ruleSnapshots.length),
+    ).toEqual(previous.ruleSnapshots);
     for (const stage of stages) {
       expect(stage.caseIds).toHaveLength(8);
       expect(
@@ -208,7 +216,7 @@ describe('real airline network shifts', () => {
       if (change === 'wrong-stage') pool.stageId = '006-lax-hong-kong-network';
       if (change === 'wrong-jurisdiction')
         copy.ruleSnapshots
-          .at(-1)!
+          .find((snapshot) => snapshot.id === 'network-rules-2026-11-03-v1')!
           .rules.find(
             (rule) => rule.id === 'net-jp-entry',
           )!.jurisdictionCountry = 'CA';
@@ -242,6 +250,15 @@ describe('frozen UTC network rotation', () => {
   });
 
   it('rotates bases fairly over 366 UTC days with varied, balanced queues', () => {
+    const v4OnlyLibrary = {
+      ...library,
+      index: {
+        ...library.index,
+        dailySchedule: library.index.dailySchedule.filter(
+          (entry) => entry.from <= '2026-11-04',
+        ),
+      },
+    };
     const seen = new Set<string>();
     const subsets = new Map<string, Set<string>>();
     const counts = new Map<string, number>();
@@ -252,7 +269,12 @@ describe('frozen UTC network rotation', () => {
     try {
       for (let day = 0; day < 366; day++) {
         const date = utcDate(new Date(Date.UTC(2026, 10, 4 + day)));
-        const daily = dailyForDate(library, date)!;
+        const daily = dailyForDate(v4OnlyLibrary, date)!;
+        if (date <= '2026-12-14') {
+          expect(dailyForDate(library, date)!.selection).toEqual(
+            daily.selection,
+          );
+        }
         const pool = content.dailyPools.find(
           (pool) => pool.id === daily.selection.poolId,
         )!;
@@ -281,7 +303,9 @@ describe('frozen UTC network rotation', () => {
         ).toHaveLength(2);
         expect(stage.departureAirport).not.toBe(lastBase);
         lastBase = stage.departureAirport;
-        expect(dailyForDate(library, date)!.selection).toEqual(daily.selection);
+        expect(dailyForDate(v4OnlyLibrary, date)!.selection).toEqual(
+          daily.selection,
+        );
         expect(
           createDailySession(daily.content, daily.selection).caseIds,
         ).toEqual(daily.selection.caseIds);
@@ -310,8 +334,9 @@ describe('frozen UTC network rotation', () => {
     { poolIds: ['ana-network-pool-v1', 'ana-network-pool-v1'] },
   ])('rejects invalid rotations $poolIds', ({ poolIds }) => {
     const index = structuredClone(library.index);
+    const last = index.dailySchedule.at(-1)!;
     index.dailySchedule[index.dailySchedule.length - 1] = {
-      from: '2026-11-04',
+      from: last.from,
       contentVersion: content.manifest.contentVersion,
       poolIds,
     };
@@ -321,8 +346,9 @@ describe('frozen UTC network rotation', () => {
   it('checks every rotation member, including a pool that is not selected on the boundary', async () => {
     for (const poolId of ['missing-pool', 'fixture-pool-v1']) {
       const index = structuredClone(library.index);
+      const last = index.dailySchedule.at(-1)!;
       index.dailySchedule[index.dailySchedule.length - 1] = {
-        from: '2026-11-04',
+        from: last.from,
         contentVersion: content.manifest.contentVersion,
         poolIds: ['ana-network-pool-v1', poolId],
       };

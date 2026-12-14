@@ -1,0 +1,102 @@
+{
+  "id": "brd-003",
+  "version": 1,
+  "title": "UK–Ireland CTA & BIVS: Thai national holds both UK visitor visa and French Schengen visa, neither of which covers non-Schengen Ireland (Thailand excluded from BIVS)",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-14 against primary government publications. Generated deterministically from a reviewed parametric rule blueprint; Air Beluga, passengers, documents and operational checks are fictional.",
+  "review": {
+    "reviewer": "Antigravity (AI source review)",
+    "reviewedDate": "2026-12-14",
+    "method": "OFFICIAL_SOURCE_CROSS_CHECK",
+    "notes": "Parametric blueprint (014-split-borders-and-enclaves / UK–Ireland CTA & BIVS / th-uk-and-schengen-not-ireland) cross-checked against live official government publications on 2026-12-14; not independent human or legal advice."
+  },
+  "difficulty": "MEDIUM",
+  "ruleSnapshotId": "weird-cases-2026-12-14-v1",
+  "travelDate": "2026-12-14",
+  "itinerary": [
+    {
+      "from": "LGW",
+      "to": "DUB",
+      "destinationCountry": "IE",
+      "transit": "NONE",
+      "separateTicket": false,
+      "scheduledDeparture": "2026-12-14T10:15:00Z"
+    }
+  ],
+  "passenger": {
+    "displayName": "Mali Saetang",
+    "nationality": "TH"
+  },
+  "assumptions": [
+    "Thailand is not part of the British-Irish Visa Scheme (limited to India and China) and Ireland is outside the Schengen Area."
+  ],
+  "documents": [
+    {
+      "id": "passport",
+      "type": "PASSPORT",
+      "issuingCountry": "TH",
+      "holder": "Mali Saetang",
+      "validFrom": "2022-07-01",
+      "validUntil": "2032-07-01",
+      "attributes": {
+        "number": "TH-SYN-BRD003-01",
+        "passportKind": "ORDINARY",
+        "biometric": true
+      }
+    },
+    {
+      "id": "uk-visa",
+      "type": "VISA",
+      "issuingCountry": "GB",
+      "holder": "Mali Saetang",
+      "validFrom": "2026-09-01",
+      "validUntil": "2027-03-01",
+      "attributes": {
+        "number": "GB-SYN-BRD003-V1",
+        "category": "UK Standard Visitor Visa",
+        "destinationCountry": "GB",
+        "entriesRemaining": 99
+      }
+    },
+    {
+      "id": "fr-visa",
+      "type": "VISA",
+      "issuingCountry": "FR",
+      "holder": "Mali Saetang",
+      "validFrom": "2026-10-01",
+      "validUntil": "2027-04-01",
+      "attributes": {
+        "number": "FR-SYN-BRD003-V2",
+        "category": "Schengen Short-Stay Visa (Type C)",
+        "destinationCountry": "FR",
+        "entriesRemaining": 99
+      }
+    }
+  ],
+  "initiallyPresentedDocumentIds": ["passport", "uk-visa", "fr-visa"],
+  "clues": [
+    "Between my valid UK visa and my multiple-entry EU Schengen visa, surely one of them gets me into Dublin for two days!"
+  ],
+  "questions": [
+    {
+      "id": "ask-ie-visa",
+      "label": "Ask whether the passenger holds an Irish visa or Irish residence permission",
+      "response": "No Irish visa—I thought Ireland being in the EU meant my French Schengen visa would cover it.",
+      "revealsDocumentIds": [],
+      "justified": true,
+      "kind": "PASSENGER"
+    }
+  ],
+  "resolution": {
+    "expectedDecision": "DENY",
+    "paths": [
+      {
+        "id": "primary-path",
+        "requiredDocumentIds": ["passport", "uk-visa", "fr-visa"],
+        "requiredQuestionIds": ["ask-ie-visa"]
+      }
+    ]
+  },
+  "rationale": "Ireland is an EU member outside the Schengen Area, so Schengen visas are invalid for Dublin; and BIVS applies only to eligible Indian and Chinese nationals. Without an Irish visa, boarding must be denied.",
+  "ruleIds": ["wc-ie-cta-bivs"]
+}

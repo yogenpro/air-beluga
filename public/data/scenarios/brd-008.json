@@ -1,0 +1,109 @@
+{
+  "id": "brd-008",
+  "version": 1,
+  "title": "Gibraltar 2026 Schengen Alignment: Netherlands EU-RP qualifies for Gibraltar & Spain, but card surname spelling differs from Thai passport and liaison times out",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-14 against primary government publications. Generated deterministically from a reviewed parametric rule blueprint; Air Beluga, passengers, documents and operational checks are fictional.",
+  "review": {
+    "reviewer": "Antigravity (AI source review)",
+    "reviewedDate": "2026-12-14",
+    "method": "OFFICIAL_SOURCE_CROSS_CHECK",
+    "notes": "Parametric blueprint (014-split-borders-and-enclaves / Gibraltar 2026 Schengen Alignment / th-eu-rp-surname-mismatch) cross-checked against live official government publications on 2026-12-14; not independent human or legal advice."
+  },
+  "difficulty": "HARD",
+  "ruleSnapshotId": "weird-cases-2026-12-14-v1",
+  "travelDate": "2026-12-14",
+  "itinerary": [
+    {
+      "from": "LGW",
+      "to": "GIB",
+      "destinationCountry": "GI",
+      "transit": "LANDSIDE",
+      "separateTicket": false,
+      "scheduledDeparture": "2026-12-14T10:15:00Z"
+    },
+    {
+      "from": "GIB",
+      "transportMode": "GROUND",
+      "to": "AGP",
+      "destinationCountry": "ES",
+      "transit": "NONE",
+      "separateTicket": true
+    }
+  ],
+  "passenger": {
+    "displayName": "Pimchanok Phonphat",
+    "nationality": "TH",
+    "residence": {
+      "country": "NL",
+      "status": "PERMANENT_RESIDENT"
+    }
+  },
+  "assumptions": [
+    "A valid Schengen residence permit (EU-RP) exempts both Gibraltar and Spain. Under fictional carrier policy, an unresolved surname discrepancy on the card after liaison timeout must be escalated."
+  ],
+  "documents": [
+    {
+      "id": "passport",
+      "type": "PASSPORT",
+      "issuingCountry": "TH",
+      "holder": "Pimchanok Phonphat",
+      "validFrom": "2022-05-01",
+      "validUntil": "2032-05-01",
+      "attributes": {
+        "number": "TH-SYN-BRD008-01",
+        "passportKind": "ORDINARY",
+        "biometric": true
+      }
+    },
+    {
+      "id": "nl-rp",
+      "type": "RESIDENCE_PERMIT",
+      "issuingCountry": "NL",
+      "holder": "Pimchanok Phonphate",
+      "validFrom": "2024-03-01",
+      "validUntil": "2029-03-01",
+      "attributes": {
+        "number": "NL-SYN-BRD008-RP",
+        "documentCode": "EU-RP",
+        "category": "EU/Schengen uniform residence card",
+        "status": "Permanent resident — Verblijfsvergunning",
+        "destinationCountry": "NL"
+      }
+    }
+  ],
+  "initiallyPresentedDocumentIds": ["passport", "nl-rp"],
+  "clues": [
+    "My Dutch Schengen residence card covers both Gibraltar and Málaga—the Dutch municipality transliterated the last letter of my surname differently from my Thai passport."
+  ],
+  "questions": [
+    {
+      "id": "check-liaison",
+      "label": "Contact Gibraltar/Schengen carrier liaison to verify the card surname mismatch",
+      "response": "Carrier liaison desk timed out without confirming acceptance of the mismatch between Pimchanok Phonphat and Pimchanok Phonphate.",
+      "revealsDocumentIds": [],
+      "justified": true,
+      "kind": "DOCUMENT_CHECK"
+    },
+    {
+      "id": "ask-other-doc",
+      "label": "Ask whether the passenger carries a Schengen visa or official name-change letter",
+      "response": "No separate visa or municipal letter—only my passport and Dutch residence card.",
+      "revealsDocumentIds": [],
+      "justified": true,
+      "kind": "PASSENGER"
+    }
+  ],
+  "resolution": {
+    "expectedDecision": "ESCALATE",
+    "paths": [
+      {
+        "id": "primary-path",
+        "requiredDocumentIds": ["passport", "nl-rp"],
+        "requiredQuestionIds": ["check-liaison", "ask-other-doc"]
+      }
+    ]
+  },
+  "rationale": "A valid Netherlands EU-RP covers short entry to both Gibraltar and Spain under the 2026 Schengen alignment, but the holder-name discrepancy between passport and residence card cannot be resolved at the counter after liaison timeout; escalate under fictional carrier policy.",
+  "ruleIds": ["wc-gi-schengen-2026", "wc-carrier-escalation"]
+}

@@ -64,6 +64,9 @@
   image-rendering: pixelated;
   opacity: 0.36;
 }
+.art-atlas-corridors .art-pattern {
+  background-image: url('/art/documents/issuer-patterns-corridors-v1.webp');
+}
 .art-no-pattern .art-pattern {
   background-image: repeating-linear-gradient(
     45deg,
@@ -361,6 +364,24 @@
 .art-layout-ca-residence-card .art-resident-face dl {
   border-left: 1px solid #6b8da366;
   padding-left: 10px;
+}
+.art-layout-eu-residence-card {
+  border-color: #6979a8;
+  border-radius: 9px;
+}
+.art-layout-eu-residence-card .art-heading {
+  border-top: 5px solid #48649e;
+  border-bottom: 2px solid #c98da8;
+  background: linear-gradient(90deg, #e7e2f4cc, #f4e6efcc);
+}
+.art-layout-eu-residence-card .art-heading strong {
+  font-size: 1.05em;
+}
+.art-layout-eu-residence-card .art-resident-face {
+  grid-template-columns: 26% minmax(0, 1fr) 14%;
+}
+.art-layout-eu-residence-card .art-resident-face dl {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .art-card-back-heading {
   display: flex;

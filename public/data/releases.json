@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "currentContentVersion": "airline-networks-2026-11-03-v4",
+  "currentContentVersion": "weird-cases-2026-12-14-v6",
   "releases": [
     {
       "contentVersion": "illustrative-v1",
@@ -26,6 +26,16 @@
       "contentVersion": "airline-networks-2026-11-03-v4",
       "path": "releases/airline-networks-2026-11-03-v4/bundle.json",
       "sha256": "87a82b1a990c24ac077de42f34b15901b6aed6ad8a2f7d178025fead364122fa"
+    },
+    {
+      "contentVersion": "weird-corridors-2026-12-09-v5",
+      "path": "releases/weird-corridors-2026-12-09-v5/bundle.json",
+      "sha256": "aee86efb8d0f36dca93983282d8208c9f475327adbc4483702c459d3aec6f383"
+    },
+    {
+      "contentVersion": "weird-cases-2026-12-14-v6",
+      "path": "releases/weird-cases-2026-12-14-v6/bundle.json",
+      "sha256": "5f202a420f4db22769b888ef3fe8d5b2c84e173aa07d8599f20b21b054fb8f93"
     }
   ],
   "dailySchedule": [
@@ -45,6 +55,31 @@
       "poolIds": [
         "ana-network-pool-v1",
         "cx-network-pool-v1",
+        "sq-network-pool-v1"
+      ]
+    },
+    {
+      "from": "2026-12-15",
+      "contentVersion": "weird-corridors-2026-12-09-v5",
+      "poolIds": [
+        "polar-corridors-pool-v1",
+        "ana-network-pool-v1",
+        "island-corridors-pool-v1",
+        "cx-network-pool-v1",
+        "sq-network-pool-v1"
+      ]
+    },
+    {
+      "from": "2026-12-20",
+      "contentVersion": "weird-cases-2026-12-14-v6",
+      "poolIds": [
+        "transit-nightmares-pool-v1",
+        "ana-network-pool-v1",
+        "paper-traps-pool-v1",
+        "polar-corridors-pool-v1",
+        "split-borders-pool-v1",
+        "cx-network-pool-v1",
+        "island-corridors-pool-v1",
         "sq-network-pool-v1"
       ]
     }

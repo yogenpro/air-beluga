@@ -1,0 +1,98 @@
+{
+  "id": "brd-004",
+  "version": 1,
+  "title": "UK–Ireland CTA & BIVS: Chinese national presents UK BIVS visa, but UK arrival entry stamp is smudged/unreadable and carrier CTA verification times out",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-14 against primary government publications. Generated deterministically from a reviewed parametric rule blueprint; Air Beluga, passengers, documents and operational checks are fictional.",
+  "review": {
+    "reviewer": "Antigravity (AI source review)",
+    "reviewedDate": "2026-12-14",
+    "method": "OFFICIAL_SOURCE_CROSS_CHECK",
+    "notes": "Parametric blueprint (014-split-borders-and-enclaves / UK–Ireland CTA & BIVS / cn-bivs-unverified-first-uk-entry) cross-checked against live official government publications on 2026-12-14; not independent human or legal advice."
+  },
+  "difficulty": "HARD",
+  "ruleSnapshotId": "weird-cases-2026-12-14-v1",
+  "travelDate": "2026-12-14",
+  "itinerary": [
+    {
+      "from": "LGW",
+      "to": "DUB",
+      "destinationCountry": "IE",
+      "transit": "NONE",
+      "separateTicket": false,
+      "scheduledDeparture": "2026-12-14T10:15:00Z"
+    }
+  ],
+  "passenger": {
+    "displayName": "Lan Yu",
+    "nationality": "CN"
+  },
+  "assumptions": [
+    "BIVS requires verifiable first entry into the issuing state (the UK). Under fictional carrier policy, when a UK-BIVS holder’s UK entry stamp is unreadable and carrier verification times out, escalate to a supervisor."
+  ],
+  "documents": [
+    {
+      "id": "passport",
+      "type": "PASSPORT",
+      "issuingCountry": "CN",
+      "holder": "Lan Yu",
+      "validFrom": "2022-01-10",
+      "validUntil": "2032-01-10",
+      "attributes": {
+        "number": "CN-SYN-BRD004-01",
+        "passportKind": "ORDINARY",
+        "biometric": true
+      }
+    },
+    {
+      "id": "uk-bivs",
+      "type": "VISA",
+      "issuingCountry": "GB",
+      "holder": "Lan Yu",
+      "validFrom": "2026-11-01",
+      "validUntil": "2027-05-01",
+      "attributes": {
+        "number": "GB-SYN-BRD004-BIVS",
+        "documentCode": "UK-BIVS",
+        "category": "UK Standard Visitor Visa — Endorsed BIVS",
+        "destinationCountry": "GB",
+        "entriesRemaining": 99,
+        "status": "Endorsement: BIVS · UK entry stamp smudged / unreadable"
+      }
+    }
+  ],
+  "initiallyPresentedDocumentIds": ["passport", "uk-bivs"],
+  "clues": [
+    "I have a UK BIVS visa and arrived in London three days ago, though rain smudged the Border Force ink stamp on the opposite page."
+  ],
+  "questions": [
+    {
+      "id": "check-uk-entry",
+      "label": "Verify prior UK entry clearance via carrier immigration liaison",
+      "response": "Liaison desk timed out without confirming electronic UK arrival clearance for the BIVS first-entry check.",
+      "revealsDocumentIds": [],
+      "justified": true,
+      "kind": "DOCUMENT_CHECK"
+    },
+    {
+      "id": "ask-ie-visa",
+      "label": "Ask whether the passenger holds a separate Irish visa",
+      "response": "No separate Irish visa—relying on the UK BIVS endorsement.",
+      "revealsDocumentIds": [],
+      "justified": true,
+      "kind": "PASSENGER"
+    }
+  ],
+  "resolution": {
+    "expectedDecision": "ESCALATE",
+    "paths": [
+      {
+        "id": "primary-path",
+        "requiredDocumentIds": ["passport", "uk-bivs"],
+        "requiredQuestionIds": ["check-uk-entry", "ask-ie-visa"]
+      }
+    ]
+  },
+  "rationale": "BIVS strictly requires confirmed first entry into the issuing country (the UK) before onward travel to Ireland. Because the UK stamp is unreadable and carrier verification timed out, escalate under fictional carrier policy.",
+  "ruleIds": ["wc-ie-cta-bivs", "wc-carrier-escalation"]
+}

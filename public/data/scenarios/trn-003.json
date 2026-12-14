@@ -1,0 +1,111 @@
+{
+  "id": "trn-003",
+  "version": 1,
+  "title": "U.S. Zero-Airside-Transit: French VWP national booked SIN → LAX → YYZ has Canadian eTA only and no U.S. ESTA or U.S. visa",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-14 against primary government publications. Generated deterministically from a reviewed parametric rule blueprint; Air Beluga, passengers, documents and operational checks are fictional.",
+  "review": {
+    "reviewer": "Antigravity (AI source review)",
+    "reviewedDate": "2026-12-14",
+    "method": "OFFICIAL_SOURCE_CROSS_CHECK",
+    "notes": "Parametric blueprint (012-transit-zone-nightmares / U.S. Zero-Airside-Transit / vwp-missing-esta) cross-checked against live official government publications on 2026-12-14; not independent human or legal advice."
+  },
+  "difficulty": "MEDIUM",
+  "ruleSnapshotId": "weird-cases-2026-12-14-v1",
+  "travelDate": "2026-12-14",
+  "itinerary": [
+    {
+      "from": "SIN",
+      "to": "LAX",
+      "destinationCountry": "US",
+      "transit": "LANDSIDE",
+      "separateTicket": false,
+      "scheduledDeparture": "2026-12-14T15:20:00Z"
+    },
+    {
+      "from": "LAX",
+      "to": "YYZ",
+      "destinationCountry": "CA",
+      "transit": "NONE",
+      "separateTicket": false
+    }
+  ],
+  "passenger": {
+    "displayName": "Elise Lefevre",
+    "nationality": "FR"
+  },
+  "assumptions": [
+    "No U.S. visa or Canadian citizenship is held; carrier lookups reflect current simulated records."
+  ],
+  "documents": [
+    {
+      "id": "passport",
+      "type": "PASSPORT",
+      "issuingCountry": "FR",
+      "holder": "Elise Lefevre",
+      "validFrom": "2023-02-14",
+      "validUntil": "2033-02-14",
+      "attributes": {
+        "number": "FR-SYN-TRN003-01",
+        "passportKind": "ORDINARY",
+        "biometric": true
+      }
+    },
+    {
+      "id": "ca-eta",
+      "type": "ELECTRONIC_AUTHORIZATION",
+      "issuingCountry": "CA",
+      "holder": "Elise Lefevre",
+      "validFrom": "2026-01-05",
+      "validUntil": "2031-01-05",
+      "attributes": {
+        "category": "Canadian eTA carrier record",
+        "destinationCountry": "CA",
+        "status": "APPROVED",
+        "linkedPassportNumber": "FR-SYN-TRN003-01"
+      }
+    }
+  ],
+  "initiallyPresentedDocumentIds": ["passport"],
+  "clues": [
+    "It’s one single booking straight through to Toronto—I’m not leaving Los Angeles airport, so I only got my Canadian eTA."
+  ],
+  "questions": [
+    {
+      "id": "check-esta",
+      "label": "Run simulated U.S. ESTA carrier status lookup",
+      "response": "No ESTA authorization found on file for passport FR-SYN-TRN003-01.",
+      "revealsDocumentIds": [],
+      "justified": true,
+      "kind": "DOCUMENT_CHECK"
+    },
+    {
+      "id": "ask-us-visa",
+      "label": "Ask whether the passenger holds any valid U.S. visa",
+      "response": "No U.S. visa at all—I thought staying inside the terminal meant no U.S. entry check.",
+      "revealsDocumentIds": [],
+      "justified": true,
+      "kind": "PASSENGER"
+    },
+    {
+      "id": "check-ca-eta",
+      "label": "Run simulated Canadian eTA carrier status lookup",
+      "response": "Approved Canadian eTA on file for Toronto arrival.",
+      "revealsDocumentIds": ["ca-eta"],
+      "justified": false,
+      "kind": "DOCUMENT_CHECK"
+    }
+  ],
+  "resolution": {
+    "expectedDecision": "DENY",
+    "paths": [
+      {
+        "id": "primary-path",
+        "requiredDocumentIds": ["passport"],
+        "requiredQuestionIds": ["check-esta", "ask-us-visa"]
+      }
+    ]
+  },
+  "rationale": "The United States has no sterile airside transit: every international passenger connecting at LAX must clear CBP entry. Without an approved ESTA or valid U.S. visa, boarding must be denied.",
+  "ruleIds": ["wc-us-no-airside"]
+}

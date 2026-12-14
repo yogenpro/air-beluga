@@ -1,0 +1,88 @@
+{
+  "id": "arc-003",
+  "version": 1,
+  "title": "Unendorsed Schengen visa for Vágar, Faroe Islands",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-09. Fictional passenger, itinerary clocks and synthetic identifiers.",
+  "review": {
+    "reviewer": "Antigravity (AI source review)",
+    "reviewedDate": "2026-12-09",
+    "method": "Cross-checked Danish Immigration Service (Ny i Danmark) visa guidance for the Faroe Islands.",
+    "notes": "Standard Schengen C visas without an explicit 'Valid for the Faroe Islands' territorial endorsement do NOT grant entry to Vágar (FAE); passenger holds no Schengen residence permit."
+  },
+  "difficulty": "EASY",
+  "ruleSnapshotId": "weird-corridors-rules-2026-12-09-v1",
+  "travelDate": "2026-12-09",
+  "itinerary": [
+    {
+      "from": "KEF",
+      "scheduledDeparture": "2026-12-09T09:15:00Z",
+      "to": "FAE",
+      "destinationCountry": "FO",
+      "transit": "NONE",
+      "separateTicket": false
+    }
+  ],
+  "passenger": {
+    "displayName": "Niran Chaiyaporn",
+    "nationality": "TH"
+  },
+  "assumptions": [
+    "Four-day photography trip to the Faroe Islands; hotel and return booking are confirmed."
+  ],
+  "documents": [
+    {
+      "id": "passport",
+      "type": "PASSPORT",
+      "issuingCountry": "TH",
+      "holder": "Niran Chaiyaporn",
+      "validFrom": "2023-08-01",
+      "validUntil": "2033-08-01",
+      "attributes": {
+        "passportKind": "ORDINARY",
+        "biometric": true,
+        "number": "TH-SYNTHETIC-813"
+      }
+    },
+    {
+      "id": "schengen-visa",
+      "type": "VISA",
+      "issuingCountry": "NO",
+      "holder": "Niran Chaiyaporn",
+      "validFrom": "2026-11-01",
+      "validUntil": "2027-04-30",
+      "attributes": {
+        "category": "Schengen States (Type C · Multiple Entry — no Faroe Islands remark)",
+        "destinationCountry": "NO",
+        "entriesRemaining": 99,
+        "linkedPassportNumber": "TH-SYNTHETIC-813"
+      }
+    }
+  ],
+  "initiallyPresentedDocumentIds": ["passport", "schengen-visa"],
+  "clues": [
+    "I have a multiple-entry Schengen visa from Norway and I'm taking a quick side trip from Iceland to the Faroe Islands—since they're part of Denmark, Schengen covers them, right?"
+  ],
+  "questions": [
+    {
+      "id": "ask-faroe-endorsement",
+      "label": "Ask for a visa endorsed 'Valid for the Faroe Islands' or a Schengen residence permit",
+      "response": "Niran checks his passport and confirms he has no separate Faroe Islands visa endorsement and no residence permit from Denmark or any other Schengen country.",
+      "revealsDocumentIds": [],
+      "justified": true,
+      "kind": "PASSENGER"
+    }
+  ],
+  "resolution": {
+    "expectedDecision": "DENY",
+    "paths": [
+      {
+        "id": "no-faroe-endorsement",
+        "requiredDocumentIds": ["passport", "schengen-visa"],
+        "requiredQuestionIds": ["ask-faroe-endorsement"]
+      }
+    ]
+  },
+  "rationale": "Although the Faroe Islands belong to the Kingdom of Denmark, they lie outside both the EU and the Schengen Area. A standard Schengen C visa without an explicit 'Valid for the Faroe Islands' remark does not authorize entry to Vágar (FAE), and Niran holds no qualifying Schengen residence permit.",
+  "ruleIds": ["cor-fo-danish"]
+}

@@ -9,6 +9,8 @@ import { runUiBrowserChecks } from './lib/browser-ui';
 import { runDocumentBrowserChecks } from './lib/browser-documents';
 import { runHistoricalBrowserChecks } from './lib/browser-historical';
 import { runNetworkBrowserChecks } from './lib/browser-networks';
+import { runCorridorBrowserChecks } from './lib/browser-corridors';
+import { runWeirdCasesBrowserChecks } from './lib/browser-weird-cases';
 import { runDocumentArtBrowserChecks } from './lib/browser-art';
 import { runPortraitBrowserChecks } from './lib/browser-portraits';
 
@@ -359,6 +361,16 @@ try {
     await validateLibraryFromDisk(),
   );
   await runNetworkBrowserChecks(
+    browser,
+    baseURL,
+    await validateLibraryFromDisk(),
+  );
+  await runCorridorBrowserChecks(
+    browser,
+    baseURL,
+    await validateLibraryFromDisk(),
+  );
+  await runWeirdCasesBrowserChecks(
     browser,
     baseURL,
     await validateLibraryFromDisk(),

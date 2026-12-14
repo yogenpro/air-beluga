@@ -1,0 +1,83 @@
+{
+  "id": "doc-010",
+  "version": 1,
+  "title": "Emergency & Non-Biometric Passports: Non-biometric French emergency passport violates VWP’s mandatory biometric e-Passport rule even for emergency travel",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-14 against primary government publications. Generated deterministically from a reviewed parametric rule blueprint; Air Beluga, passengers, documents and operational checks are fictional.",
+  "review": {
+    "reviewer": "Antigravity (AI source review)",
+    "reviewedDate": "2026-12-14",
+    "method": "OFFICIAL_SOURCE_CROSS_CHECK",
+    "notes": "Parametric blueprint (013-paper-traps-and-dual-citizenship / Emergency & Non-Biometric Passports / emergency-nonbiometric-esta-fail) cross-checked against live official government publications on 2026-12-14; not independent human or legal advice."
+  },
+  "difficulty": "MEDIUM",
+  "ruleSnapshotId": "weird-cases-2026-12-14-v1",
+  "travelDate": "2026-12-14",
+  "itinerary": [
+    {
+      "from": "YYZ",
+      "to": "JFK",
+      "destinationCountry": "US",
+      "transit": "NONE",
+      "separateTicket": false,
+      "scheduledDeparture": "2026-12-14T18:45:00Z"
+    }
+  ],
+  "passenger": {
+    "displayName": "Damien Marchand",
+    "nationality": "FR"
+  },
+  "assumptions": [
+    "No U.S. consular visa is held; France is a VWP country whose citizens must hold an e-Passport to use ESTA."
+  ],
+  "documents": [
+    {
+      "id": "passport",
+      "type": "PASSPORT",
+      "issuingCountry": "FR",
+      "holder": "Damien Marchand",
+      "validFrom": "2026-12-08",
+      "validUntil": "2027-12-08",
+      "attributes": {
+        "number": "FR-SYN-DOC010-EM",
+        "passportKind": "EMERGENCY",
+        "biometric": false,
+        "category": "Emergency passport (no electronic chip)"
+      }
+    }
+  ],
+  "initiallyPresentedDocumentIds": ["passport"],
+  "clues": [
+    "The French consulate gave me this emergency passport yesterday so I could still make my meeting in New York under the Visa Waiver Program."
+  ],
+  "questions": [
+    {
+      "id": "ask-us-visa",
+      "label": "Ask whether the passenger obtained a U.S. consular visa",
+      "response": "No U.S. visa—French citizens are in the Visa Waiver Program, so I thought emergency passports worked with ESTA too.",
+      "revealsDocumentIds": [],
+      "justified": true,
+      "kind": "PASSENGER"
+    },
+    {
+      "id": "check-esta",
+      "label": "Run simulated U.S. ESTA carrier status lookup",
+      "response": "Ineligible for VWP/ESTA: presented emergency passport has no biometric e-Passport chip.",
+      "revealsDocumentIds": [],
+      "justified": true,
+      "kind": "DOCUMENT_CHECK"
+    }
+  ],
+  "resolution": {
+    "expectedDecision": "DENY",
+    "paths": [
+      {
+        "id": "primary-path",
+        "requiredDocumentIds": ["passport"],
+        "requiredQuestionIds": ["ask-us-visa", "check-esta"]
+      }
+    ]
+  },
+  "rationale": "Under CBP Visa Waiver Program rules, even an emergency or temporary passport MUST be a biometric e-Passport to travel under ESTA. Without a U.S. consular visa, boarding must be denied.",
+  "ruleIds": ["wc-us-vwp-epassport"]
+}

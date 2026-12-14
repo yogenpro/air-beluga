@@ -1,0 +1,96 @@
+{
+  "id": "doc-004",
+  "version": 1,
+  "title": "Dual-Citizen Home-Passport Rules: Dual British–Canadian citizen holds a valid British passport, but surname spelling conflicts with ticket and liaison check times out",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-14 against primary government publications. Generated deterministically from a reviewed parametric rule blueprint; Air Beluga, passengers, documents and operational checks are fictional.",
+  "review": {
+    "reviewer": "Antigravity (AI source review)",
+    "reviewedDate": "2026-12-14",
+    "method": "OFFICIAL_SOURCE_CROSS_CHECK",
+    "notes": "Parametric blueprint (013-paper-traps-and-dual-citizenship / Dual-Citizen Home-Passport Rules / dual-gb-ca-passport-name-conflict) cross-checked against live official government publications on 2026-12-14; not independent human or legal advice."
+  },
+  "difficulty": "HARD",
+  "ruleSnapshotId": "weird-cases-2026-12-14-v1",
+  "travelDate": "2026-12-14",
+  "itinerary": [
+    {
+      "from": "YYZ",
+      "to": "LHR",
+      "destinationCountry": "GB",
+      "transit": "NONE",
+      "separateTicket": false,
+      "scheduledDeparture": "2026-12-14T18:45:00Z"
+    }
+  ],
+  "passenger": {
+    "displayName": "Kieran Beaulieu",
+    "nationality": "CA",
+    "additionalNationalities": ["GB"]
+  },
+  "assumptions": [
+    "Under fictional carrier policy, when a dual British citizen presents a valid British passport whose surname spelling differs from the booking/APIS record and UK carrier liaison times out, escalate to a supervisor."
+  ],
+  "documents": [
+    {
+      "id": "ca-passport",
+      "type": "PASSPORT",
+      "issuingCountry": "CA",
+      "holder": "Kieran Beaulieu",
+      "validFrom": "2023-02-01",
+      "validUntil": "2033-02-01",
+      "attributes": {
+        "number": "CA-SYN-DOC004-01",
+        "passportKind": "ORDINARY",
+        "biometric": true
+      }
+    },
+    {
+      "id": "gb-passport",
+      "type": "PASSPORT",
+      "issuingCountry": "GB",
+      "holder": "Kieran Beaulieue",
+      "validFrom": "2021-04-01",
+      "validUntil": "2031-04-01",
+      "attributes": {
+        "number": "GB-SYN-DOC004-02",
+        "passportKind": "ORDINARY",
+        "biometric": true
+      }
+    }
+  ],
+  "initiallyPresentedDocumentIds": ["ca-passport"],
+  "clues": [
+    "I brought both my Canadian and British passports for London, though my British passport still spells my surname slightly differently from my booking."
+  ],
+  "questions": [
+    {
+      "id": "ask-gb-passport",
+      "label": "Inspect the passenger’s British passport",
+      "response": "Here is my valid British passport—it prints Kieran Beaulieue instead of Kieran Beaulieu.",
+      "revealsDocumentIds": ["gb-passport"],
+      "justified": true,
+      "kind": "PASSENGER"
+    },
+    {
+      "id": "check-uk-liaison",
+      "label": "Query UK carrier liaison desk for APIS name-mismatch clearance",
+      "response": "UK carrier support desk timed out without confirming whether APIS can be updated for boarding.",
+      "revealsDocumentIds": [],
+      "justified": true,
+      "kind": "DOCUMENT_CHECK"
+    }
+  ],
+  "resolution": {
+    "expectedDecision": "ESCALATE",
+    "paths": [
+      {
+        "id": "primary-path",
+        "requiredDocumentIds": ["ca-passport", "gb-passport"],
+        "requiredQuestionIds": ["ask-gb-passport", "check-uk-liaison"]
+      }
+    ]
+  },
+  "rationale": "The passenger holds a valid British passport as required for dual British citizens, so this is not an ETA denial. However, the surname spelling conflict between the British passport and the booking remains unresolved after liaison timeout; escalate under fictional carrier policy.",
+  "ruleIds": ["wc-uk-eta-dual", "wc-carrier-escalation"]
+}

@@ -1,0 +1,101 @@
+{
+  "id": "arc-002",
+  "version": 1,
+  "title": "Schengen residence permit exception for Nuuk, Greenland",
+  "verificationStatus": "VERIFIED",
+  "notice": "Source-reviewed on 2026-12-09. Fictional passenger, itinerary clocks and synthetic identifiers.",
+  "review": {
+    "reviewer": "Antigravity (AI source review)",
+    "reviewedDate": "2026-12-09",
+    "method": "Cross-checked Danish Immigration Service (Ny i Danmark) Greenland & Faroe Islands entry rules.",
+    "notes": "Although Greenland is outside Schengen and standard Schengen visas are invalid there, a valid Danish or Schengen residence permit exempts a Chinese national from a separate Greenland visa for short stays up to 90 days."
+  },
+  "difficulty": "MEDIUM",
+  "ruleSnapshotId": "weird-corridors-rules-2026-12-09-v1",
+  "travelDate": "2026-12-09",
+  "itinerary": [
+    {
+      "from": "KEF",
+      "scheduledDeparture": "2026-12-09T09:15:00Z",
+      "to": "GOH",
+      "destinationCountry": "GL",
+      "transit": "NONE",
+      "separateTicket": false
+    }
+  ],
+  "passenger": {
+    "displayName": "Linnea Zhou",
+    "nationality": "CN",
+    "residence": {
+      "country": "DK",
+      "status": "PERMANENT_RESIDENT"
+    }
+  },
+  "assumptions": [
+    "Short 5-day holiday in Nuuk; return flight to Copenhagen, hotel reservation and funds are verified."
+  ],
+  "documents": [
+    {
+      "id": "passport",
+      "type": "PASSPORT",
+      "issuingCountry": "CN",
+      "holder": "Linnea Zhou",
+      "validFrom": "2021-09-01",
+      "validUntil": "2031-09-01",
+      "attributes": {
+        "passportKind": "ORDINARY",
+        "biometric": true,
+        "number": "CN-SYNTHETIC-812"
+      }
+    },
+    {
+      "id": "dk-residence",
+      "type": "RESIDENCE_PERMIT",
+      "issuingCountry": "DK",
+      "holder": "Linnea Zhou",
+      "validFrom": "2024-01-15",
+      "validUntil": "2029-01-15",
+      "attributes": {
+        "documentCode": "EU-RP",
+        "category": "Permanent Residence Card (Opholdskort · Schengen State)",
+        "status": "Valid Danish Schengen residence permit",
+        "destinationCountry": "DK",
+        "number": "DK-RP-812"
+      }
+    }
+  ],
+  "initiallyPresentedDocumentIds": ["passport"],
+  "clues": [
+    "I don't have a Greenland visa sticker in my passport, because I live permanently in Aarhus and brought my Danish residence card."
+  ],
+  "questions": [
+    {
+      "id": "ask-dk-residence",
+      "label": "Ask to inspect her Danish Schengen residence permit",
+      "response": "Linnea hands over her valid Danish biometric residence permit card (Opholdskort), valid through 2029.",
+      "revealsDocumentIds": ["dk-residence"],
+      "justified": true,
+      "kind": "PASSENGER"
+    },
+    {
+      "id": "ask-greenland-visa",
+      "label": "Demand a separate Greenland territorial visa sticker",
+      "response": "She reiterates she has no Greenland visa sticker—her Danish Schengen residence permit is her basis for short-stay exemption.",
+      "revealsDocumentIds": [],
+      "justified": false,
+      "kind": "PASSENGER"
+    }
+  ],
+  "resolution": {
+    "expectedDecision": "CHECK_IN",
+    "paths": [
+      {
+        "id": "dk-residence-greenland-exempt",
+        "requiredDocumentIds": ["passport", "dk-residence"],
+        "requiredQuestionIds": ["ask-dk-residence"]
+      }
+    ]
+  },
+  "rationale": "Greenland sits outside the Schengen Area, so an ordinary Schengen visa would not suffice—but Ny i Danmark explicitly exempts holders of a valid Danish or Schengen residence permit for short stays up to 90 days. With her valid passport and Danish Opholdskort verified, Linnea is cleared to check in.",
+  "ruleIds": ["cor-gl-danish"]
+}

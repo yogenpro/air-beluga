@@ -74,6 +74,10 @@ export async function runDocumentArtBrowserChecks(
       `${baseURL}/art/documents/issuer-patterns-v1.webp`,
     );
     assert.equal(image.status(), 200);
+    const corridorsImage = await context.request.get(
+      `${baseURL}/art/documents/issuer-patterns-corridors-v1.webp`,
+    );
+    assert.equal(corridorsImage.status(), 200);
     assert.equal(await page.locator('.document-art').count(), examples.length);
     assert(
       await page.evaluate(
